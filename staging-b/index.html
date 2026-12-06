@@ -461,6 +461,7 @@
 #app .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;padding:0 14px;scroll-padding:0 14px}
 #app .gal::-webkit-scrollbar{display:none}
 #app .gp{flex:0 0 calc(100% - 28px);aspect-ratio:4/5;max-height:58vh;border-radius:18px;background:#ddd center/cover;scroll-snap-align:start}
+#app .gp:only-child{flex-basis:100%}
 #app .gp.add{display:grid;place-items:center;background:none;border:1.5px dashed #cfc6b6;color:#9a958a;font-size:13px;text-align:center;line-height:1.6;flex-basis:calc(60% - 28px)}
 #app .gcnt{position:absolute;right:24px;top:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:1px 9px;letter-spacing:.1em}
 #app .gtx{padding:12px 20px 0}
@@ -1483,10 +1484,10 @@ const mzPage=i=>{const d=days[i],ph=[].concat(PH[d.img]||[])[0];return `<article
 const GAL=[['qufu-city'],['nishan'],['confucius-temple'],['taishan'],['qianmen'],['forbidden-city'],['mutianyu'],['summer-palace','chaoyang'],['temple-of-heaven']];
 const IMGBASE=/\/staging(-b)?\//.test(location.pathname)?'../img/':'img/';
 const pics=i=>GAL[i].flatMap(k=>PH[k]?[].concat(PH[k]):[]);
-const galPage=i=>{const d=days[i],ps=pics(i);return `<div class="gal" id="agal">${ps.map(u=>`<div class="gp" style="background-image:url(${u})"></div>`).join('')}</div><div class="gcnt"><span id="agcn">1</span> / ${ps.length}</div>`};
+const galPage=i=>{const d=days[i],ps=pics(i);return `<div class="gal" id="agal">${ps.map(u=>`<div class="gp" style="background-image:url(${u})"></div>`).join('')}</div>${ps.length>1?`<div class="gcnt"><span id="agcn">1</span> / ${ps.length}</div>`:''}`};
 function renderB(){const p=$('p-day'),d=days[cur];
  p.innerHTML=`<div class="gb" style="--c:${C(cur)}"><div class="gds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}" aria-current="${i===cur}"><b>${x.date.split('/')[1]}</b><span>${x.wk}</span></button>`).join('')}</div><div class="gsc"><div class="gtop">${galPage(cur)}</div><div class="gtx"><small>第 ${cur+1} 天・${CN(cur)}・${d.place}</small><h3>${d.title}</h3><ol>${d.items.map((it,j)=>`<li><i>${it[0]}</i><div><b>${it[1]}</b><em>${it[2]||''}</em></div></li>`).join('')}</ol><dl><dt>吃</dt><dd>${d.meal}</dd><dt>住</dt><dd>${d.stay}</dd><dt>提醒</dt><dd>${d.tip}</dd></dl></div></div></div>`;
- const g=$('agal'),n=$('agcn');g.addEventListener('scroll',()=>{n.textContent=Math.min(pics(cur).length,Math.round(g.scrollLeft/g.clientWidth)+1)},{passive:true});
+ const g=$('agal'),n=$('agcn');if(n)g.addEventListener('scroll',()=>{n.textContent=Math.min(pics(cur).length,Math.round(g.scrollLeft/g.clientWidth)+1)},{passive:true});
  const ds=p.querySelector('.gds [aria-current=true]');if(ds)ds.scrollIntoView({inline:'center',block:'nearest'})}
 
 /* ---------- itinerary ---------- */
