@@ -315,6 +315,59 @@
 #app .mzcv .rl span{font-size:11px;opacity:.8;width:12px;flex:none}
 #app .mzcv .rl em{flex:1;font-style:normal;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app .mzcv .rl i{font-style:normal;opacity:.6}
+#app #p-ov{background:#f4f0e9}
+#app .mzov .mzc{position:relative;display:flex;min-height:0;overflow:hidden}
+#app .mzov .ph{position:relative;background:#2a2a28 center/cover}
+#app .mzov .calbtn{position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top));padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:11px;letter-spacing:.14em}
+#app .mzov .vn{display:none}
+#app .mzov .mzc:first-child .ph{background-position:center 52%}
+#app .mzov.s2 .mzc:first-child .ph{background-position:center 40%}
+#app .mzov .mzc:last-child .ph{background-position:center 8%}
+#app .mzov .tx{display:flex;flex-direction:column;min-width:0}
+#app .mzov .hd{display:flex;align-items:baseline;gap:10px}
+#app .mzov .hd b{font:900 22px/1.2 "Noto Serif TC",serif;letter-spacing:.24em;color:var(--c)}
+#app .mzov .hd small{font-size:11px;letter-spacing:.2em;color:#7c7972}
+#app .mzov .sub{margin:0 0 4px;font:600 13px/1.5 "Noto Serif TC",serif;color:#55534e;letter-spacing:.06em}
+#app .mzov .rl{display:flex;flex-direction:column}
+#app .mzov .rl button{display:flex;align-items:center;gap:8px;height:30px;padding:0 2px;border:0;border-top:1px solid #e2dbcf;background:none;text-align:left;color:#1b1c1c}
+#app .mzov .rl b{font:600 17px/1 "Noto Serif TC",serif;width:24px;flex:none;color:var(--c)}
+#app .mzov .rl span{font-size:11px;color:#8a877f;width:12px;flex:none}
+#app .mzov .rl em{flex:1;font-style:normal;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .mzov .rl i{font-style:normal;color:#b8b2a6}
+#app .mzov .mzmid{padding:5px 0}
+#app .mzov.s1 .mzc{flex:1 1 auto;flex-direction:column}
+#app .mzov.s1 .ph{flex:1 1 60px;min-height:56px}
+#app .mzov.s1 .mzc:first-child .ph{min-height:calc(60px + env(safe-area-inset-top))}
+#app .mzov.s1 .tx{flex:none;padding:8px 20px 4px}
+#app .mzov.s2{padding-top:env(safe-area-inset-top)}
+#app .mzov.s2 .mzc{flex:1 1 auto;margin:6px 14px 0;border-radius:16px;background:#fffdf9;box-shadow:0 12px 30px -22px rgba(30,25,15,.5)}
+#app .mzov.s2 .ph{flex:0 0 30%}
+#app .mzov.s2 .vn{display:block;position:absolute;left:0;right:0;bottom:12px;text-align:center;writing-mode:vertical-rl;margin:0 auto;font:900 24px/1 "Noto Serif TC",serif;letter-spacing:.3em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#app .mzov.s2 .calbtn{left:8px;top:8px;font-size:10px;padding:3px 8px;letter-spacing:.06em}
+#app .mzov.s2 .tx{flex:1;padding:10px 12px 6px 14px;justify-content:center}
+#app .mzov.s2 .vn{display:none!important}
+#app .mzov.s2 .sub{font-size:12px}
+#app .mzov.s2 .rl em{font-size:13px}
+#app .mzov.s3{padding:calc(8px + env(safe-area-inset-top)) 18px 0}
+#app .mzov.s3 .mzc{flex:1 1 auto;flex-direction:column}
+#app .mzov.s3 .ph{flex:1 1 50px;min-height:50px;border-radius:14px;border:4px solid #fffdf9;box-shadow:0 10px 24px -16px rgba(30,25,15,.6)}
+#app .mzov.s3 .calbtn{top:8px;left:10px}
+#app .mzov.s3 .tx{flex:none;padding:6px 2px 0}
+#app .mzov.s3 .hd{justify-content:space-between}
+#app .mzov.s3 .sub{display:none}
+#app .mzov.s3 .rl button{border-top:0;height:28px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,transparent),transparent);border-radius:8px;margin-top:3px;padding:0 8px}
+#app .mzov.s4 .mzc{flex:1 1 0;flex-direction:column}
+#app .mzov.s4 .ph{flex:1;min-height:0}
+#app .mzov.s4 .tx{flex:none;padding:7px 16px 8px}
+#app .mzov.s4 .sub,#app .mzov.s4 .rl{display:none}
+#app .mzov.s4 .hd{gap:8px;margin-bottom:5px}
+#app .mzov.s4 .hd b{font-size:15px;letter-spacing:.2em}
+#app .mzov.s4 .hd small{font-size:10px;letter-spacing:.14em}
+#app .mzov.s4 .kc{display:flex;gap:5px}
+#app .mzov.s4 .kc button{flex:1;display:flex;align-items:baseline;justify-content:center;gap:4px;padding:5px 0;border:0;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,#fffdf9);color:#3a3b38;font-size:11px;white-space:nowrap}
+#app .mzov.s4 .kc b{font:600 14px/1 "Noto Serif TC",serif;color:var(--c)}
+#app .mzov.s4 .mzmid{font-size:10px;padding:3px 0}
+#app .mzov.s4 .mzc:last-child .ph{background-position:center 30%}
 @media (min-width:481px){#app{border-radius:28px;inset:20px auto;left:50%;transform:translateX(-50%);width:420px;box-shadow:0 30px 80px -30px #000}}
 @media (prefers-reduced-motion:reduce){#app .panel{animation:none}
 #app .cover{transition:none}}
@@ -1279,8 +1332,9 @@ function renderOv(){const p=$('p-ov');
  else if(V.ov===2){const row=i=>`<button type="button" class="r" data-go="${i}" style="--c:${C(i)}"><span class="n">${i+1}</span><span class="d">${days[i].date}（${days[i].wk}）</span><b>${SHORT[i]}</b>${icon(DK[i])}</button>`;
   p.innerHTML=`<div class="split"><div class="blk q" style="--c:var(--qf)"><h3>曲阜<small>5/15–5/18・孔子故里</small></h3><div class="rows">${[0,1,2,3].map(row).join('')}</div></div><div class="xfer">${icon('train')}5/19 高鐵 曲阜東 → 北京南</div><div class="blk b" style="--c:var(--bj)"><h3>北京<small>5/19–5/23・北平城下</small></h3><div class="rows">${[4,5,6,7,8].map(row).join('')}</div></div></div>`}
 
- else if(V.ov===4){const cv=(ids,img,name,rng,ttl,first)=>`<div class="mzcv" style="background-image:url(${img})">${first?'<button type="button" class="calbtn" data-v="1">五月行事曆</button>':''}<div class="nm">${name}</div><small>${rng}</small><h2>${ttl}</h2><div class="rl">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b><span>${days[i].wk}</span><em>${SHORT[i]}</em><i>›</i></button>`).join('')}</div></div>`;
-  p.innerHTML=`<div class="mzov">${cv([0,1,2,3],[].concat(PH['nishan']||[])[0]||'','曲阜','5/15 – 5/18・四天','孔子故里，借一縷書香',1)}<div class="mzmid">5/19　高鐵　曲阜東 → 北京南</div>${cv([4,5,6,7,8],[].concat(PH['forbidden-city']||[])[0]||'','北京','5/19 – 5/23・五天','北平城下，溫一盞舊茶',0)}</div>`}
+ else if(V.ov===4){const ovs=(new URLSearchParams(location.search).get('ovs'))||'4';const KW=['抵達','尼山','三孔','泰山','進京','故宮','長城','頤和園','天壇'];
+  const sec=(ids,img,name,rng,ttl,first,c)=>`<section class="mzc" style="--c:${c}"><div class="ph" style="background-image:url(${img})">${first?'<button type="button" class="calbtn" data-v="1">五月行事曆</button>':''}<span class="vn">${name}</span></div><div class="tx"><div class="hd"><b>${name}</b><small>${rng}</small></div><p class="sub">${ttl}</p>${ovs==='4'?`<div class="kc">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b><span>${KW[i]}</span></button>`).join('')}</div>`:''}<div class="rl">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b><span>${days[i].wk}</span><em>${SHORT[i]}</em><i>›</i></button>`).join('')}</div></div></section>`;
+  p.innerHTML=`<div class="mzov s${ovs}">${sec([0,1,2,3],[].concat(PH['nishan']||[])[0]||'','曲阜','5/15 – 5/18・四天','孔子故里，借一縷書香',1,'var(--qf)')}<div class="mzmid">5/19　高鐵　曲阜東 → 北京南</div>${sec([4,5,6,7,8],[].concat(PH['forbidden-city']||[])[0]||'','北京','5/19 – 5/23・五天','北平城下，溫一盞舊茶',0,'var(--bj)')}</div>`}
 }
 function ovCard(){const c=$('aovc');if(!c)return;const d=days[cur];
  c.innerHTML=`<article class="bigc" data-go="${cur}" style="cursor:pointer">${art(cur)}<div class="body"><h3>${d.title}</h3>${plan(cur)}</div></article>`;
