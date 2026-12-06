@@ -363,11 +363,74 @@
 #app .mzov.s4 .hd{gap:8px;margin-bottom:5px}
 #app .mzov.s4 .hd b{font-size:15px;letter-spacing:.2em}
 #app .mzov.s4 .hd small{font-size:10px;letter-spacing:.14em}
-#app .mzov.s4 .kc{display:flex;gap:5px}
-#app .mzov.s4 .kc button{flex:1;display:flex;align-items:baseline;justify-content:center;gap:4px;padding:5px 0;border:0;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,#fffdf9);color:#3a3b38;font-size:11px;white-space:nowrap}
-#app .mzov.s4 .kc b{font:600 14px/1 "Noto Serif TC",serif;color:var(--c)}
+#app .mzov.s4 .kc,#app .mzov.s6 .kc,#app .mzov.s7 .kc{display:flex;gap:5px}
+#app .mzov.s4 .kc button,#app .mzov.s6 .kc button,#app .mzov.s7 .kc button{flex:1;display:flex;align-items:baseline;justify-content:center;gap:4px;padding:5px 0;border:0;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,#fffdf9);color:#3a3b38;font-size:11px;white-space:nowrap}
+#app .mzov.s4 .kc b,#app .mzov.s6 .kc b,#app .mzov.s7 .kc b{font:600 14px/1 "Noto Serif TC",serif;color:var(--c)}
 #app .mzov.s4 .mzmid{font-size:10px;padding:3px 0}
 #app .mzov.s4 .mzc:last-child .ph{background-position:center 30%}
+#app .mzov .hl{display:none;margin:0 0 5px;font-size:11.5px;color:#4a4b47;letter-spacing:.06em}
+#app .mzov .hl i{font-style:normal;font-size:10px;letter-spacing:.2em;color:#fff;background:var(--c);border-radius:3px;padding:1px 5px 1px 7px;margin-right:6px}
+#app .mzov.s4 .mzc:last-child .ph{background-position:center 72%}
+#app .mzov.s4 .hl{display:block}
+#app .mzov.s5{flex-direction:row;flex-wrap:wrap;align-content:stretch;gap:0 10px;padding:calc(12px + env(safe-area-inset-top)) 14px 0}
+#app .mzov.s5 .mzc{flex:1 1 0;flex-direction:column;min-width:0}
+#app .mzov.s5 .mzmid{display:none}
+#app .mzov.s5 .ph{flex:1;min-height:0;border-radius:14px;background-position:center!important}
+#app .mzov.s5 .calbtn{top:8px;left:8px;font-size:10px;padding:3px 8px}
+#app .mzov.s5 .tx{flex:none;height:158px;padding:8px 2px 4px}
+#app .mzov.s5 .hd{flex-direction:column;gap:0}
+#app .mzov.s5 .hd b{font-size:17px}
+#app .mzov.s5 .hd small{font-size:10px;letter-spacing:.06em}
+#app .mzov.s5 .sub,#app .mzov.s5 .rl{display:none}
+#app .mzov.s5 .hl{display:block;font-size:10.5px;line-height:1.5;margin:3px 0 5px}
+#app .mzov.s5 .hl i{display:inline-block;margin-bottom:2px}
+#app .mzov.s5 .kc{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#app .mzov.s5 .kc button{display:flex;align-items:baseline;gap:4px;padding:4px 6px;border:0;border-radius:7px;background:color-mix(in srgb,var(--c) 10%,#fffdf9);font-size:10.5px;color:#3a3b38;white-space:nowrap}
+#app .mzov.s5 .kc b{font:600 13px/1 "Noto Serif TC",serif;color:var(--c)}
+#app .mzov.s6{padding:calc(10px + env(safe-area-inset-top)) 22px 0;background:#ece6db}
+#app .mzov.s6 .mzc{flex:1 1 0;flex-direction:column;background:#fffdf9;padding:8px 8px 0;box-shadow:0 14px 26px -16px rgba(40,30,15,.55);margin:4px 0}
+#app .mzov.s6 .mzc:first-child{transform:rotate(-1.3deg)}
+#app .mzov.s6 .mzc:last-child{transform:rotate(1.1deg)}
+#app .mzov.s6 .ph{flex:1;min-height:0}
+#app .mzov.s6 .mzc:last-child .ph{background-position:center 70%}
+#app .mzov.s6 .calbtn{top:8px;left:8px}
+#app .mzov.s6 .tx{flex:none;padding:6px 4px 8px}
+#app .mzov.s6 .hd{justify-content:space-between}
+#app .mzov.s6 .hd b{font-size:16px}
+#app .mzov.s6 .hd small{font-size:10px}
+#app .mzov.s6 .sub,#app .mzov.s6 .rl{display:none}
+#app .mzov.s6 .hl{display:block;font-size:11px;margin:2px 0 5px}
+#app .mzov.s6 .mzmid{font-size:10px;padding:2px 0}
+#app .mzov.s7{padding-top:env(safe-area-inset-top)}
+#app .mzov.s7 .sw{flex:none;display:flex;justify-content:center;gap:24px;padding:10px 0 8px}
+#app .mzov.s7 .sw button{border:0;background:none;font:600 15px "Noto Serif TC",serif;letter-spacing:.3em;color:#a9a397;padding:2px 0 4px;border-bottom:2px solid transparent}
+#app .mzov.s7[data-c=q] .sw button:first-child{color:var(--qf);border-color:var(--qf)}
+#app .mzov.s7[data-c=b] .sw button:last-child{color:var(--bj);border-color:var(--bj)}
+#app .mzov.s7 .mzmid{display:none}
+#app .mzov.s7 .mzc{flex:1;flex-direction:column;margin:0 14px}
+#app .mzov.s7[data-c=q] .mzc:last-child,#app .mzov.s7[data-c=b] .mzc:first-of-type{display:none}
+#app .mzov.s7 .ph{flex:1;min-height:0;border-radius:18px;background-position:center!important}
+#app .mzov.s7 .calbtn{top:10px}
+#app .mzov.s7 .tx{flex:none;padding:10px 4px 6px}
+#app .mzov.s7 .hd b{font-size:18px}
+#app .mzov.s7 .sub,#app .mzov.s7 .rl{display:none}
+#app .mzov.s7 .hl{display:block}
+#app .mzov.s7 .sw{gap:8px;padding:10px 14px 10px}
+#app .mzov.s7 .sw button{flex:1;display:flex;align-items:baseline;justify-content:center;gap:8px;padding:8px 0;border-radius:14px;border:1.5px solid #ddd5c7;background:#fffdf9;color:#a9a397;letter-spacing:0;transition:all .25s}
+#app .mzov.s7 .sw button b{font:900 19px/1.1 "Noto Serif TC",serif;letter-spacing:.3em}
+#app .mzov.s7 .sw button small{font:500 11px "Noto Sans TC",sans-serif;letter-spacing:.06em}
+#app .mzov.s7[data-c=q] .sw button:first-child{background:var(--qf);border-color:var(--qf);color:#fff;box-shadow:0 10px 20px -12px var(--qf)}
+#app .mzov.s7[data-c=b] .sw button:last-child{background:var(--bj);border-color:var(--bj);color:#fff;box-shadow:0 10px 20px -12px var(--bj)}
+#app .mzov.s7 .ph{flex:1 1 120px}
+#app .mzov.s7 .tx{padding:8px 4px 2px}
+#app .mzov.s7 .hd{display:none}
+#app .mzov.s7 .sub{display:block;margin:0 0 4px;font-size:14px;color:var(--c)}
+#app .mzov.s7 .hl{margin:0 0 4px}
+#app .mzov.s7 .rl{display:flex}
+#app .mzov.s7 .rl button{height:29px}
+#app .mzov.s7 .rl em{font-size:13.5px}
+#app .mzov.s7 .calbtn{top:10px;left:10px}
+#app .mzov.s7 .ph,#app .mzov.s7 .tx{animation:fade .35s ease}
 @media (min-width:481px){#app{border-radius:28px;inset:20px auto;left:50%;transform:translateX(-50%);width:420px;box-shadow:0 30px 80px -30px #000}}
 @media (prefers-reduced-motion:reduce){#app .panel{animation:none}
 #app .cover{transition:none}}
@@ -1332,9 +1395,10 @@ function renderOv(){const p=$('p-ov');
  else if(V.ov===2){const row=i=>`<button type="button" class="r" data-go="${i}" style="--c:${C(i)}"><span class="n">${i+1}</span><span class="d">${days[i].date}（${days[i].wk}）</span><b>${SHORT[i]}</b>${icon(DK[i])}</button>`;
   p.innerHTML=`<div class="split"><div class="blk q" style="--c:var(--qf)"><h3>曲阜<small>5/15–5/18・孔子故里</small></h3><div class="rows">${[0,1,2,3].map(row).join('')}</div></div><div class="xfer">${icon('train')}5/19 高鐵 曲阜東 → 北京南</div><div class="blk b" style="--c:var(--bj)"><h3>北京<small>5/19–5/23・北平城下</small></h3><div class="rows">${[4,5,6,7,8].map(row).join('')}</div></div></div>`}
 
- else if(V.ov===4){const ovs=(new URLSearchParams(location.search).get('ovs'))||'4';const KW=['抵達','尼山','三孔','泰山','進京','故宮','長城','頤和園','天壇'];
-  const sec=(ids,img,name,rng,ttl,first,c)=>`<section class="mzc" style="--c:${c}"><div class="ph" style="background-image:url(${img})">${first?'<button type="button" class="calbtn" data-v="1">五月行事曆</button>':''}<span class="vn">${name}</span></div><div class="tx"><div class="hd"><b>${name}</b><small>${rng}</small></div><p class="sub">${ttl}</p>${ovs==='4'?`<div class="kc">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b><span>${KW[i]}</span></button>`).join('')}</div>`:''}<div class="rl">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b><span>${days[i].wk}</span><em>${SHORT[i]}</em><i>›</i></button>`).join('')}</div></div></section>`;
-  p.innerHTML=`<div class="mzov s${ovs}">${sec([0,1,2,3],[].concat(PH['nishan']||[])[0]||'','曲阜','5/15 – 5/18・四天','孔子故里，借一縷書香',1,'var(--qf)')}<div class="mzmid">5/19　高鐵　曲阜東 → 北京南</div>${sec([4,5,6,7,8],[].concat(PH['forbidden-city']||[])[0]||'','北京','5/19 – 5/23・五天','北平城下，溫一盞舊茶',0,'var(--bj)')}</div>`}
+ else if(V.ov===4){const ovs=(new URLSearchParams(location.search).get('ovs'))||'7';const KW=['抵達','尼山','三孔','泰山','進京','故宮','長城','頤和園','天壇'];
+  const sec=(ids,img,name,rng,ttl,first,c)=>`<section class="mzc" style="--c:${c}"><div class="ph" style="background-image:url(${img})">${first?'<button type="button" class="calbtn" data-v="1">五月行事曆</button>':''}<span class="vn">${name}</span></div><div class="tx"><div class="hd"><b>${name}</b><small>${rng}</small></div><p class="sub">${ttl}</p><p class="hl"><i>重點</i>${first?'尼山聖境・三孔・泰山':'故宮・長城・頤和園'}</p>${'456'.includes(ovs)?`<div class="kc">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b><span>${KW[i]}</span></button>`).join('')}</div>`:''}<div class="rl">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b><span>${days[i].wk}</span><em>${SHORT[i]}</em><i>›</i></button>`).join('')}</div></div></section>`;
+  p.innerHTML=`<div class="mzov s${ovs}" data-c="${isQ(cur)?'q':'b'}">${ovs==='7'?'<div class="sw"><button type="button" onclick="this.closest(\'.mzov\').dataset.c=\'q\'"><b>曲阜</b><small>5/15–5/18</small></button><button type="button" onclick="this.closest(\'.mzov\').dataset.c=\'b\'"><b>北京</b><small>5/19–5/23</small></button></div>':''}${sec([0,1,2,3],[].concat(PH['nishan']||[])[0]||'','曲阜','5/15 – 5/18・四天','孔子故里，借一縷書香',1,'var(--qf)')}<div class="mzmid">5/19　高鐵　曲阜東 → 北京南</div>${sec([4,5,6,7,8],[].concat(PH['forbidden-city']||[])[0]||'','北京','5/19 – 5/23・五天','北平城下，溫一盞舊茶',0,'var(--bj)')}</div>`}
+ const mo=p.querySelector('.mzov.s7');if(mo){let x0=null;mo.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});mo.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)mo.dataset.c=dx<0?'b':'q'},{passive:true})}
 }
 function ovCard(){const c=$('aovc');if(!c)return;const d=days[cur];
  c.innerHTML=`<article class="bigc" data-go="${cur}" style="cursor:pointer">${art(cur)}<div class="body"><h3>${d.title}</h3>${plan(cur)}</div></article>`;
