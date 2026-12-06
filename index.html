@@ -43,6 +43,7 @@ h3{font-size:19px;margin:0}
 .count div{min-width:76px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);text-align:center}
 .count b{display:block;font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
 .count small{font-size:12px;letter-spacing:.15em;opacity:.85}
+.snd.float{position:fixed;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;background:rgba(28,36,33,.8)}
 .snd{position:absolute;z-index:3;right:max(5vw,16px);top:16px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.35);color:#fff;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)}
 .hint{position:absolute;z-index:2;right:max(5vw,18px);bottom:20px;font-size:13px;opacity:.8;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
@@ -185,7 +186,7 @@ footer ul{padding-left:18px}
   <video id="herovid" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" style="opacity:0;transition:opacity .8s"></video>
   <button type="button" class="snd" id="snd" hidden>♪ 開啟聲音</button>
   <div class="in">
-    <span class="tag">二〇二七 家族旅行</span>
+    <span class="tag">2027.5.15</span>
     <h1>曲阜・北京<br>九天八夜</h1>
     <p>從孔子的故鄉，一路走到長城與紫禁城。</p>
   </div>
@@ -329,17 +330,28 @@ const pic=d=>`${art(d.art,d.sky)}<img src="img/${d.img}.jpg" alt="${d.place}" lo
  h.innerHTML=s;
  const p1=h.querySelector('#p1'),p2=h.querySelector('#p2'),p3=h.querySelector('#p3');
  addEventListener('scroll',()=>{const y=scrollY;if(y>900)return;p1.setAttribute('transform',`translate(0 ${y*.12})`);p2.setAttribute('transform',`translate(0 ${y*.22})`);p3.setAttribute('transform',`translate(0 ${y*.32})`)},{passive:true});
- const hv=document.getElementById('herovid'),snd=document.getElementById('snd');
- const blobOf=()=>Promise.resolve('img/hero.mp4');
+ const hv=document.getElementById('herovid'),snd=document.getElementById('snd'),hero=document.getElementById('top');
+ const b64url=(id,type)=>{const el=document.getElementById(id);if(!el)return null;const bin=atob(el.textContent.trim()),n=bin.length,arr=new Uint8Array(n);for(let i=0;i<n;i++)arr[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([arr],{type}))};
+ const getVid=()=>new Promise((ok,no)=>setTimeout(()=>{try{ok(b64url('vid64','video/mp4')||'img/hero.mp4')}catch(e){no(e)}},50));
+ const getBgm=()=>new Promise(ok=>setTimeout(()=>{try{const u=b64url('bgm64','audio/mpeg');if(u)return ok(u)}catch(e){}fetch('audio/bgm.mp3',{method:'HEAD'}).then(r=>ok(r.ok?'audio/bgm.mp3':null)).catch(()=>ok(null))},80));
+ let soundOn=true,heroIn=true,unlocked=false;const bgm=new Audio();bgm.loop=true;bgm.preload='auto';let hasBgm=false;
+ const tryPlay=m=>{const p=m.play();return p&&p.catch?p.catch(()=>{if(m===hv){hv.muted=true;hv.play().catch(()=>{})}}):Promise.resolve()};
+ const apply=()=>{
+  const vidSound=soundOn&&heroIn;
+  hv.muted=!vidSound;if(hv.src)tryPlay(hv);
+  if(hasBgm){if(soundOn&&!heroIn)tryPlay(bgm);else bgm.pause()}
+  snd.textContent=soundOn?'♪ 關閉聲音':'♪ 開啟聲音';snd.classList.toggle('float',!heroIn);
+ };
  hv.addEventListener('playing',()=>{hv.style.opacity=1});
- blobOf().then(u=>{hv.src=u;hv.load();snd.hidden=false;hv.muted=false;sync();
-  const pl=hv.play();
-  if(pl&&pl.catch)pl.catch(()=>{hv.muted=true;sync();const p2=hv.play();if(p2&&p2.catch)p2.catch(()=>{});
-   const wake=e=>{if(e.target.closest&&e.target.closest('#snd')){off();return}off();hv.muted=false;const p3=hv.play();if(p3&&p3.catch)p3.catch(()=>{hv.muted=true;sync()});sync()};
-   const evs=['pointerup','touchend','click','keydown'],off=()=>evs.forEach(n=>removeEventListener(n,wake,true));
-   evs.forEach(n=>addEventListener(n,wake,true))})}).catch(()=>{hv.remove()});
- snd.addEventListener('click',()=>{hv.muted=!hv.muted;if(!hv.muted){const pl=hv.play();if(pl&&pl.catch)pl.catch(()=>{hv.muted=true;sync()})}sync()});
- const sync=()=>{snd.textContent=hv.muted?'♪ 開啟聲音':'♪ 關閉聲音'};
+ getVid().then(u=>{hv.src=u;hv.load();snd.hidden=false;apply()}).catch(()=>{hv.remove()});
+ getBgm().then(u=>{if(!u)return;bgm.src=u;hasBgm=true;snd.hidden=false;apply()});
+ const heroIO=new IntersectionObserver(es=>{heroIn=es[0].isIntersecting;apply()},{threshold:.25});heroIO.observe(hero);
+ const unlock=e=>{if(unlocked)return;unlocked=true;['pointerup','touchend','click','keydown'].forEach(n=>removeEventListener(n,unlock,true));
+  if(e.target.closest&&e.target.closest('#snd'))return;
+  if(hasBgm&&heroIn){const p=bgm.play();if(p&&p.then)p.then(()=>{if(heroIn)bgm.pause()}).catch(()=>{})}
+  apply()};
+ ['pointerup','touchend','click','keydown'].forEach(n=>addEventListener(n,unlock,true));
+ snd.addEventListener('click',()=>{soundOn=!soundOn;apply()});
  const cd=document.getElementById('count'),T=new Date('2027-05-15T00:00:00+08:00');
  const tick=()=>{const ms=T-Date.now();if(ms<0){cd.innerHTML='<div><b>出發囉</b><small>旅途愉快</small></div>';return}const d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;cd.innerHTML=`<div><b>${d}</b><small>天</small></div><div><b>${hh}</b><small>小時</small></div><div><b>${m}</b><small>分鐘</small></div>`};
  tick();setInterval(tick,30000);
