@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>曲阜北京家庭路書</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E5%9C%A8%E5%AD%94%E5%AD%90%E6%95%85%E9%87%8C%E5%80%9F%E4%B8%80%E7%B8%B7%E6%9B%B8%E9%A6%99%E5%88%B0%E5%8C%97%E5%B9%B3%E5%9F%8E%E4%B8%8B%E6%BA%AB%E7%9B%9E%E8%88%8A%E8%8C%B6%EF%BC%8C%EF%BC%9B%E3%80%82%E5%AE%B6%E6%97%8F&display=block" rel="stylesheet">
@@ -229,6 +229,31 @@ footer ul{padding-left:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.steps li{opacity:1;transform:none}}
 @media(max-width:860px){.vbody,.mapwrap{grid-template-columns:minmax(0,1fr)}.vbody{min-height:0}.count div{min-width:64px}.count b{font-size:24px}.hint{display:none}.legend{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.fig{aspect-ratio:1/1.25}}
 @media(max-width:520px){body{font-size:17px}.steps li{grid-template-columns:24px 58px minmax(0,1fr);gap:8px}.steps .go{font-size:15px}.fig .lab{font-size:13px}.fig .area{display:none}.rail,.railnav{display:none}.sec-head .lede{margin-bottom:0}.tabs{position:sticky;top:57px;z-index:5;background:var(--card)}.swipe{display:block;padding-bottom:14px}.vright{padding:18px 18px 8px}.flip{height:190px}.flip .f b{font-size:20px}.mapwrap{display:flex;flex-direction:column-reverse}.legend{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;padding-bottom:4px}.lg{flex:none;width:170px}.fig{aspect-ratio:1/1.1}.hero h1{font-size:46px}.count{bottom:84px}}
+
+/* overview: route line (style E) */
+#overview{background:var(--bg)}
+.route9{position:relative;max-width:640px;margin:26px auto 0;padding-left:58px}
+.route9 .rl{position:absolute;left:24px;top:30px;bottom:30px;width:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.route9 .rl i{position:absolute;inset:0;background:linear-gradient(var(--gold) 0 42%,var(--acc) 47% 100%);transform:scaleY(0);transform-origin:top;transition:transform 2.2s cubic-bezier(.3,.7,.2,1)}
+.route9.on .rl i{transform:none}
+.route9 .lb{font-family:"Noto Serif TC",serif;font-weight:900;letter-spacing:.35em;color:var(--c);margin:0 0 6px;font-size:15px}
+.route9 .st{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;padding:12px 12px 12px 0;cursor:pointer;border-radius:14px;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease,background .2s}
+.route9.on .st{opacity:1;transform:none;transition-delay:calc(var(--i)*170ms),calc(var(--i)*170ms),0s}
+.route9 .st:hover{background:var(--panel)}
+.route9 .st::before{content:"";position:absolute;left:-43px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--bg);border:5px solid var(--c);box-sizing:border-box}
+.route9 .st .tx{flex:1}
+.route9 .st b{display:block;font-size:17px;line-height:1.4}
+.route9 .st small{display:block;color:var(--soft);font-size:14px}
+.route9 .st .dt{font-family:"Noto Serif TC",serif;font-weight:900;color:var(--c);font-size:14px;letter-spacing:.05em}
+.route9 svg.ic{width:30px;height:30px;fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.85}
+.route9 .xf{position:relative;display:flex;align-items:center;gap:12px;margin:8px 0 16px -58px;font-size:14px;color:var(--soft);opacity:0;transition:opacity .6s ease calc(var(--i)*170ms)}
+.route9.on .xf{opacity:1}
+.route9 .xf span{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);flex:none}
+.route9 .xf svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.route9 .xf b{color:var(--ink);display:block;font-size:15px}
+.route9 .end{margin:6px 0 0 -58px;display:flex;gap:10px;flex-wrap:wrap;padding-left:58px;color:var(--soft);font-size:14px}
+.route9 .end i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.route9 .rl i,.route9 .st,.route9 .xf{transition:none;transform:none;opacity:1}}
 </style>
 </head>
 <body class="locked">
@@ -283,8 +308,13 @@ footer ul{padding-left:18px}
 </header>
 
 <nav class="nav" aria-label="章節"><div class="scroll">
-  <a href="#days">九天行程</a><a href="#food">北京美食</a><a href="#map">景點地圖</a>
+  <a href="#overview">九天一覽</a><a href="#days">九天行程</a><a href="#food">北京美食</a><a href="#map">景點地圖</a>
 </div></nav>
+
+<section class="band" id="overview"><div class="wrap">
+  <div class="sec-head reveal"><div><h2>九天一覽</h2><p class="lede">一站一天，點任何一站看那天的完整行程。</p></div></div>
+  <div class="route9" id="route9"></div>
+</div></section>
 
 <section class="band" id="days"><div class="wrap">
   <div class="sec-head reveal">
@@ -319,6 +349,7 @@ footer ul{padding-left:18px}
   <p>這份路書會持續更新，請每次都從同一個連結打開。交通時間與門票規則為約略值，出發前以 12306 與各景點官方公告為準。插畫為示意。</p>
   <div id="credits"></div>
 </div></footer>
+
 
 <script>
 {
@@ -505,6 +536,25 @@ function show(i,scroll){
  if(scroll)document.getElementById('viewer').scrollIntoView({behavior:'smooth',block:'start'});
 }
 rail.addEventListener('click',e=>{const b=e.target.closest('.pc');if(b){pane='plan';show(+b.dataset.i,true)}});
+/* overview route (style E) */
+{
+const OI={plane:'<path d="M3 13l7-1 5-8h2l-2 8 5 1 2-3h1l-1 4 1 4h-1l-2-3-5 1 2 8h-2l-5-8-7-1z"/>',temple:'<path d="M3 21h18M5 21v-7h14v7M4 14l8-4 8 4M6 10l6-4 6 4M12 3v3M10 21v-4h4v4"/>',statue:'<circle cx="12" cy="5" r="2.5"/><path d="M8 21l1-11h6l1 11M7 21h10M9 13h6"/>',mount:'<path d="M2 20l6-10 4 6 3-4 7 8z"/><path d="M8 10l1.5 2.5"/>',gate:'<path d="M3 21h18M5 21V11h14v10M3 11l9-5 9 5M7 8l5-3 5 3M10 21v-5a2 2 0 014 0v5"/>',palace:'<path d="M2 21h20M4 21v-6h16v6M3 15l9-4 9 4M5 11l7-3 7 3M8 21v-3M12 21v-3M16 21v-3"/>',wall:'<path d="M2 18l5-6 4 3 5-7 6 5"/><path d="M5 14v-3h3v2M14 9V6h3v4"/>',lake:'<path d="M2 17c3-2 5-2 8 0s5 2 8 0 3-1 4-1M4 13a8 6 0 0116 0"/><path d="M12 4v5"/>',train:'<rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M9 21l-2-4M15 21l2-4M8.5 13.5h.01M15.5 13.5h.01"/>',heaven:'<path d="M4 21h16M6 21v-4h12v4M5 17l7-3 7 3M7 14l5-3 5 3M8.5 11l3.5-3 3.5 3M12 5v3"/>'};
+const OK=['plane','statue','temple','mount','gate','palace','wall','lake','heaven'];
+const OX=['交通日，傍晚到曲阜入住','孔子出生地，下午看博物館','平日人少，穿好走的鞋','搭索道上南天門','高鐵進京，只在飯店附近走走','5/13 晚上 8 點搶故宮票','包車，纜車上長城','晚上三里屯','看航班時間調整'];
+const svg=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${OI[k]}</svg>`;
+const box=document.getElementById('route9');
+if(box&&typeof days!=='undefined'){
+ const qf=i=>i<4;
+ box.innerHTML='<div class="rl"><i></i></div><p class="lb" style="--c:var(--gold)">曲阜段</p>'+days.map((d,i)=>{
+  const c=qf(i)?'var(--gold)':'var(--acc)';
+  const x=i===4?`<div class="xf" style="--i:${i}"><span><svg viewBox="0 0 24 24" aria-hidden="true">${OI.train}</svg></span><div><b>5/19 換乘高鐵</b>曲阜東 → 北京南</div></div><p class="lb" style="--c:var(--acc)">北京段</p>`:'';
+  return x+`<button type="button" class="st" data-i="${i}" style="--c:${c};--i:${i}"><span class="tx"><span class="dt">第 ${i+1} 天・${d.date}（${d.wk}）</span><b>${d.title}</b><small>${d.city}・${OX[i]||''}</small></span>${svg(OK[i]||'gate')}</button>`;
+ }).join('')+'<div class="end"><span><i style="background:var(--gold)"></i>曲阜 4 天</span><span><i style="background:var(--acc)"></i>北京 5 天</span></div>';
+ box.addEventListener('click',e=>{const b=e.target.closest('.st');if(b){pane='plan';show(+b.dataset.i,true)}});
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){box.classList.add('on');io.disconnect()}},{threshold:.15});io.observe(box)}else box.classList.add('on');
+}
+}
+
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 vbody.addEventListener('click',e=>{const s=e.target.closest('[data-p]');if(s){pane=s.dataset.p;show(cur);return}const g=e.target.closest('[data-go]');if(g)show(cur+ +g.dataset.go)});
 let tx=null;
