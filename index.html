@@ -702,8 +702,8 @@ document.querySelector('#app .stage').addEventListener('click',e=>{
 const mk=id=>{const el=document.getElementById(id);if(!el)return null;const b=atob(el.textContent.trim());const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const a=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})));a.volume=.7;a.preload='auto';a.loop=true;return a};
 const A=mk('bgm64');let musicOn=true,started=false;
 window.__amusic=()=>{if(!A)return;if(started&&musicOn&&!document.hidden){if(A.paused)A.play().catch(()=>{})}else if(!A.paused)A.pause()};
-window.__primeMusic=()=>{if(!A||started)return;A.muted=true;const p=A.play();if(p&&p.then)p.then(()=>{if(!started)A.pause();A.muted=false}).catch(()=>{A.muted=false})};
-window.__inkMusic=()=>{started=true;if(A){A.muted=false;A.currentTime=0}window.__amusic()};
+window.__primeMusic=()=>{if(!A||started)return;A.muted=true;A.volume=0;const p=A.play();A.pause();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>{if(!started){A.pause();A.currentTime=0}},0)};
+window.__inkMusic=()=>{started=true;if(A){A.muted=false;A.volume=.7;A.currentTime=0}window.__amusic()};
 $('asnd').onclick=()=>{musicOn=!musicOn;$('asnd').setAttribute('aria-pressed',musicOn);$('asnd').textContent=musicOn?'♪ 音樂開':'♪ 音樂關';window.__amusic()};
 document.addEventListener('visibilitychange',()=>window.__amusic());
 window.__startTrip=()=>{if(window.__cvoff)return;window.__cvoff=true;clearTimeout(cvT);const v=document.getElementById('herovid');if(v){v.muted=true;v.pause()}const cs=document.getElementById('cvsnd');if(cs)cs.hidden=true;const g=document.getElementById('gate');if(g)g.classList.add('go')};
