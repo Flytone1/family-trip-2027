@@ -179,20 +179,20 @@ body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:
 if(/embed/.test(location.hash))document.body.classList.add('embed');
 const NS='http://www.w3.org/2000/svg';
 const W=document.getElementById('world');
-const DAY={1:{c:'#7d8c88',d:'5/15（六）',t:'高鐵到曲阜東，進城入住'},2:{c:'#b08a4a',d:'5/16（日）',t:'尼山聖境・孔子博物館'},3:{c:'#2f5d50',d:'5/17（一）',t:'三孔：孔廟・孔府・孔林'},4:{c:'#4a7398',d:'5/18（二）',t:'泰山一日遊（可選）'}};
+const DAY={1:{c:'#7d8c88',d:'5/15（六）',t:'高鐵到曲阜東，進城入住'},2:{c:'#b08a4a',d:'5/16（日）',t:'拜訪親戚・尼山聖境夜遊'},3:{c:'#2f5d50',d:'5/17（一）',t:'三孔・馬車往孔林・五馬祠街'},4:{c:'#4a7398',d:'5/18（二）',t:'泰山一日遊・足浴・家族晚餐'}};
 const S=[
  {k:'east',n:'曲阜東站',x:860,y:770,s:'station',w:96,d:1,t:'高鐵從北京南到這裡，計程車進城約 20 分'},
  {k:'hotel',n:'古城住宿・散步',x:370,y:820,s:'hutong',w:86,d:1,t:'住三孔附近老城區（待確認），有體力再到古城散步'},
- {k:'nishan',n:'尼山聖境',x:800,y:1250,s:'nishan',w:150,d:2,t:'孔子出生地，園區大，有接駁車；車程約 30 分'},
- {k:'museum',n:'孔子博物館',x:720,y:1010,s:'museum',w:96,d:2,t:'室內，下午避太陽；多數週一休館'},
+ {k:'nishan',n:'尼山聖境',x:800,y:1250,s:'nishan',w:150,d:2,t:'下午看金聲玉振，晚上燈光與煙火演出；車程約 30 分'},
+ {k:'museum',n:'孔子博物館（備案）',x:720,y:1010,s:'museum',w:96,d:0,t:'室內，下午避太陽；多數週一休館'},
  {k:'kongmiao',n:'孔廟',x:455,y:770,s:'palace',w:118,d:3,t:'上午先看，約 2 小時，石板地多'},
  {k:'kongfu',n:'孔府',x:575,y:670,s:'hallG',w:90,d:3,t:'就在孔廟東邊，步行可到'},
- {k:'konglin',n:'孔林',x:470,y:350,s:'grove',w:118,d:3,t:'下午搭計程車到入口，園內有觀光車'},
- {k:'kfc',n:'孔府菜（待確認）',x:585,y:800,s:'f-dish',w:58,d:3,food:1,t:'想吃可以試孔府菜，餐廳待確認'},
+ {k:'konglin',n:'孔林',x:470,y:350,s:'grove',w:118,d:3,t:'搭傳統馬車往孔林，園內搭電瓶車'},
+ {k:'kfc',n:'五馬祠街',x:300,y:700,s:'f-dish',w:58,d:3,food:1,t:'逛街、小吃、地方料理'},
  {k:'taishan',n:'泰山',x:840,y:200,s:'taishan',w:150,d:4,t:'曲阜東 → 泰安 高鐵 20–30 分，索道上南天門'},
  {k:'gate',n:'萬仞宮牆（南門）',x:455,y:905,s:'tower',w:80,d:0,t:'古城正南門，晚上有燈'}
 ];
-const ROUTE={1:['east','hotel'],2:['nishan','museum'],3:['kongmiao','kongfu','konglin','kfc'],4:['taishan']};
+const ROUTE={1:['east','hotel'],2:['nishan'],3:['kongmiao','kongfu','konglin','kfc'],4:['taishan']};
 const by=Object.fromEntries(S.map(s=>[s.k,s]));
 const el=(t,a,p=W)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 /* seeded noise for a hand-drawn line */
