@@ -200,7 +200,14 @@ body.appmode .gate.go:not(.off){opacity:1;visibility:visible}
 .seal3{position:absolute!important;left:-3.2em;bottom:-.4em;margin:0!important;font-size:14px}
 .verse{margin-top:16svh}
 .cvsnd{position:absolute;z-index:5;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(10,20,18,.45);color:#fff;font:700 14px "Noto Sans TC",sans-serif;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
-.cvsnd[hidden]{display:none}
+.cvsnd,#app .snd,body.appmode .hero>.snd{display:none!important}
+/* iPhone: an autoplaying <video> can paint over its siblings, so give the cover's layers their own order */
+body.appmode .hero{isolation:isolate}
+body.appmode .hero>video,body.appmode .hero>img,body.appmode .hero>svg{z-index:0}
+body.appmode .hero::after{z-index:1}
+body.appmode .hero .in{z-index:3;-webkit-transform:translateZ(0);transform:translateZ(0)}
+body.appmode .hero .count{z-index:3;-webkit-transform:translate3d(-50%,0,0);transform:translate3d(-50%,0,0)}
+body.appmode .hero .enterapp{z-index:4;-webkit-transform:translate3d(-50%,0,0);transform:translate3d(-50%,0,0)}
 .plum{width:min(50vw,240px)!important}
 .enterapp{position:absolute;z-index:5;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:50px;padding:0 30px;border-radius:999px;border:0;background:#e8c88a;color:#1c2421;font:900 17px "Noto Sans TC",sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
 .verse .col{font-size:clamp(24px,min(9vw,calc((100svh - 240px) / 15.5)),46px)!important}
@@ -258,7 +265,6 @@ body.appmode .gate.go:not(.off){opacity:1;visibility:visible}
   <div class="count" id="count" aria-label="出發倒數"></div>
   <span class="hint">往下滑看行程 ↓</span>
   <button type="button" class="enterapp" id="enterapp" onclick="window.__startTrip&&window.__startTrip()">進入</button>
-  <button type="button" class="cvsnd" id="cvsnd" hidden>🔊 點一下開啟聲音</button>
 </header>
 
 <nav class="nav" aria-label="章節"><div class="scroll">
@@ -702,14 +708,10 @@ $('asnd').onclick=()=>{musicOn=!musicOn;$('asnd').setAttribute('aria-pressed',mu
 document.addEventListener('visibilitychange',()=>window.__amusic());
 window.__startTrip=()=>{if(window.__cvoff)return;window.__cvoff=true;clearTimeout(cvT);const v=document.getElementById('herovid');if(v){v.muted=true;v.pause()}const cs=document.getElementById('cvsnd');if(cs)cs.hidden=true;const g=document.getElementById('gate');if(g)g.classList.add('go')};
 window.__enterApp=()=>{document.documentElement.classList.add('appmode');$('app').classList.add('on');started=true;window.__amusic()};
-/* cover: stays about 10 s (counted from when the video starts; a tap that turns the sound on starts the 10 s again), then moves on to the boarding pass */
-let cvT=null,cvTapped=false;const arm=()=>{clearTimeout(cvT);cvT=setTimeout(()=>window.__startTrip(),10000)};
-{const v=document.getElementById('herovid'),cs=document.getElementById('cvsnd');
- if(v){v.addEventListener('playing',()=>{if(!cvT)arm()},{once:true});
-  const sync=()=>{if(cs)cs.hidden=window.__cvoff||!v.muted||v.paused};v.addEventListener('volumechange',sync);v.addEventListener('playing',sync)}
- if(cs)cs.addEventListener('click',()=>{if(v){v.muted=false;v.play().catch(()=>{})}});
- addEventListener('pointerup',e=>{if(window.__cvoff||cvTapped||e.target.closest('#enterapp'))return;cvTapped=true;arm()},true);
- setTimeout(()=>{if(!cvT&&!window.__cvoff)arm()},4000)}
+/* cover: plays with sound if the browser allows it, otherwise muted until the first touch anywhere (no sound buttons);
+   moves on to the boarding pass 8 s after the video starts */
+let cvT=null;const arm=()=>{if(cvT)return;cvT=setTimeout(()=>window.__startTrip(),8000)};
+{const v=document.getElementById('herovid');if(v)v.addEventListener('playing',arm,{once:true});setTimeout(arm,3000)}
 setCity();show('ov');
 })();
 </script>
