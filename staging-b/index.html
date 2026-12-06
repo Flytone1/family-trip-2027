@@ -474,6 +474,30 @@
 #app .gtx dl{margin:10px 0 0;display:grid;grid-template-columns:40px 1fr;gap:6px 8px;font-size:13px}
 #app .gtx dt{font:600 12px "Noto Serif TC",serif;letter-spacing:.2em;color:var(--c)}
 #app .gtx dd{margin:0}
+#app #p-map{padding-top:0}
+#app .m3{flex:1;display:flex;flex-direction:column;min-height:0;padding-top:env(safe-area-inset-top)}
+#app .m3 .gds{flex:none}
+#app .mmap{position:relative;flex:none;height:40%;margin:0 14px;border-radius:18px;overflow:hidden;background:#f6eedc;box-shadow:0 10px 24px -18px rgba(30,25,15,.6);transition:height .35s ease}
+#app .m3.big .mmap{height:calc(100% - 64px)}
+#app .mmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#app .mtool{position:absolute;left:8px;top:8px;right:8px;display:flex;gap:6px;pointer-events:none}
+#app .mtool button{pointer-events:auto;border:0;border-radius:999px;padding:4px 11px;font-size:11.5px;background:rgba(255,253,249,.92);color:#3a3b38;box-shadow:0 4px 12px -6px rgba(0,0,0,.35)}
+#app .mtool button[aria-current=true]{background:#1b1c1c;color:#fff}
+#app .mtool .mx{margin-left:auto}
+#app .mls{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:10px 16px calc(80px + env(safe-area-inset-bottom))}
+#app .m3.big .mls{display:none}
+#app .mhint{margin:6px 2px;font-size:13px;color:#7c7972}
+#app .mho{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#55534e;padding:0 0 8px}
+#app .mho i{flex:none;width:24px;height:24px;border-radius:7px;background:#1b1c1c;color:#fff;font-style:normal;display:grid;place-items:center;font-size:11px}
+#app .mst{display:flex;gap:10px;align-items:flex-start;background:#fffdf9;border-radius:14px;padding:10px 12px;box-shadow:0 8px 20px -16px rgba(0,0,0,.5);border:1.5px solid transparent;cursor:pointer}
+#app .mst.on{border-color:var(--c)}
+#app .mst>i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}
+#app .mst b{display:block;font:900 16px/1.35 "Noto Serif TC",serif}
+#app .mst em{display:block;font-style:normal;font-size:12.5px;color:#6c6a64;line-height:1.5}
+#app .mbt{display:flex;gap:6px;margin-top:6px}
+#app .mbt a{font-size:11.5px;padding:3px 11px;border-radius:999px;background:var(--c);color:#fff;text-decoration:none}
+#app .mbt a.g{background:#ece6db;color:#3a3b38}
+#app .mleg{height:12px;margin-left:23px;border-left:2px dashed #cfc6b6}
 @media (min-width:481px){#app{border-radius:28px;inset:20px auto;left:50%;transform:translateX(-50%);width:420px;box-shadow:0 30px 80px -30px #000}}
 @media (prefers-reduced-motion:reduce){#app .panel{animation:none}
 #app .cover{transition:none}}
@@ -1418,7 +1442,7 @@ const C=i=>isQ(i)?'var(--qf)':'var(--bj)';
 const CN=i=>isQ(i)?'曲阜':'北京';
 const tag=i=>`<span class="ct" style="--c:${C(i)}">${CN(i)}</span>`;
 let cur=0,tab='ov';
-const BMODE=/staging-b/.test(location.pathname)||/[?&]b=1/.test(location.search);
+const BMODE=!/\/staging\//.test(location.pathname)||/[?&]b=1/.test(location.search);
 const V={ov:BMODE?8:4,day:BMODE?4:3};
 const $=id=>document.getElementById(id);
 const setCity=()=>{window.__amusic&&window.__amusic();$('acity').textContent=CN(cur);$('acity').style.setProperty('--c',C(cur))};
@@ -1484,14 +1508,21 @@ function dots(){const ds=$('adots');if(ds)[...ds.children].forEach((e,j)=>e.clas
 
 /* ---------- map ---------- */
 const ROUTE={1:['曲阜東站','古城住宿・散步'],2:['尼山聖境'],3:['孔廟','孔府','孔林','五馬祠街'],4:['泰山'],5:['北京南站','前門大街','大柵欄','烤鴨晚餐','天安門廣場'],6:['故宮','景山公園','北海公園','護國寺小吃'],7:['慕田峪長城','北溝村農家菜','簋街小龍蝦'],8:['頤和園','圓明園','北京大學','清華大學','三里屯'],9:['天壇','牛街清真小吃']};
-let mapSrc='',mapFull='';
+let mapSrc='',mapFull='',mRoute=null,mBig=false;
+const NAVQ={'烤鴨晚餐':'前門 烤鴨','古城住宿・散步':'曲阜明故城','天安門廣場':'天安門廣場','北京南站':'北京南站'};
+const navq=n=>(NAVQ[n]||n).replace(/（.*?）/g,'');
+function renderStops(){const el=$('astops');if(!el)return;const d=days[cur],q=mapFull?mapFull==='q':isQ(cur),city=q?'曲阜':'北京';
+ if(mapFull||!mRoute||!mRoute.stops.length){el.innerHTML=`<p class="mhint">${mapFull?'這是'+city+'全圖。點地圖上的小房子看說明，右下角可以放大縮小。':'這天的路線載入中…'}</p>`;return}
+ el.innerHTML=`<div class="mho"><i>宿</i><span>從住處出發・${d.stay}</span></div>`+mRoute.stops.map((s,j)=>`${j?'<div class="mleg"></div>':''}<div class="mst" data-fk="${s.k}" style="--c:${C(cur)}"><i>${j+1}</i><div><b>${s.n}</b><em>${s.t}</em><div class="mbt"><a href="https://uri.amap.com/search?keyword=${encodeURIComponent(navq(s.n))}&city=${encodeURIComponent(city)}&callnative=1" target="_blank" rel="noopener">高德導航</a><a class="g" href="https://maps.apple.com/?q=${encodeURIComponent(navq(s.n)+' '+city)}" target="_blank" rel="noopener">Apple 地圖</a></div></div></div>`).join('')}
+addEventListener('message',e=>{const m=e.data||{};if(m.mapRoute){mRoute=m.mapRoute;renderStops()}});
 function renderMap(){const p=$('p-map');
- if(!p.firstChild){p.innerHTML=`<div class="full" id="afull"><button type="button" data-city="q" style="--c:var(--qf)">曲阜全圖</button><button type="button" data-city="b" style="--c:var(--bj)">北京全圖</button></div><div class="ds" id="amds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}"><b>${i+1}</b><span>${x.date}</span><i></i></button>`).join('')}</div><div class="mapf"><iframe id="amf" title="手繪地圖"></iframe></div><div class="stops" id="astops"></div>`}
+ if(!p.firstChild){p.innerHTML=`<div class="m3"><div class="gds" id="amds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}"><b>${x.date.split('/')[1]}</b><span>${x.wk}</span></button>`).join('')}</div><div class="mmap"><iframe id="amf" title="手繪地圖"></iframe><div class="mtool" id="afull"><button type="button" data-city="q">曲阜全圖</button><button type="button" data-city="b">北京全圖</button><button type="button" class="mx" data-mx="1">⤢ 放大</button></div></div><div class="mls" id="astops"></div></div>`}
  const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}#embed&d=${mapFull?0:cur+1}`,mf=$('amf');
- if(!mapSrc.startsWith(f))mf.src=src;else mf.contentWindow?mf.contentWindow.location.replace(src):mf.src=src;mapSrc=src;
- $('amds').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',!mapFull&&j===cur));$('afull').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.city===mapFull));
- 
- $('astops').innerHTML=(mapFull?['點地圖上的小房子看說明，右下角可放大']:ROUTE[cur+1]||[]).map((n,j)=>mapFull?`<span style="padding-left:10px">${n}</span>`:`<span style="--c:${C(cur)}"><b>${j+1}</b>${n}</span>`).join('')}
+ mRoute=null;if(!mapSrc.startsWith(f))mf.src=src;else mf.contentWindow?mf.contentWindow.location.replace(src):mf.src=src;mapSrc=src;
+ p.querySelector('.m3').classList.toggle('big',mBig);const mx=p.querySelector('[data-mx]');mx.textContent=mBig?'⤡ 縮小':'⤢ 放大';
+ $('amds').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',!mapFull&&j===cur));$('afull').querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-current',b.dataset.city===mapFull));
+ const on=$('amds').querySelector('[aria-current=true]');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+ renderStops()}
 
 /* ---------- food ---------- */
 const FD={duck:4,bun:5,shrimp:6,bag:7,bowl:8};
@@ -1513,6 +1544,8 @@ document.querySelector('#app .stage').addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){cur=+g.dataset.go;setCity();show('day');return}
  const fc=e.target.closest('[data-city]');if(fc){mapFull=fc.dataset.city;renderMap();return}
  const pk=e.target.closest('[data-pick]');if(pk){mapFull='';go(+pk.dataset.pick);return}
+ const mxb=e.target.closest('[data-mx]');if(mxb){mBig=!mBig;const m3=document.querySelector('#app .m3');m3.classList.toggle('big',mBig);mxb.textContent=mBig?'⤡ 縮小':'⤢ 放大';setTimeout(()=>{const f=document.querySelector('#app .mmap iframe');f&&f.contentWindow&&f.contentWindow.postMessage({fit:1},'*')},380);return}
+ const fk=e.target.closest('[data-fk]');if(fk&&!e.target.closest('a')){const f=document.querySelector('#app .mmap iframe');f&&f.contentWindow&&f.contentWindow.postMessage({focus:fk.dataset.fk},'*');document.querySelectorAll('#app .mst').forEach(x=>x.classList.toggle('on',x===fk));return}
  const s=e.target.closest('[data-p]');if(s){pane=s.dataset.p;renderDay()}});
 /* ---------- music: one track (the family's ink-scene song), looping. Primed on the 確認登機 tap,
    starts when the ink calligraphy begins, then plays on through the app; can be switched off in the app. ---------- */
