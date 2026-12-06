@@ -159,7 +159,7 @@ body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:
 if(/embed/.test(location.hash))document.body.classList.add('embed');
 const NS='http://www.w3.org/2000/svg';
 const W=document.getElementById('world');
-const DAY={5:{c:'#c0805a',d:'5/19（三）',t:'到北京、前門大柵欄散步'},6:{c:'#b08a4a',d:'5/20（四）',t:'故宮・景山・北海・護國寺'},7:{c:'#4f8a6e',d:'5/21（五）',t:'慕田峪長城・簋街'},8:{c:'#4a7398',d:'5/22（六）',t:'頤和園・圓明園・清華北大・三里屯'},9:{c:'#8a6d9c',d:'5/23（日）',t:'天壇・牛街・回程'}};
+const DAY={5:{c:'#c0805a',d:'5/19（三）',t:'到北京、前門大柵欄散步'},6:{c:'#b08a4a',d:'5/20（四）',t:'故宮・景山・北海・護國寺'},7:{c:'#4f8a6e',d:'5/21（五）',t:'慕田峪長城・北溝村・簋街'},8:{c:'#4a7398',d:'5/22（六）',t:'頤和園・圓明園・清華北大・三里屯'},9:{c:'#8a6d9c',d:'5/23（日）',t:'天壇・牛街・回程'}};
 /* x, y = ground point; s = symbol; w = drawn width; ly = label offset */
 const S=[
  {k:'nan',n:'北京南站',x:470,y:1172,s:'station',w:96,d:5,t:'高鐵從曲阜東到這裡，搭車到飯店'},
@@ -172,6 +172,7 @@ const S=[
  {k:'beihai',n:'北海公園',x:418,y:680,s:'dagoba',w:84,d:6,t:'白塔、湖邊，可搭船'},
  {k:'huguo',n:'護國寺小吃',x:340,y:615,s:'f-bowl',w:58,d:6,food:1,t:'晚餐，驢打滾、豌豆黃、炸糕'},
  {k:'mutian',n:'慕田峪長城',x:840,y:168,s:'wall',w:150,d:7,t:'包車約 1.5 小時，搭纜車上長城'},
+ {k:'beigou',n:'北溝村農家菜',x:700,y:240,s:'f-bowl',w:58,d:7,food:1,t:'午餐，長城腳下的農家菜'},
  {k:'guijie',n:'簋街小龍蝦',x:720,y:650,s:'f-cray',w:58,d:7,food:1,t:'晚餐，麻辣小龍蝦'},
  {k:'yihe',n:'頤和園',x:175,y:330,s:'summer',w:110,d:8,t:'長廊、石舫、十七孔橋'},
  {k:'yuanming',n:'圓明園',x:330,y:300,s:'ruins',w:92,d:8,t:'西洋樓遺址'},
@@ -182,7 +183,7 @@ const S=[
  {k:'niujie',n:'牛街清真小吃',x:330,y:950,s:'f-skew',w:58,d:9,food:1,t:'清真早午餐'},
  {k:'gongwang',n:'恭王府（備案）',x:415,y:550,s:'hallG',w:70,d:0,t:'備案，可換掉 5/20 的北海'}
 ];
-const ROUTE={5:['nan','qianmen','dashilan','duck','tam'],6:['gugong','jingshan','beihai','huguo'],7:['mutian','guijie'],8:['yihe','yuanming','pku','thu','sanli'],9:['tiantan','niujie']};
+const ROUTE={5:['nan','qianmen','dashilan','duck','tam'],6:['gugong','jingshan','beihai','huguo'],7:['mutian','beigou','guijie'],8:['yihe','yuanming','pku','thu','sanli'],9:['tiantan','niujie']};
 const by=Object.fromEntries(S.map(s=>[s.k,s]));
 const el=(t,a,p=W)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 /* seeded noise for a hand-drawn line */

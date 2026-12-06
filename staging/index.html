@@ -1169,7 +1169,7 @@ const DATA={
    "date": "5/21",
    "wk": "五",
    "city": "北京・東北",
-   "title": "慕田峪長城 → 簋街",
+   "title": "慕田峪長城 → 北溝村農家菜 → 簋街",
    "items": [
     [
      "07:00",
@@ -1183,11 +1183,11 @@ const DATA={
     ],
     [
      "12:00",
-     "午餐",
-     "景區內或山下商業街"
+     "午餐：北溝村農家菜",
+     "離慕田峪很近，包車約 10 分鐘；吃柴雞、虹鱒魚、野菜"
     ],
     [
-     "13:00",
+     "13:30",
      "包車回市區",
      "約 1.5–2 小時"
     ],
@@ -1202,9 +1202,9 @@ const DATA={
      "計程車約 5–10 分"
     ]
    ],
-   "meal": "簋街小龍蝦，幫長輩小孩點不辣口味",
+   "meal": "午餐北溝村農家菜；晚餐簋街小龍蝦，幫長輩小孩點不辣口味",
    "stay": "北京（待確認）",
-   "tip": "包車出發前 1–2 週訂好。城牆上日曬強、風大。",
+   "tip": "包車出發前 1–2 週訂好，請司機中午載去北溝村。城牆上日曬強、風大。",
    "sky": [
     "#cfe4ef",
     "#a6cbe0"
@@ -1369,7 +1369,7 @@ shrimp:'<path d="M6 18.4c-2-5 1-11.2 7-11.2 4 0 6 3 6 6-3-1-6 0-7 3l-2 3.2" fill
 bag:'<path d="M5 8.2h14l-1 12.8H6z" fill="currentColor" fill-opacity=".12"/><path d="M9 8.2a3 3 0 016 0M9 12h.01M15 12h.01"/>'};
 const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${OI[k]||OI.gate}</svg>`;
 const DK=['plane','statue','temple','mount','gate','palace','wall','lake','heaven'];
-const SHORT=['飛北京，高鐵到曲阜','拜訪親戚・尼山聖境夜遊','三孔・馬車・五馬祠街','泰山・足浴・家族晚餐','高鐵進京・前門散步','故宮・景山・北海','慕田峪長城・簋街','頤和園・圓明園・清北','天壇・牛街・回程'];
+const SHORT=['飛北京，高鐵到曲阜','拜訪親戚・尼山聖境夜遊','三孔・馬車・五馬祠街','泰山・足浴・家族晚餐','高鐵進京・前門散步','故宮・景山・北海','長城・北溝村・簋街','頤和園・圓明園・清北','天壇・牛街・回程'];
 const isQ=i=>i<4;
 const C=i=>isQ(i)?'var(--qf)':'var(--bj)';
 const CN=i=>isQ(i)?'曲阜':'北京';
@@ -1424,7 +1424,7 @@ function renderDay(){const p=$('p-day');
 function dots(){const ds=$('adots');if(ds)[...ds.children].forEach((e,j)=>e.classList.toggle('on',j===cur))}
 
 /* ---------- map ---------- */
-const ROUTE={1:['曲阜東站','古城住宿・散步'],2:['尼山聖境'],3:['孔廟','孔府','孔林','五馬祠街'],4:['泰山'],5:['北京南站','前門大街','大柵欄','烤鴨晚餐','天安門廣場'],6:['故宮','景山公園','北海公園','護國寺小吃'],7:['慕田峪長城','簋街小龍蝦'],8:['頤和園','圓明園','北京大學','清華大學','三里屯'],9:['天壇','牛街清真小吃']};
+const ROUTE={1:['曲阜東站','古城住宿・散步'],2:['尼山聖境'],3:['孔廟','孔府','孔林','五馬祠街'],4:['泰山'],5:['北京南站','前門大街','大柵欄','烤鴨晚餐','天安門廣場'],6:['故宮','景山公園','北海公園','護國寺小吃'],7:['慕田峪長城','北溝村農家菜','簋街小龍蝦'],8:['頤和園','圓明園','北京大學','清華大學','三里屯'],9:['天壇','牛街清真小吃']};
 let mapSrc='',mapFull='';
 function renderMap(){const p=$('p-map');
  if(!p.firstChild){p.innerHTML=`<div class="full" id="afull"><button type="button" data-city="q" style="--c:var(--qf)">曲阜全圖</button><button type="button" data-city="b" style="--c:var(--bj)">北京全圖</button></div><div class="ds" id="amds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}"><b>${i+1}</b><span>${x.date}</span><i></i></button>`).join('')}</div><div class="mapf"><iframe id="amf" title="手繪地圖"></iframe></div><div class="stops" id="astops"></div>`}
