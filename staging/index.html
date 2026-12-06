@@ -303,6 +303,18 @@
 #app .mzdots{position:absolute;left:0;right:0;bottom:0;height:calc(84px + env(safe-area-inset-bottom));padding-top:10px;display:flex;justify-content:center;align-items:flex-start;gap:5px;pointer-events:none;background:linear-gradient(180deg,rgba(247,244,238,0),#f7f4ee 38%)}
 #app .mzdots i{width:4px;height:4px;border-radius:2px;background:#cfc8bb;transition:all .25s}
 #app .mzdots i.on{width:18px;background:var(--c)}
+#app .mzcv{justify-content:flex-start;padding-top:14px;padding-bottom:8px;flex:1 1 auto}
+#app .mzcv:first-child{padding-top:calc(50px + env(safe-area-inset-top))}
+#app .mzcv .nm{top:calc(14px + var(--st,0px))}
+#app .mzcv::before{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35) 30%,rgba(0,0,0,.72))}
+#app .mzcv .nm{font-size:34px}
+#app .mzcv h2{margin:0 0 6px;font-size:16px}
+#app .mzcv .rl{flex:none;margin-top:auto;margin-right:52px;display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.35)}
+#app .mzcv .rl button{display:flex;align-items:baseline;gap:8px;padding:0 2px;height:31px;align-items:center;border:0;border-bottom:1px solid rgba(255,255,255,.2);background:none;color:#fff;text-align:left}
+#app .mzcv .rl b{font:600 18px/1.2 "Noto Serif TC",serif;width:24px;flex:none}
+#app .mzcv .rl span{font-size:11px;opacity:.8;width:12px;flex:none}
+#app .mzcv .rl em{flex:1;font-style:normal;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .mzcv .rl i{font-style:normal;opacity:.6}
 @media (min-width:481px){#app{border-radius:28px;inset:20px auto;left:50%;transform:translateX(-50%);width:420px;box-shadow:0 30px 80px -30px #000}}
 @media (prefers-reduced-motion:reduce){#app .panel{animation:none}
 #app .cover{transition:none}}
@@ -1267,7 +1279,7 @@ function renderOv(){const p=$('p-ov');
  else if(V.ov===2){const row=i=>`<button type="button" class="r" data-go="${i}" style="--c:${C(i)}"><span class="n">${i+1}</span><span class="d">${days[i].date}（${days[i].wk}）</span><b>${SHORT[i]}</b>${icon(DK[i])}</button>`;
   p.innerHTML=`<div class="split"><div class="blk q" style="--c:var(--qf)"><h3>曲阜<small>5/15–5/18・孔子故里</small></h3><div class="rows">${[0,1,2,3].map(row).join('')}</div></div><div class="xfer">${icon('train')}5/19 高鐵 曲阜東 → 北京南</div><div class="blk b" style="--c:var(--bj)"><h3>北京<small>5/19–5/23・北平城下</small></h3><div class="rows">${[4,5,6,7,8].map(row).join('')}</div></div></div>`}
 
- else if(V.ov===4){const cv=(ids,img,name,rng,ttl,first)=>`<div class="mzcv" style="background-image:url(${img})">${first?'<button type="button" class="calbtn" data-v="1">五月行事曆</button>':''}<div class="nm">${name}</div><small>${rng}</small><h2>${ttl}</h2><div class="ch">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b>${days[i].wk}</button>`).join('')}</div></div>`;
+ else if(V.ov===4){const cv=(ids,img,name,rng,ttl,first)=>`<div class="mzcv" style="background-image:url(${img})">${first?'<button type="button" class="calbtn" data-v="1">五月行事曆</button>':''}<div class="nm">${name}</div><small>${rng}</small><h2>${ttl}</h2><div class="rl">${ids.map(i=>`<button type="button" data-go="${i}"><b>${days[i].date.split('/')[1]}</b><span>${days[i].wk}</span><em>${SHORT[i]}</em><i>›</i></button>`).join('')}</div></div>`;
   p.innerHTML=`<div class="mzov">${cv([0,1,2,3],[].concat(PH['nishan']||[])[0]||'','曲阜','5/15 – 5/18・四天','孔子故里，借一縷書香',1)}<div class="mzmid">5/19　高鐵　曲阜東 → 北京南</div>${cv([4,5,6,7,8],[].concat(PH['forbidden-city']||[])[0]||'','北京','5/19 – 5/23・五天','北平城下，溫一盞舊茶',0)}</div>`}
 }
 function ovCard(){const c=$('aovc');if(!c)return;const d=days[cur];
@@ -1310,7 +1322,7 @@ function renderFood(){const p=$('p-food');
  p.innerHTML=`<div class="rail" id="afrail">${foods.map(f=>{const i=FD[f.k]??4;const fp=PH[{bag:'chaoyang'}[f.k]];return `<article class="bigc"><div class="art${fp?' photo':''}" style="--s1:${f.c};--s2:#3b2f25${fp?`;background-image:url(${fp});background-position:center 30%`:''}">${fp?'':hills}<span class="ct" style="--c:var(--bj)">北京</span><span class="pic"><svg viewBox="0 0 24 24">${OI[f.k]||OI.bowl}</svg></span><div class="big"><b style="font-size:32px">${f.n}</b><em>${f.d}</em></div>${fp?'':'<span class="ph">照片待補</span>'}</div><div class="body"><p style="margin:0">${f.t}</p><p class="fd">點「行程」看這天怎麼走。</p></div></article>`}).join('')}</div><div class="hint">← 左右滑看 ${foods.length} 樣美食 →</div>`}
 
 /* ---------- options bar (preview only) ---------- */
-const OPT={ov:[['4','城市封面'],['1','五月行事曆']]};
+const OPT={ov:[['4','雙城行程'],['1','五月行事曆']]};
 function renderOpt(){const o=$('aopt');const list=OPT[tab];if(!list||(tab==='ov'&&V.ov===4)){o.hidden=true;return}o.hidden=false;
  o.innerHTML='版面：'+list.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${+v===V[tab]}">${n}</button>`).join('')}
 $('aopt').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;V[tab]=+b.dataset.v;renderOpt();render()});
