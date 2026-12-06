@@ -446,7 +446,7 @@ const pic=d=>`${art(d.art,d.sky)}<img src="img/${d.img}.jpg" alt="${d.place}" lo
   const fly=document.getElementById('fly'),flown=document.getElementById('flown');
   flown.style.transition='stroke-dashoffset 2.6s cubic-bezier(.45,0,.35,1)';requestAnimationFrame(()=>{flown.style.strokeDashoffset=0});
   document.getElementById('plane').removeAttribute('transform');try{fly.beginElement()}catch(_){}
-  setTimeout(()=>{const r=document.getElementById('bjring');r.setAttribute('opacity','1');r.innerHTML='<animate attributeName="r" from="6" to="26" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" from="1" to="0" dur="1.2s" repeatCount="indefinite"/>';document.getElementById('gnote').textContent='';setTimeout(()=>{gate.classList.add('inking');setTimeout(enter,9600)},700)},2700);
+  setTimeout(()=>{const r=document.getElementById('bjring');r.setAttribute('opacity','1');r.innerHTML='<animate attributeName="r" from="6" to="26" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" from="1" to="0" dur="1.2s" repeatCount="indefinite"/>';document.getElementById('gnote').textContent='';setTimeout(()=>{gate.classList.add('inking');window.__inkMusic&&window.__inkMusic();setTimeout(enter,9600)},700)},2700);
  });
  let entered=false;const enter=()=>{if(entered)return;entered=true;
   hv.muted=true;hv.pause();window.__enterApp&&window.__enterApp();
