@@ -159,7 +159,7 @@ body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:
 if(/embed/.test(location.hash))document.body.classList.add('embed');
 const NS='http://www.w3.org/2000/svg';
 const W=document.getElementById('world');
-const DAY={5:{c:'#c0805a',d:'5/19（三）',t:'前門・大柵欄・什剎海'},6:{c:'#b08a4a',d:'5/20（四）',t:'故宮・景山・北海・天壇・烤鴨'},7:{c:'#4f8a6e',d:'5/21（五）',t:'慕田峪長城・頤和園・銅鍋涮肉'},8:{c:'#4a7398',d:'5/22（六）',t:'尚未安排'},9:{c:'#8a6d9c',d:'5/23（日）',t:'尚未安排'}};
+const DAY={5:{c:'#c0805a',d:'5/19（三）',t:'前門・大柵欄・什剎海'},6:{c:'#b08a4a',d:'5/20（四）',t:'故宮・景山・北海・天壇・烤鴨'},7:{c:'#4f8a6e',d:'5/21（五）',t:'慕田峪長城・頤和園・銅鍋涮肉'},8:{c:'#4a7398',d:'5/22（六）',t:'南鑼鼓巷・正陽門下午茶・宮廷宴'},9:{c:'#8a6d9c',d:'5/23（日）',t:'還沒安排'}};
 /* x, y = ground point; s = symbol; w = drawn width; ly = label offset */
 const S=[
  {k:'nan',n:'北京南站',x:470,y:1172,s:'station',w:96,d:5,t:'高鐵從曲阜東到這裡，搭車到飯店'},
@@ -174,9 +174,11 @@ const S=[
  {k:'yihe',n:'頤和園',x:175,y:330,s:'summer',w:110,d:7,t:'一日遊下午，跟導覽走'},
  {k:'tongguo',n:'銅鍋涮肉',x:650,y:800,s:'f-bowl',w:58,d:7,food:1,t:'晚上回市區吃，店家待確認'},
  {k:'tiantan',n:'天壇',x:665,y:1058,s:'templeR',w:104,d:6,t:'祈年殿、回音壁、圜丘'},
+ {k:'nanluo',n:'南鑼鼓巷',x:600,y:560,s:'hutong',w:84,d:8,t:'胡同小店，可體驗非遺手作'},
+ {k:'zhengyang',n:'正陽門',x:525,y:885,s:'gate',w:92,d:8,t:'下午茶，店家待確認'},
  {k:'gongwang',n:'恭王府（備案）',x:415,y:550,s:'hallG',w:70,d:0,t:'備案，可換掉 5/20 的北海'}
 ];
-const ROUTE={5:['nan','qianmen','dashilan','shichahai'],6:['gugong','jingshan','beihai','tiantan','duck'],7:['mutian','yihe','tongguo'],8:[],9:[]};
+const ROUTE={5:['nan','qianmen','dashilan','shichahai'],6:['gugong','jingshan','beihai','tiantan','duck'],7:['mutian','yihe','tongguo'],8:['nanluo','zhengyang'],9:[]};
 const by=Object.fromEntries(S.map(s=>[s.k,s]));
 const el=(t,a,p=W)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 /* seeded noise for a hand-drawn line */
@@ -265,7 +267,7 @@ function pick(d){cur=d;svg.classList.toggle('daymode',!!d);chips.querySelectorAl
  RL.innerHTML='';NB.innerHTML='';
  W.querySelectorAll('.spot').forEach(g=>{const s=by[g.dataset.k];g.classList.toggle('dim',d&&s.d!==d)});
  if(!d){go(FULL);card.innerHTML=`<h3>全部景點</h3><div class="sub">彩色小圓點是那個景點在第幾天。點日期看那天的路線。</div>`;return}
- const keys=ROUTE[d];if(!keys.length){go(FULL);card.innerHTML=`<h3>第 ${d} 天・${DAY[d].d}</h3><div class="sub">尚未安排</div>`;return}
+ const keys=ROUTE[d];if(!keys.length){go(FULL);card.innerHTML=`<h3>第 ${d} 天・${DAY[d].d}</h3><div class="sub">還沒安排</div>`;return}
  const pts=keys.map(k=>by[k]),c=DAY[d].c,path=curve(pts);
  el('path',{d:path,class:'routeBg'},RL);const r=el('path',{d:path,class:'route',stroke:c},RL);
  if(!TX){const L=r.getTotalLength();r.style.strokeDasharray=`${L}`;r.style.strokeDashoffset=L;r.getBoundingClientRect();r.style.transition='stroke-dashoffset 1.6s ease .5s';r.style.strokeDashoffset=0;
