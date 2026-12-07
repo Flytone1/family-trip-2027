@@ -745,14 +745,19 @@
 #app .ms2 .mst .mi{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.6;margin:4px 0 0}
 #app .ms2 .mst b{font-size:17px}
 #app .ms2 .mls{padding-top:8px}
-#app .pov .phl{padding-top:12px;padding-bottom:14px}
+#app .pov .phl{padding-top:26px;padding-bottom:16px}
 #app .pov .phc{flex:0 0 56%!important;transition:transform .25s ease,box-shadow .25s ease;transform-origin:50% 60%}
 #app .pov .phc .im{aspect-ratio:4/5!important}
-#app .pov .phc.sel{transform:scale(1.06);z-index:2;position:relative}
+#app .pov .phc.sel{transform:translateY(-8px) scale(1.08);z-index:2;position:relative;animation:popup .42s cubic-bezier(.34,1.56,.64,1)}
+
+@keyframes popup{0%{transform:none}60%{transform:translateY(-12px) scale(1.1)}100%{transform:translateY(-8px) scale(1.08)}}
 #app .pov .phc.sel .im{box-shadow:0 14px 26px -14px rgba(0,0,0,.6);outline:3px solid var(--c,#9c7a46);outline-offset:-3px}
-#app .pov .phc.sel::after{content:"再點一次進入 ›";position:absolute;left:50%;top:34%;transform:translateX(-50%);white-space:nowrap;background:rgba(20,18,15,.78);color:#fff;font:500 11.5px "Noto Sans TC",sans-serif;padding:4px 9px;border-radius:999px;letter-spacing:.05em}
+#app .pov .phc.hint::after{content:"再次點擊進入";position:absolute;left:50%;top:34%;transform:translateX(-50%);white-space:nowrap;background:rgba(20,18,15,.78);color:#fff;font:500 11.5px "Noto Sans TC",sans-serif;padding:4px 9px;border-radius:999px;letter-spacing:.05em}
 #app .pov .phc{position:relative}
-#app .pov .pxc.sel::after{display:none}
+#app .pov .pxc.hint::after{display:none}
+#app .pov .phc.hint::after{animation:fadeo 2.6s forwards}
+
+@keyframes fadeo{0%,75%{opacity:1}100%{opacity:0}}
 #app .mhint2{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:5;background:rgba(20,18,15,.78);color:#fff;font-size:13.5px;padding:10px 16px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
 #app .mhint2.off{opacity:0}
 #app .fs1 h3,#app .fs2 h3,#app .fs4 h3{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--c);padding-bottom:6px}
@@ -1940,11 +1945,11 @@ const mzPage=i=>{const d=days[i],ph=[].concat(PH[d.img]||[])[0];return `<article
 const WKE={'日':'SUN','一':'MON','二':'TUE','三':'WED','四':'THU','五':'FRI','六':'SAT'};
 const ph1=k=>[].concat(PH[k]||[])[0]||'';
 const HL=[['nishan','尼山聖境','孔子出生的地方，晚上有燈光秀',1],['confucius-temple','三孔','孔廟、孔府、孔林，坐馬車進孔林',2],['taishan','泰山','五嶽之首，家族一起登山',3],['fc-lion','故宮','明清兩代的皇宮，午門進、神武門出',5],['temple-of-heaven','天壇','祈年殿、回音壁、圜丘',5],['mutianyu','慕田峪長城','纜車上山，滑道下山',6],['summer-palace','頤和園','皇家園林與昆明湖',6],['shichahai-night','什剎海','到北京第一晚，沿湖看夜景',4]];
-const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('ms')||(PMODE?'2':'0'),MS=MS0==='4'||MS0==='5'?'2':MS0,MST=({'2':'b','4':'c','5':'d'})[MS0]||'',FS=QS.get('fs')||(PMODE?'3':'0');
+const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('ms')||(PMODE?'2':'0'),MS=MS0==='4'||MS0==='5'?'2':MS0,MST=({'2':'b','4':'c','5':'d'})[MS0]||'',FS=QS.get('fs')||(PMODE?'1':'0');
 const dnum=i=>`第 ${i+1} 天`;
 const EXTRA=[{n:'西興隆街',s:'小而舒服的開場',ph:['xixinglong','xixinglong-night'],t:'西興隆街是一條你走進來就會自動放慢腳步的街。木門頭、低樓、臨街的小窗，冬天陽光一照，整條街都很柔和。'},{n:'鼓樓',s:'把半天交給老北京的街巷',ph:['drum-tower'],t:'沿著胡同慢慢晃到鼓樓，傍晚路燈亮起來最有味道。'},{n:'國貿 CBD',s:'北京的現代面孔',ph:['cctv'],t:'央視大樓和一整片玻璃高樓，跟胡同是完全不同的北京。'}];
 function renderPOv(){const p=$('p-ov');
- if(!p.dataset.sel){p.dataset.sel=1;p.addEventListener('click',e=>{const c=e.target.closest('.pov .phc');if(!c)return;if(!c.classList.contains('sel')){e.stopPropagation();e.preventDefault();p.querySelectorAll('.phc.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}},true)}
+ if(!p.dataset.sel){p.dataset.sel=1;p.addEventListener('click',e=>{const c=e.target.closest('.pov .phc');if(!c)return;if(!c.classList.contains('sel')){e.stopPropagation();e.preventDefault();p.querySelectorAll('.phc.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');let sh=0;try{sh=localStorage.getItem('selHint')}catch(_){}if(!sh){c.classList.add('hint');try{localStorage.setItem('selHint','1')}catch(_){}setTimeout(()=>c.classList.remove('hint'),2600)}c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}},true)}
  const glance=[['9<small>天 8 夜</small>','2027.5.15 – 5.23'],['2<small>座城市</small>','曲阜 4 天・北京 5 天'],['1<small>段高鐵</small>','5/19 曲阜東 → 北京南'],['5.15<small>週六</small>','台灣出發']];
  const hl=HL.map(([k,n,d,i])=>`<button type="button" class="phc" data-go="${i}"><span class="im" style="background-image:url(${ph1(k)})"></span><span class="pct">${days[i].date}・${CN(i)}</span><b>${n}</b><span class="d">${d}</span></button>`).join('');
  const fd=foods.map(f=>{const m=(f.d||'').match(/5\/(\d+)/),i=m?+m[1]-15:-1,u=ph1(f.ph);return `<button type="button" class="phc pfc"${i>=0?` data-go="${i}"`:''}><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"></span><span class="pct">${i>=0?days[i].date+'・'+CN(i):'還沒排進行程'}</span><b>${f.n}</b></button>`}).join('');
