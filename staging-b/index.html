@@ -1528,7 +1528,7 @@ function renderStops(){const el=$('astops');if(!el)return;const d=days[cur],q=ma
 addEventListener('message',e=>{const m=e.data||{};if(m.mapRoute){mRoute=m.mapRoute;renderStops()}});
 function renderMap(){const p=$('p-map');
  if(!p.firstChild){p.innerHTML=`<div class="m3"><div class="gds" id="amds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}"><b>${x.date.split('/')[1]}</b><span>${x.wk}</span></button>`).join('')}</div><div class="mmap"><iframe id="amf" title="手繪地圖"></iframe><div class="mtool" id="afull"><button type="button" data-city="q">曲阜全圖</button><button type="button" data-city="b">北京全圖</button><button type="button" class="mx" data-mx="1">⤢ 放大</button></div></div><div class="mls" id="astops"></div></div>`}
- const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}#embed&d=${mapFull?0:cur+1}`,mf=$('amf');
+ const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}?v=20261207c#embed&d=${mapFull?0:cur+1}`,mf=$('amf');
  mRoute=null;if(!mapSrc.startsWith(f))mf.src=src;else mf.contentWindow?mf.contentWindow.location.replace(src):mf.src=src;mapSrc=src;
  p.querySelector('.m3').classList.toggle('big',mBig);const mx=p.querySelector('[data-mx]');mx.textContent=mBig?'⤡ 縮小':'⤢ 放大';
  $('amds').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',!mapFull&&j===cur));$('afull').querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-current',b.dataset.city===mapFull));
