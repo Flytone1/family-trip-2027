@@ -676,6 +676,19 @@
 #app .fr .im{width:96px;height:96px;border-radius:10px}
 #app .fr b{display:block;margin:2px 0 4px;font:600 16px "Noto Serif TC",serif}
 #app .fr em{display:block;font-style:normal;font-size:12.5px;line-height:1.65;color:#5a5650}
+#app .pgrp h3{margin-top:8px}
+#app .phl-w{position:relative}
+#app .pdc{flex-basis:46%}
+#app .pdc .im{position:relative;aspect-ratio:3/4}
+#app .pdc .im i{position:absolute;left:0;top:0;background:var(--c);color:#fff;font:400 22px/1 "Didot","Bodoni 72",Georgia,serif;font-style:normal;padding:8px 10px 6px;text-align:center}
+#app .pdc .im i small{display:block;font:500 10px "Noto Sans TC",sans-serif;margin-top:3px;letter-spacing:.1em}
+#app .pdc b{font-size:14.5px;line-height:1.45;margin-top:8px}
+#app .pswh{position:absolute;z-index:2;left:50%;top:38%;transform:translate(-50%,-50%);background:rgba(20,18,15,.72);color:#fff;font-size:13px;letter-spacing:.08em;padding:9px 16px;border-radius:999px;display:flex;gap:10px;align-items:center;pointer-events:none;white-space:nowrap;transition:opacity .5s}
+#app .pswh span{animation:swn 1.2s ease-in-out infinite alternate}
+#app .pswh span:last-child{animation-direction:alternate-reverse}
+
+@keyframes swn{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+#app .pswh.off{opacity:0}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -1655,14 +1668,16 @@ function renderPOv(){const p=$('p-ov');
  const fd=foods.map(f=>{const m=(f.d||'').match(/5\/(\d+)/),i=m?+m[1]-15:0,u=ph1(f.ph);return `<button type="button" class="phc pfc" data-go="${i}"><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"></span><span class="pct">${days[i].date}・${CN(i)}</span><b>${f.n}</b></button>`}).join('');
  const city=(c,img,n,rng,t)=>`<article style="--c:${c}"><span class="im" style="background-image:url(${ph1(img)})"></span><div class="tx"><b>${n}</b><small>${rng}</small><p>${t}</p></div></article>`;
  const row=i=>{const d=days[i],u=pics(i)[0];return `<li><button type="button" data-go="${i}" style="--c:${C(i)}"><span class="n"><b>${d.date.split('/')[1]}</b>週${d.wk}</span><span class="t"><b>${SHORT[i]}</b></span><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"></span></button></li>`};
- const grp=(c,n,rng,ids)=>`<div class="pgrp" style="--c:${c}"><h3><b>${n}</b><small>${rng}</small></h3><ol class="pit">${ids.map(row).join('')}</ol></div>`;
+ const card=i=>{const d=days[i],u=pics(i)[0];return `<button type="button" class="phc pdc" data-go="${i}" style="--c:${C(i)}"><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"><i>${d.date.split('/')[1]}<small>週${d.wk}</small></i></span><b>${SHORT[i]}</b></button>`};
+ const grp=(c,n,rng,ids,h)=>`<div class="pgrp" style="--c:${c}"><h3><b>${n}</b><small>${rng}</small></h3><div class="phl-w">${h&&!localStorage.getItem('swHint')?'<div class="pswh"><span>‹</span>左右滑動看每一天<span>›</span></div>':''}<div class="phl">${ids.map(card).join('')}</div></div></div>`;
  p.innerHTML=`<div class="pov"><header class="phero" style="background-image:url(${ph1('forbidden-city')})"><div class="pht"><span class="pbadge">九天八夜</span><small>家族旅行・2027</small><h1>曲阜・北京</h1><p>孔子故里與北平城下</p><em>2027.5.15 — 5.23</em></div></header>
 <section class="psec"><h2>旅程概要</h2><div class="pgl">${glance.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></section>
 <section class="psec"><h2>旅程亮點</h2><div class="phl">${hl}</div></section>
 <section class="psec"><h2>雙城記</h2><div class="p2c">${city('var(--qf)','qufu-city','曲阜','5/15–5/18・四天','在孔子故里，借一縷書香。')}${city('var(--bj)','qianmen-street','北京','5/19–5/23・五天','到北平城下，溫一盞舊茶。')}</div></section>
-<section class="psec"><h2>每日行程</h2><p class="psub">點進去看每一天的細節</p>${grp('var(--qf)','曲阜','5/15 – 5/18',[0,1,2,3])}<div class="pxfer">5/19　高鐵　曲阜東 → 北京南</div>${grp('var(--bj)','北京','5/19 – 5/23',[4,5,6,7,8])}</section>
+<section class="psec"><h2>每日行程</h2><p class="psub">點進去看每一天的細節</p>${grp('var(--qf)','曲阜','5/15 – 5/18',[0,1,2,3],1)}<div class="pxfer">5/19　高鐵　曲阜東 → 北京南</div>${grp('var(--bj)','北京','5/19 – 5/23',[4,5,6,7,8])}</section>
 <section class="psec"><h2>餐桌</h2><div class="phl">${fd}</div></section>
-<footer class="pft"><b>家族旅行專列</b>曲阜 ・ 北京 ・ 2027</footer></div>`}
+<footer class="pft"><b>家族旅行專列</b>曲阜 ・ 北京 ・ 2027</footer></div>`;
+ const hn=p.querySelector('.pswh');if(hn){const off=()=>{if(!hn.isConnected||hn.classList.contains('off'))return;hn.classList.add('off');try{localStorage.setItem('swHint','1')}catch(e){}};p.querySelectorAll('.phl').forEach(r=>r.addEventListener('scroll',off,{passive:true,once:true}));const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(off,4500)}});io.observe(hn)}}
 function renderP(){const p=$('p-day'),d=days[cur],ps=pics(cur),rt=(typeof ROUTE!=='undefined'&&ROUTE[cur+1])||[],no=d.title==='還沒安排';
  const nb=(i,dir)=>i<0||i>8?`<button type="button" disabled><small>${dir}</small><b>—</b></button>`:`<button type="button" data-pick="${i}"><small>${dir==='前一天'?'‹ ':''}${dir}・${days[i].date}${dir==='後一天'?' ›':''}</small><b>${SHORT[i]}</b></button>`;
  const gal=ps.length?`<div class="gal">${ps.map(u=>`<div class="gp" style="background-image:url(${u})"></div>`).join('')}</div>${ps.length>1?`<div class="gcnt"><span class="pgn">1</span> / ${ps.length}</div>`:''}`:'<div class="pnoimg"></div>';
