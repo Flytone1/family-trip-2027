@@ -79,8 +79,9 @@ body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:
 .std .num circle{fill:#e0b25c!important;stroke:#141821}
 .std .num text{fill:#141821}
 .std .spot .sdot{fill:#6d6a63;stroke:#141821}
-.stb #labels .spot text{font-size:20px}
-.stb #labels .spot.dim text{font-size:15px}
+.stb #labels .spot text{font-size:22px}
+.stb #labels .spot.dim text{font-size:16px}
+body.embed .mapbox,body.embed .mapbox svg{touch-action:none}
 </style>
 </head>
 <body>
@@ -282,7 +283,7 @@ order.forEach(s=>{const g=el('g',{class:'spot','data-k':s.k,tabindex:0,role:'but
  const h=s.food?s.w:s.w*(['wall','nishan','taishan'].includes(s.s)?110/160:100/120);
  el('ellipse',{cx:s.x,cy:s.y-1,rx:s.w*.42,ry:6,fill:'#8a7350',opacity:.18},g);
  if(STB)el('circle',{cx:s.x,cy:s.y-8,r:7,fill:'#b9ab92',stroke:'#fff','stroke-width':3,class:'sdot'},g);
- {const K=STB&&!STC?.7:1,W2=s.w*K,H2=h*K;el('use',{href:'#'+s.s,x:s.x-W2/2,y:s.y-H2+(s.food?H2/2:0)-(s.food?0:2),width:W2,height:H2,class:'ill'},g);}
+ {const K=STB&&!STC?.85:1,W2=s.w*K,H2=h*K;el('use',{href:'#'+s.s,x:s.x-W2/2,y:s.y-H2+(s.food?H2/2:0)-(s.food?0:2),width:W2,height:H2,class:'ill'},g);}
  const ly=s.y+(s.food?s.w/2+24:26);
  const lg2=el('g',{class:'spot','data-k':s.k},LB);el('text',{x:s.x,y:ly,'text-anchor':'middle',class:'lbl','font-size':s.k==='gongwang'?19:s.food?21:25},lg2).textContent=s.n;
  if(s.d){const dot=el('g',{class:'pin'},g);el('circle',{cx:s.x+s.w/2-4,cy:s.y-h+(s.food?h/2:0)+6,r:11,fill:DAY[s.d].c,stroke:'#fff8ea','stroke-width':3},dot);}
@@ -306,16 +307,17 @@ const fit=keys=>{const ps=keys.map(k=>by[k]);const px=TX?(STB?90:30):70,pt=TX?(S
 /* 5 day selection */
 const chips=document.getElementById('chips'),card=document.getElementById('card');let cur=0;
 chips.innerHTML=`<button type="button" data-d="0" aria-pressed="true">全部</button>`+Object.entries(DAY).map(([k,v])=>`<button type="button" data-d="${k}" style="--c:${v.c}" aria-pressed="false"><i></i>${v.d.slice(0,4)}</button>`).join('');
-const curve=pts=>{let d=`M${pts[0].x} ${pts[0].y-14}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-14,dx=b.x-a.x,dy=b.y-a.y,bend=.18;d+=` Q${(mx-dy*bend).toFixed(1)} ${(my+dx*bend).toFixed(1)} ${b.x} ${b.y-14}`}return d};
+const streets=pts=>{let d=`M${pts[0].x} ${pts[0].y-14}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],ay=a.y-14,by=b.y-14,dx=b.x-a.x,dy=by-ay,r=Math.min(28,Math.abs(dx)/2,Math.abs(dy)/2),sx=Math.sign(dx),sy=Math.sign(dy);if(r<3){d+=` L${b.x} ${by}`;continue}d+=` H${(b.x-sx*r).toFixed(1)} Q${b.x} ${ay} ${b.x} ${(ay+sy*r).toFixed(1)} V${by}`}return d};
+const curve0=pts=>{let d=`M${pts[0].x} ${pts[0].y-14}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-14,dx=b.x-a.x,dy=b.y-a.y,bend=.18;d+=` Q${(mx-dy*bend).toFixed(1)} ${(my+dx*bend).toFixed(1)} ${b.x} ${b.y-14}`}return d};
 function pick(d){cur=d;svg.classList.toggle('daymode',!!d);chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));
  RL.innerHTML='';NB.innerHTML='';
  W.querySelectorAll('.spot').forEach(g=>{const s=by[g.dataset.k];g.classList.toggle('dim',d&&s.d!==d)});
  if(!d){go(FULL);card.innerHTML=`<h3>全部景點</h3><div class="sub">彩色小圓點是那個景點在第幾天。點日期看那天的路線。</div>`;return}
- const keys=ROUTE[d],pts=keys.map(k=>by[k]),c=DAY[d].c,path=curve(pts);
+ const keys=ROUTE[d],curve=STB?streets:curve0,pts=keys.map(k=>by[k]),c=DAY[d].c,path=curve(pts);
  el('path',{d:path,class:'routeBg'},RL);const r=el('path',{d:path,class:'route',stroke:c},RL);
  if(!TX){const L=r.getTotalLength();r.style.strokeDasharray=`${L}`;r.style.strokeDashoffset=L;r.getBoundingClientRect();r.style.transition='stroke-dashoffset 1.6s ease .5s';r.style.strokeDashoffset=0;
  setTimeout(()=>{r.style.transition='none';r.style.strokeDasharray='2 14';r.style.strokeDashoffset=0},2300)}
- pts.forEach((p,i)=>{const h=p.food?p.w:p.w*.8;const kk=STB&&!STC?.7:1,cx=STC?p.x:p.x-p.w*kk/2-2,cy=STC?p.y-14:p.y-h*kk*(p.food?.5:.85);const g=el('g',{class:'num'},NB);el('circle',{cx,cy,r:18,fill:c},g);el('text',{x:cx,y:cy+1},g).textContent=i+1});
+ pts.forEach((p,i)=>{const h=p.food?p.w:p.w*.8;const kk=STB&&!STC?.85:1,cx=STC?p.x:p.x-p.w*kk/2-2,cy=STC?p.y-14:p.y-h*kk*(p.food?.5:.85);const g=el('g',{class:'num'},NB);el('circle',{cx,cy,r:18,fill:c},g);el('text',{x:cx,y:cy+1},g).textContent=i+1});
  go(fit(keys));
  card.innerHTML=`<h3>第 ${d} 天・${DAY[d].d}</h3><div class="sub">${DAY[d].t}</div><ol>${pts.map((p,i)=>`<li data-k="${p.k}" style="--c:${c}"><span class="n">${i+1}</span><span><b>${p.n}</b><small>${p.t}</small></span></li>`).join('')}</ol>`}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.d)});
@@ -331,6 +333,13 @@ let drag=null;svg.addEventListener('pointerdown',e=>{if(vb[2]>=999||e.pointerTyp
 svg.addEventListener('pointermove',e=>{if(!drag)return;const s=TX?1/kOf(vb):vb[2]/svg.clientWidth,dx=(e.clientX-drag.x)*s,dy=(e.clientY-drag.y)*s;if(Math.abs(dx)+Math.abs(dy)>6){drag.moved=true;svg.style.touchAction='none'}
  if(drag.moved)setVB([Math.max(0,Math.min(1000-vb[2],drag.v[0]-dx)),Math.max(0,Math.min(1400-vb[3],drag.v[1]-dy)),vb[2],vb[3]])});
 addEventListener('pointerup',()=>{drag=null;svg.style.touchAction='pan-y'});
+if(TX){let pz=null;const pt=t=>{const r=box.getBoundingClientRect();return [t.clientX-r.left,t.clientY-r.top]};
+ const toMap=(s,v)=>{const W=box.clientWidth,H=box.clientHeight,k=kOf(v),tx=(W-v[2]*k)/2-v[0]*k,ty=(H-v[3]*k)/2-v[1]*k;return [(s[0]-tx)/k,(s[1]-ty)/k]};
+ box.addEventListener('touchstart',e=>{if(e.touches.length===2){drag=null;const a=pt(e.touches[0]),b=pt(e.touches[1]);pz={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,v:[...vb],mp:toMap([(a[0]+b[0])/2,(a[1]+b[1])/2],vb)}}},{passive:true});
+ box.addEventListener('touchmove',e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const a=pt(e.touches[0]),b=pt(e.touches[1]),d=Math.hypot(a[0]-b[0],a[1]-b[1])||1,m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const W=box.clientWidth,H=box.clientHeight,R=H/W;let w=Math.max(200,Math.min(1000,pz.v[2]*pz.d/d)),h=w*R;if(h>1400){h=1400;w=h/R}
+  const x=Math.max(0,Math.min(1000-w,pz.mp[0]-m[0]*w/W)),y=Math.max(0,Math.min(1400-h,pz.mp[1]-m[1]*h/H));setVB([x,y,w,h],false)},{passive:false});
+ box.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null},{passive:true})}
 const post=()=>{if(parent!==window){const ks=cur?ROUTE[cur]:[];parent.postMessage({mapRoute:{d:cur,stops:ks.map(k=>({k,n:by[k].n,t:by[k].t,food:!!by[k].food}))}},'*')}};
 addEventListener('message',e=>{const m=e.data||{};if(m.focus&&by[m.focus])focus(m.focus);if(m.fit!=null)setTimeout(()=>go(cur?fit(ROUTE[cur]):FULL),0)});
 const hd=()=>{const m=location.hash.match(/d=(\d)/);const d=m?+m[1]:0;pick(DAY[d]?d:0);post()};addEventListener('hashchange',hd);hd();
