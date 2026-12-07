@@ -642,7 +642,7 @@
 #app .ds3 .pnx{border-color:#c9bda7;border-style:dashed none}
 #app .ms2 .mmap{flex:1;height:auto!important;margin:0 10px;border-radius:18px}
 #app .ms2 .m3.big .mmap{flex:1}
-#app .ms2 .mls{flex:none;display:flex;gap:10px;overflow-x:auto;padding:10px 14px calc(80px + env(safe-area-inset-bottom));scroll-snap-type:x mandatory;max-height:none;scrollbar-width:none}
+#app .ms2 .mls{flex:none;display:flex;gap:10px;overflow-x:auto;padding:10px 14px 8px;scroll-snap-type:x mandatory;max-height:none;scrollbar-width:none}
 #app .ms2 .mls::-webkit-scrollbar{display:none}
 #app .ms2 .mho,#app .ms2 .mleg{display:none}
 #app .ms2 .mst{flex:0 0 76%;scroll-snap-align:start;box-shadow:0 10px 24px -16px rgba(0,0,0,.5)}
@@ -689,24 +689,35 @@
 
 @keyframes swn{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 #app .pswh.off{opacity:0}
-#app .ds1 .gds button[aria-current=true]{background:var(--c);border-radius:10px;border-bottom-color:transparent}
-#app .ds1 .gds button[aria-current=true] b,#app .ds1 .gds button[aria-current=true] span{color:#fff}
-#app .ds1 .pdt .pey{display:inline-block;background:var(--c);color:#fff;padding:3px 10px;letter-spacing:.12em;font:500 11.5px "Noto Sans TC",sans-serif}
-#app .ds1 .pdt h2{color:var(--c);font-size:23px}
-#app .ds1 .pblk{border-top:0;padding-top:0}
-#app .ds1 .pblk>.pey{display:flex;align-items:center;gap:8px;color:var(--pink);font:600 15px "Noto Serif TC",serif;letter-spacing:.12em}
-#app .ds1 .pblk>.pey::before{content:"";width:4px;height:16px;background:var(--c)}
-#app .ds1 .prt{background:color-mix(in srgb,var(--c) 9%,#fff);padding:12px 14px;border-radius:12px}
+#app .ds1 .pdt .pey{font-size:13px;color:#8a6a35;letter-spacing:.14em}
+#app .ds1 .pdt h2{font-size:25px;font-weight:900}
+#app .ds1 .pdt .pl{font-size:14px}
+#app .ds1 .pblk>.pey{font-size:13px;color:#8a6a35;font-weight:600}
+#app .ds1 .prt{font-size:16px}
 #app .ds1 .prt .pn{width:22px;height:22px;font-size:12px}
-#app .ds1 .ptl::before{background:color-mix(in srgb,var(--c) 35%,#fff);width:2px}
-#app .ds1 .ptl li::before{background:var(--c);border:2px solid #fff;width:10px;height:10px;left:53px;box-shadow:0 0 0 1px var(--c)}
-#app .ds1 .ptl .tm{color:var(--c);font:700 13px "Noto Sans TC",sans-serif}
-#app .ds1 .ptl b{font-size:15.5px}
-#app .ds1 .pinfo{background:#fff;border-radius:14px;padding:4px 14px}
-#app .ds1 .pinfo i{font-size:15px}
-#app .ds1 .ptip{background:#fdf3d8;border-left:4px solid #d39a2c;border-radius:0 12px 12px 0;color:#4a3d22}
-#app .ds1 .ptip .pey{color:#a8701b;font:700 13px "Noto Sans TC",sans-serif;letter-spacing:.1em}
-#app .ds1 .pnx b{color:var(--c)}
+#app .ds1 .ptl li{grid-template-columns:58px 1fr;padding:11px 0}
+#app .ds1 .ptl::before{left:64px}
+#app .ds1 .ptl li::before{left:61px;top:18px}
+#app .ds1 .ptl .tm{font-size:14px;color:#8a6a35;font-weight:600}
+#app .ds1 .ptl b{font-size:17px;font-weight:900;line-height:1.5}
+#app .ds1 .ptl em{font-size:14px;color:#5f5b54}
+#app .ds1 .pinfo div{font-size:15px;grid-template-columns:52px 1fr}
+#app .ds1 .pinfo i{font-size:16px;font-weight:900}
+#app .ds1 .ptip{font-size:14.5px;color:#2f2c27}
+#app .ds1 .ptip .pey{font-size:13px;color:#8a6a35;font-weight:600}
+#app .ds1 .pnx small{font-size:11.5px}
+#app .ds1 .pnx b{font-size:15px}
+#app .pday .gds b{font-size:21px}
+#app .pday .gds span{font-size:11px}
+#app .mt-d .m3{background:#161a22}
+#app .mt-d .mmap{background:#1f2430}
+#app .mt-d.ms2 .mst{background:#232834;color:#f1ead9}
+#app .mt-d.ms2 .mst em{color:#b9b2a2}
+#app .mt-d .gds button{background:#232834}
+#app .mt-d .gds span{color:#a9a294}
+#app .mt-d .gds button[aria-current=true]{background:#c9a25a}
+#app .mt-d .gds button[aria-current=true] b,#app .mt-d .gds button[aria-current=true] span{color:#161a22}
+#app .mt-d .mhint{background:#232834!important;color:#ddd}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -1678,7 +1689,7 @@ const mzPage=i=>{const d=days[i],ph=[].concat(PH[d.img]||[])[0];return `<article
 const WKE={'日':'SUN','一':'MON','二':'TUE','三':'WED','四':'THU','五':'FRI','六':'SAT'};
 const ph1=k=>[].concat(PH[k]||[])[0]||'';
 const HL=[['nishan','尼山聖境','孔子出生的地方，晚上有燈光秀',1],['confucius-temple','三孔','孔廟、孔府、孔林，坐馬車進孔林',2],['taishan','泰山','五嶽之首，家族一起登山',3],['fc-lion','故宮','明清兩代的皇宮，午門進、神武門出',5],['temple-of-heaven','天壇','祈年殿、回音壁、圜丘',5],['mutianyu','慕田峪長城','纜車上山，滑道下山',6],['summer-palace','頤和園','皇家園林與昆明湖',6],['shichahai-night','什剎海','到北京第一晚，沿湖看夜景',4]];
-const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS=QS.get('ms')||'0',FS=QS.get('fs')||'0';
+const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('ms')||'0',MS=MS0==='4'||MS0==='5'?'2':MS0,MST=({'2':'b','4':'c','5':'d'})[MS0]||'',FS=QS.get('fs')||'0';
 const dnum=i=>`第 ${i+1} 天`;
 function renderPOv(){const p=$('p-ov');
  const glance=[['9<small>天 8 夜</small>','2027.5.15 – 5.23'],['2<small>座城市</small>','曲阜 4 天・北京 5 天'],['1<small>段高鐵</small>','5/19 曲阜東 → 北京南'],['5.15<small>週六</small>','台灣出發']];
@@ -1759,9 +1770,9 @@ function renderStops(){const el=$('astops');if(!el)return;const d=days[cur],q=ma
  el.innerHTML=`<div class="mho"><i>宿</i><span>從住處出發・${d.stay}</span></div>`+mRoute.stops.map((s,j)=>`${j?'<div class="mleg"></div>':''}<div class="mst" data-fk="${s.k}" style="--c:${C(cur)}"><i>${j+1}</i><div><b>${s.n}</b><em>${s.t}</em><div class="mbt"><a href="https://uri.amap.com/search?keyword=${encodeURIComponent(navq(s.n))}&city=${encodeURIComponent(city)}&callnative=1" target="_blank" rel="noopener">高德導航</a><a class="g" href="https://maps.apple.com/?q=${encodeURIComponent(navq(s.n)+' '+city)}" target="_blank" rel="noopener">Apple 地圖</a></div></div></div>`).join('')}
 addEventListener('message',e=>{const m=e.data||{};if(m.mapRoute){mRoute=m.mapRoute;renderStops()}});
 function renderMap(){const p=$('p-map');
- p.classList.add('ms'+MS);
+ p.classList.add('ms'+MS);if(MST)p.classList.add('mt-'+MST);
  if(!p.firstChild){p.innerHTML=`<div class="m3"><div class="gds" id="amds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}"><b>${x.date.split('/')[1]}</b><span>${x.wk}</span></button>`).join('')}</div><div class="mmap"><iframe id="amf" title="手繪地圖"></iframe><div class="mtool" id="afull"><button type="button" data-city="q">曲阜全圖</button><button type="button" data-city="b">北京全圖</button><button type="button" class="mx" data-mx="1">⤢ 放大</button></div></div><div class="mls" id="astops"></div></div>`}
- const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}?v=20261207f#embed&d=${mapFull?0:cur+1}${MS==='2'?'&st=b':''}`,mf=$('amf');
+ const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}?v=20261207f#embed&d=${mapFull?0:cur+1}${MST?'&st='+MST:''}`,mf=$('amf');
  if(src!==mapSrc){mRoute=null;if(!mapSrc.startsWith(f))mf.src=src;else mf.contentWindow?mf.contentWindow.location.replace(src):mf.src=src;mapSrc=src}
  p.querySelector('.m3').classList.toggle('big',mBig);const mx=p.querySelector('[data-mx]');mx.textContent=mBig?'⤡ 縮小':'⤢ 放大';
  $('amds').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',!mapFull&&j===cur));$('afull').querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-current',b.dataset.city===mapFull));

@@ -65,6 +65,20 @@ body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:
 .stb .spot .sdot{opacity:0;transition:opacity .4s}
 .stb .spot.dim .sdot{opacity:1}
 .stb #labels .spot.dim text{font-size:17px;fill:#9a8c74;stroke-width:5px}
+.stc .daymode .veil{opacity:.72}
+.stc .daymode .spot .ill,.stc .daymode .spot ellipse{opacity:0}
+.stc .daymode .spot:not(.dim) .sdot{opacity:0}
+.stc .num circle{r:22}
+.stc #labels .spot:not(.dim) text{font-size:28px}
+.std .veil{fill:#141821}
+.std .daymode .veil{opacity:.74}
+.std #labels .spot text{fill:#f3ead6;stroke:#141821}
+.std #labels .spot.dim text{fill:#8e8a80}
+.std .route{stroke:#e0b25c!important}
+.std .routeBg{stroke:#141821;opacity:.6}
+.std .num circle{fill:#e0b25c!important;stroke:#141821}
+.std .num text{fill:#141821}
+.std .spot .sdot{fill:#6d6a63;stroke:#141821}
 </style>
 </head>
 <body>
@@ -187,7 +201,7 @@ body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:
 <script>
 {
 if(/embed/.test(location.hash))document.body.classList.add('embed');
-const STB=/st=b/.test(location.hash);if(STB)document.body.classList.add('stb');
+const STB=/st=[bcd]/.test(location.hash),STC=/st=c/.test(location.hash),STD=/st=d/.test(location.hash);if(STB)document.body.classList.add('stb');if(STC)document.body.classList.add('stc');if(STD)document.body.classList.add('std');
 const NS='http://www.w3.org/2000/svg';
 const W=document.getElementById('world');
 const DAY={1:{c:'#7d8c88',d:'5/15（六）',t:'高鐵到曲阜東，進城入住'},2:{c:'#b08a4a',d:'5/16（日）',t:'拜訪親戚・尼山聖境夜遊'},3:{c:'#2f5d50',d:'5/17（一）',t:'三孔・馬車往孔林・五馬祠街'},4:{c:'#4a7398',d:'5/18（二）',t:'泰山一日遊・足浴・家族晚餐'}};
@@ -299,7 +313,7 @@ function pick(d){cur=d;svg.classList.toggle('daymode',!!d);chips.querySelectorAl
  el('path',{d:path,class:'routeBg'},RL);const r=el('path',{d:path,class:'route',stroke:c},RL);
  if(!TX){const L=r.getTotalLength();r.style.strokeDasharray=`${L}`;r.style.strokeDashoffset=L;r.getBoundingClientRect();r.style.transition='stroke-dashoffset 1.6s ease .5s';r.style.strokeDashoffset=0;
  setTimeout(()=>{r.style.transition='none';r.style.strokeDasharray='2 14';r.style.strokeDashoffset=0},2300)}
- pts.forEach((p,i)=>{const h=p.food?p.w:p.w*.8;const cx=p.x-p.w/2-2,cy=p.y-h*(p.food?.5:.85);const g=el('g',{class:'num'},NB);el('circle',{cx,cy,r:18,fill:c},g);el('text',{x:cx,y:cy+1},g).textContent=i+1});
+ pts.forEach((p,i)=>{const h=p.food?p.w:p.w*.8;const cx=STC?p.x:p.x-p.w/2-2,cy=STC?p.y-14:p.y-h*(p.food?.5:.85);const g=el('g',{class:'num'},NB);el('circle',{cx,cy,r:18,fill:c},g);el('text',{x:cx,y:cy+1},g).textContent=i+1});
  go(fit(keys));
  card.innerHTML=`<h3>第 ${d} 天・${DAY[d].d}</h3><div class="sub">${DAY[d].t}</div><ol>${pts.map((p,i)=>`<li data-k="${p.k}" style="--c:${c}"><span class="n">${i+1}</span><span><b>${p.n}</b><small>${p.t}</small></span></li>`).join('')}</ol>`}
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.d)});
