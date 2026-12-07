@@ -718,6 +718,10 @@
 #app .mt-d .gds button[aria-current=true]{background:#c9a25a}
 #app .mt-d .gds button[aria-current=true] b,#app .mt-d .gds button[aria-current=true] span{color:#161a22}
 #app .mt-d .mhint{background:#232834!important;color:#ddd}
+#app .mst .mi{margin:6px 0 2px;font-size:13.5px;line-height:1.7;color:#3f3c36}
+#app .ms2 .mls{align-items:stretch}
+#app .ms2 .mst{flex-basis:82%}
+#app .ms2 .mst b{font-size:18px}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -1689,7 +1693,7 @@ const mzPage=i=>{const d=days[i],ph=[].concat(PH[d.img]||[])[0];return `<article
 const WKE={'日':'SUN','一':'MON','二':'TUE','三':'WED','四':'THU','五':'FRI','六':'SAT'};
 const ph1=k=>[].concat(PH[k]||[])[0]||'';
 const HL=[['nishan','尼山聖境','孔子出生的地方，晚上有燈光秀',1],['confucius-temple','三孔','孔廟、孔府、孔林，坐馬車進孔林',2],['taishan','泰山','五嶽之首，家族一起登山',3],['fc-lion','故宮','明清兩代的皇宮，午門進、神武門出',5],['temple-of-heaven','天壇','祈年殿、回音壁、圜丘',5],['mutianyu','慕田峪長城','纜車上山，滑道下山',6],['summer-palace','頤和園','皇家園林與昆明湖',6],['shichahai-night','什剎海','到北京第一晚，沿湖看夜景',4]];
-const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('ms')||'0',MS=MS0==='4'||MS0==='5'?'2':MS0,MST=({'2':'b','4':'c','5':'d'})[MS0]||'',FS=QS.get('fs')||'0';
+const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('ms')||(PMODE?'2':'0'),MS=MS0==='4'||MS0==='5'?'2':MS0,MST=({'2':'b','4':'c','5':'d'})[MS0]||'',FS=QS.get('fs')||'0';
 const dnum=i=>`第 ${i+1} 天`;
 function renderPOv(){const p=$('p-ov');
  const glance=[['9<small>天 8 夜</small>','2027.5.15 – 5.23'],['2<small>座城市</small>','曲阜 4 天・北京 5 天'],['1<small>段高鐵</small>','5/19 曲阜東 → 北京南'],['5.15<small>週六</small>','台灣出發']];
@@ -1765,9 +1769,10 @@ const ROUTE={1:['曲阜東站','古城住宿・散步'],2:['尼山聖境'],3:['�
 let mapSrc='',mapFull='',mRoute=null,mBig=false;
 const NAVQ={'烤鴨晚餐':'北京烤鴨','古城住宿・散步':'曲阜明故城','天安門廣場':'天安門廣場','北京南站':'北京南站','銅鍋涮肉':'銅鍋涮肉'};
 const navq=n=>(NAVQ[n]||n).replace(/（.*?）/g,'');
+const INTRO={"北京南站": "北京主要的高鐵站，從曲阜東來的高鐵在這裡下車，出站搭計程車到飯店。", "前門大街": "正陽門南邊的老商業街，石板步行街兩旁都是老字號，還有復古的鐺鐺車。", "大柵欄": "前門大街西側的老街區，同仁堂、瑞蚨祥、內聯陞等百年老店都在這一帶。", "烤鴨晚餐": "北京烤鴨用薄餅包鴨皮、蔥絲、黃瓜和甜麵醬一起吃。店家待確認。", "什剎海": "由前海、後海、西海連成的湖區，沿湖有胡同和銀錠橋，晚上燈光很美。", "故宮": "明清兩代的皇宮，又叫紫禁城，是世界上規模最大的古代宮殿群之一。要事先實名預約。", "景山公園": "就在故宮北邊的小山，爬到山頂萬春亭，可以看到整片故宮的金色屋頂。", "北海公園": "歷史悠久的皇家園林，湖中瓊華島上有白塔，湖上可以划船。", "天壇": "明清皇帝祭天、祈求豐收的地方，祈年殿是北京的代表建築，回音壁很好玩。", "慕田峪長城": "樹多、景色漂亮的一段長城，有纜車和滑道，很適合全家一起去。", "頤和園": "清代皇家園林，有昆明湖和萬壽山，湖邊長廊上畫滿了彩繪。", "銅鍋涮肉": "老北京吃法，炭火銅鍋清湯涮羊肉，沾芝麻醬吃。店家待確認。", "南鑼鼓巷": "有幾百年歷史的老胡同，兩旁是小店、咖啡館和四合院，可以體驗非遺手作。", "正陽門": "老北京內城的正門，也就是大家說的「前門」，城樓和箭樓一前一後。", "曲阜東站": "曲阜的高鐵站，下車後搭車進古城。", "古城住宿・散步": "曲阜明故城是明代為保護孔廟而建的城，城裡走路就能到三孔。", "尼山聖境": "孔子出生地尼山腳下的文化園區，有巨大的孔子像，晚上有燈光秀。", "孔廟": "祭祀孔子的廟，大成殿氣勢雄偉。孔廟、孔府、孔林合稱「三孔」，是世界文化遺產。", "孔府": "孔子嫡系後代住的地方，號稱「天下第一家」。", "孔林": "孔子和孔家後代的家族墓地，樹林很大，可以坐馬車或電瓶車遊覽。", "五馬祠街": "曲阜古城裡的老街，可以逛逛、吃小吃。", "泰山": "五嶽之首，古代皇帝來這裡封禪，可以搭纜車上山。", "萬仞宮牆（南門）": "曲阜古城的南門，城牆上刻著「萬仞宮牆」四個大字。"};
 function renderStops(){const el=$('astops');if(!el)return;const d=days[cur],q=mapFull?mapFull==='q':isQ(cur),city=q?'曲阜':'北京';
  if(mapFull||!mRoute||!mRoute.stops.length){el.innerHTML=`<p class="mhint">${mapFull?'這是'+city+'全圖。點地圖上的小房子看說明，右下角可以放大縮小。':(mRoute&&!mRoute.stops.length?'這天還沒安排。':'這天的路線載入中…')}</p>`;return}
- el.innerHTML=`<div class="mho"><i>宿</i><span>從住處出發・${d.stay}</span></div>`+mRoute.stops.map((s,j)=>`${j?'<div class="mleg"></div>':''}<div class="mst" data-fk="${s.k}" style="--c:${C(cur)}"><i>${j+1}</i><div><b>${s.n}</b><em>${s.t}</em><div class="mbt"><a href="https://uri.amap.com/search?keyword=${encodeURIComponent(navq(s.n))}&city=${encodeURIComponent(city)}&callnative=1" target="_blank" rel="noopener">高德導航</a><a class="g" href="https://maps.apple.com/?q=${encodeURIComponent(navq(s.n)+' '+city)}" target="_blank" rel="noopener">Apple 地圖</a></div></div></div>`).join('')}
+ el.innerHTML=`<div class="mho"><i>宿</i><span>從住處出發・${d.stay}</span></div>`+mRoute.stops.map((s,j)=>`${j?'<div class="mleg"></div>':''}<div class="mst" data-fk="${s.k}" style="--c:${C(cur)}"><i>${j+1}</i><div><b>${s.n}</b><em>${s.t}</em>${INTRO[s.n]?`<p class="mi">${INTRO[s.n]}</p>`:''}<div class="mbt"><a href="https://uri.amap.com/search?keyword=${encodeURIComponent(navq(s.n))}&city=${encodeURIComponent(city)}&callnative=1" target="_blank" rel="noopener">高德導航</a><a class="g" href="https://maps.apple.com/?q=${encodeURIComponent(navq(s.n)+' '+city)}" target="_blank" rel="noopener">Apple 地圖</a></div></div></div>`).join('')}
 addEventListener('message',e=>{const m=e.data||{};if(m.mapRoute){mRoute=m.mapRoute;renderStops()}});
 function renderMap(){const p=$('p-map');
  p.classList.add('ms'+MS);if(MST)p.classList.add('mt-'+MST);
