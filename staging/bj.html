@@ -255,7 +255,7 @@ const setVB=(v,smooth)=>{vb=v;if(!TX){svg.setAttribute('viewBox',v.map(n=>n.toFi
 if(TX){svg.setAttribute('viewBox','0 0 1000 1400');addEventListener('resize',()=>setVB(vb,false))}
 const go=(t,ms=900)=>{if(TX){setVB(t,!matchMedia('(prefers-reduced-motion: reduce)').matches);return}cancelAnimationFrame(anim);const f=[...vb],t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);setVB(f.map((a,i)=>a+(t[i]-a)*e));if(k<1)anim=requestAnimationFrame(step)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)setVB(t);else anim=requestAnimationFrame(step)};
-const fit=keys=>{const ps=keys.map(k=>by[k]);let x0=Math.min(...ps.map(p=>p.x-p.w/2))-70,x1=Math.max(...ps.map(p=>p.x+p.w/2))+70,y0=Math.min(...ps.map(p=>p.y-p.w))-50,y1=Math.max(...ps.map(p=>p.y))+130;
+const fit=keys=>{const ps=keys.map(k=>by[k]);const px=TX?30:70,pt=TX?20:50,pb=TX?50:130;let x0=Math.min(...ps.map(p=>p.x-p.w/2))-px,x1=Math.max(...ps.map(p=>p.x+p.w/2))+px,y0=Math.min(...ps.map(p=>p.y-p.w))-pt,y1=Math.max(...ps.map(p=>p.y))+pb;
  let w=x1-x0,h=y1-y0;const R=TX?box.clientHeight/box.clientWidth:1.4;if(h/w<R){const nh=w*R;y0-=(nh-h)/2;h=nh}else{const nw=h/R;x0-=(nw-w)/2;w=nw}
  if(w<420){const c=[x0+w/2,y0+h/2];w=420;h=420*R;x0=c[0]-210;y0=c[1]-h/2}
  x0=Math.max(0,Math.min(1000-w,x0));y0=Math.max(0,Math.min(1400-h,y0));return w>1000?FULL:[x0,y0,w,h]};
