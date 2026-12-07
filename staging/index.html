@@ -640,13 +640,13 @@
 #app .ds3 .pinfo div{border-bottom:1px dashed #c9bda7}
 #app .ds3 .ptip{background:#fbf3c9;border:0;transform:rotate(-.8deg);box-shadow:0 8px 16px -10px rgba(0,0,0,.35)}
 #app .ds3 .pnx{border-color:#c9bda7;border-style:dashed none}
-#app .ms2 .m3{position:relative}
-#app .ms2 .mmap{flex:1;height:auto!important;margin:0 0 0;border-radius:0}
-#app .ms2 .mls{position:absolute;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom));display:flex;gap:10px;overflow-x:auto;padding:0 14px 6px;scroll-snap-type:x mandatory;background:none;max-height:none;scrollbar-width:none}
+#app .ms2 .mmap{flex:1;height:auto!important;margin:0 10px;border-radius:18px}
+#app .ms2 .m3.big .mmap{flex:1}
+#app .ms2 .mls{flex:none;display:flex;gap:10px;overflow-x:auto;padding:10px 14px calc(80px + env(safe-area-inset-bottom));scroll-snap-type:x mandatory;max-height:none;scrollbar-width:none}
 #app .ms2 .mls::-webkit-scrollbar{display:none}
 #app .ms2 .mho,#app .ms2 .mleg{display:none}
-#app .ms2 .mst{flex:0 0 78%;scroll-snap-align:start;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
-#app .ms2 .mhint{background:#fffdf9;border-radius:14px;padding:10px 12px}
+#app .ms2 .mst{flex:0 0 76%;scroll-snap-align:start;box-shadow:0 10px 24px -16px rgba(0,0,0,.5)}
+#app .ms2 .mhint{margin:0;background:#fffdf9;border-radius:14px;padding:10px 12px;flex:1}
 #app .ms3 .m3{background:#f6f2ea}
 #app .ms3 .mmap{height:44%;margin:4px 14px 0;border-radius:4px;border:6px solid #fff;box-shadow:0 12px 26px -16px rgba(0,0,0,.5)}
 #app .ms3 .mls{padding-top:14px}
@@ -689,6 +689,24 @@
 
 @keyframes swn{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 #app .pswh.off{opacity:0}
+#app .ds1 .gds button[aria-current=true]{background:var(--c);border-radius:10px;border-bottom-color:transparent}
+#app .ds1 .gds button[aria-current=true] b,#app .ds1 .gds button[aria-current=true] span{color:#fff}
+#app .ds1 .pdt .pey{display:inline-block;background:var(--c);color:#fff;padding:3px 10px;letter-spacing:.12em;font:500 11.5px "Noto Sans TC",sans-serif}
+#app .ds1 .pdt h2{color:var(--c);font-size:23px}
+#app .ds1 .pblk{border-top:0;padding-top:0}
+#app .ds1 .pblk>.pey{display:flex;align-items:center;gap:8px;color:var(--pink);font:600 15px "Noto Serif TC",serif;letter-spacing:.12em}
+#app .ds1 .pblk>.pey::before{content:"";width:4px;height:16px;background:var(--c)}
+#app .ds1 .prt{background:color-mix(in srgb,var(--c) 9%,#fff);padding:12px 14px;border-radius:12px}
+#app .ds1 .prt .pn{width:22px;height:22px;font-size:12px}
+#app .ds1 .ptl::before{background:color-mix(in srgb,var(--c) 35%,#fff);width:2px}
+#app .ds1 .ptl li::before{background:var(--c);border:2px solid #fff;width:10px;height:10px;left:53px;box-shadow:0 0 0 1px var(--c)}
+#app .ds1 .ptl .tm{color:var(--c);font:700 13px "Noto Sans TC",sans-serif}
+#app .ds1 .ptl b{font-size:15.5px}
+#app .ds1 .pinfo{background:#fff;border-radius:14px;padding:4px 14px}
+#app .ds1 .pinfo i{font-size:15px}
+#app .ds1 .ptip{background:#fdf3d8;border-left:4px solid #d39a2c;border-radius:0 12px 12px 0;color:#4a3d22}
+#app .ds1 .ptip .pey{color:#a8701b;font:700 13px "Noto Sans TC",sans-serif;letter-spacing:.1em}
+#app .ds1 .pnx b{color:var(--c)}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -1743,7 +1761,7 @@ addEventListener('message',e=>{const m=e.data||{};if(m.mapRoute){mRoute=m.mapRou
 function renderMap(){const p=$('p-map');
  p.classList.add('ms'+MS);
  if(!p.firstChild){p.innerHTML=`<div class="m3"><div class="gds" id="amds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}"><b>${x.date.split('/')[1]}</b><span>${x.wk}</span></button>`).join('')}</div><div class="mmap"><iframe id="amf" title="手繪地圖"></iframe><div class="mtool" id="afull"><button type="button" data-city="q">曲阜全圖</button><button type="button" data-city="b">北京全圖</button><button type="button" class="mx" data-mx="1">⤢ 放大</button></div></div><div class="mls" id="astops"></div></div>`}
- const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}?v=20261207f#embed&d=${mapFull?0:cur+1}`,mf=$('amf');
+ const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}?v=20261207f#embed&d=${mapFull?0:cur+1}${MS==='2'?'&st=b':''}`,mf=$('amf');
  if(src!==mapSrc){mRoute=null;if(!mapSrc.startsWith(f))mf.src=src;else mf.contentWindow?mf.contentWindow.location.replace(src):mf.src=src;mapSrc=src}
  p.querySelector('.m3').classList.toggle('big',mBig);const mx=p.querySelector('[data-mx]');mx.textContent=mBig?'⤡ 縮小':'⤢ 放大';
  $('amds').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',!mapFull&&j===cur));$('afull').querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-current',b.dataset.city===mapFull));

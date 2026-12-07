@@ -55,6 +55,16 @@ h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(26px,6vw,36
 body.embed{background:#f6eedc}body.embed .wrap{padding:0;max-width:none}
 body.embed h1,body.embed .lede,body.embed .sw,body.embed .note,body.embed .chips,body.embed .card{display:none}
 body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:100dvh}body.embed .mapbox svg{position:absolute;left:0;top:0;width:1000px;height:1400px;max-width:none;transform-origin:0 0;touch-action:none;backface-visibility:hidden}body.embed .mapbox svg.anim{transition:transform .75s cubic-bezier(.22,.8,.25,1)}
+.veil{fill:#fbf7ee;opacity:0;transition:opacity .4s}
+.stb .daymode .veil{opacity:.5}
+.stb .route{stroke-width:9;stroke-dasharray:none;opacity:.95}
+.stb .routeBg{stroke-width:17;opacity:1}
+.stb .num circle{r:20}
+.stb .spot.dim{opacity:1}
+.stb .spot.dim .ill,.stb .spot.dim ellipse{opacity:0}
+.stb .spot .sdot{opacity:0;transition:opacity .4s}
+.stb .spot.dim .sdot{opacity:1}
+.stb #labels .spot.dim text{font-size:17px;fill:#9a8c74;stroke-width:5px}
 </style>
 </head>
 <body>
@@ -177,6 +187,7 @@ body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:
 <script>
 {
 if(/embed/.test(location.hash))document.body.classList.add('embed');
+const STB=/st=b/.test(location.hash);if(STB)document.body.classList.add('stb');
 const NS='http://www.w3.org/2000/svg';
 const W=document.getElementById('world');
 const DAY={1:{c:'#7d8c88',d:'5/15（六）',t:'高鐵到曲阜東，進城入住'},2:{c:'#b08a4a',d:'5/16（日）',t:'拜訪親戚・尼山聖境夜遊'},3:{c:'#2f5d50',d:'5/17（一）',t:'三孔・馬車往孔林・五馬祠街'},4:{c:'#4a7398',d:'5/18（二）',t:'泰山一日遊・足浴・家族晚餐'}};
@@ -245,6 +256,7 @@ const lg=el('g',{transform:'translate(40 1310)'});el('path',{d:wob(rrect(0,0,450
 Object.entries(DAY).forEach(([k,v],i)=>{el('circle',{cx:30+i*108,cy:36,r:11,fill:v.c},lg);el('text',{x:48+i*108,y:44,class:'sm','font-size':20,style:'stroke-width:0;fill:#4a3a28'},lg).textContent=v.d.slice(0,4)});
 
 /* 3 routes layer then spots */
+if(STB)el('rect',{x:-50,y:-50,width:1100,height:1500,class:'veil'});
 const RL=el('g',{id:'routes'});
 const SP=el('g',{id:'spots'});
 const LB=el('g',{id:'labels','pointer-events':'none'});
@@ -253,6 +265,7 @@ const order=[...S].sort((a,b)=>a.y-b.y);
 order.forEach(s=>{const g=el('g',{class:'spot','data-k':s.k,tabindex:0,role:'button','aria-label':s.n},SP);
  const h=s.food?s.w:s.w*(['wall','nishan','taishan'].includes(s.s)?110/160:100/120);
  el('ellipse',{cx:s.x,cy:s.y-1,rx:s.w*.42,ry:6,fill:'#8a7350',opacity:.18},g);
+ if(STB)el('circle',{cx:s.x,cy:s.y-8,r:7,fill:'#b9ab92',stroke:'#fff','stroke-width':3,class:'sdot'},g);
  el('use',{href:'#'+s.s,x:s.x-s.w/2,y:s.y-h+(s.food?h/2:0)-(s.food?0:2),width:s.w,height:h,class:'ill'},g);
  const ly=s.y+(s.food?s.w/2+24:26);
  const lg2=el('g',{class:'spot','data-k':s.k},LB);el('text',{x:s.x,y:ly,'text-anchor':'middle',class:'lbl','font-size':s.k==='gongwang'?19:s.food?21:25},lg2).textContent=s.n;
@@ -269,7 +282,7 @@ const setVB=(v,smooth)=>{vb=v;if(!TX){svg.setAttribute('viewBox',v.map(n=>n.toFi
 if(TX){svg.setAttribute('viewBox','0 0 1000 1400');addEventListener('resize',()=>setVB(vb,false))}
 const go=(t,ms=900)=>{if(TX){setVB(t,!matchMedia('(prefers-reduced-motion: reduce)').matches);return}cancelAnimationFrame(anim);const f=[...vb],t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);setVB(f.map((a,i)=>a+(t[i]-a)*e));if(k<1)anim=requestAnimationFrame(step)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)setVB(t);else anim=requestAnimationFrame(step)};
-const fit=keys=>{const ps=keys.map(k=>by[k]);const px=TX?30:70,pt=TX?20:50,pb=TX?50:130;let x0=Math.min(...ps.map(p=>p.x-p.w/2))-px,x1=Math.max(...ps.map(p=>p.x+p.w/2))+px,y0=Math.min(...ps.map(p=>p.y-p.w))-pt,y1=Math.max(...ps.map(p=>p.y))+pb;
+const fit=keys=>{const ps=keys.map(k=>by[k]);const px=TX?(STB?45:30):70,pt=TX?(STB?70:20):50,pb=TX?(STB?105:50):130;let x0=Math.min(...ps.map(p=>p.x-p.w/2))-px,x1=Math.max(...ps.map(p=>p.x+p.w/2))+px,y0=Math.min(...ps.map(p=>p.y-p.w))-pt,y1=Math.max(...ps.map(p=>p.y))+pb;
  let w=x1-x0,h=y1-y0;const R=TX?box.clientHeight/box.clientWidth:1.4;if(h/w<R){const nh=w*R;y0-=(nh-h)/2;h=nh}else{const nw=h/R;x0-=(nw-w)/2;w=nw}
  if(w<420){const c=[x0+w/2,y0+h/2];w=420;h=420*R;x0=c[0]-210;y0=c[1]-h/2}
  x0=Math.max(0,Math.min(1000-w,x0));y0=Math.max(0,Math.min(1400-h,y0));return w>1000?FULL:[x0,y0,w,h]};
