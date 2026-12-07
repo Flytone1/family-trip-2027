@@ -784,6 +784,15 @@
 #app .fs4 .fv{margin:0;border-radius:0}
 #app .fs4 p{margin:12px 16px 14px;font-size:13.5px;line-height:1.75;color:#46433d}
 #app .fs4 .fl{padding:0 16px 14px}
+#app .coach{position:absolute;inset:0;z-index:40;background:rgba(18,16,13,.55);display:grid;place-items:center;padding:24px;transition:opacity .35s;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#app .coach.off{opacity:0}
+#app .coach .cc{width:100%;max-width:330px;background:#fbf8f2;border-radius:22px;padding:22px 20px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);animation:popup .45s cubic-bezier(.34,1.56,.64,1)}
+#app .coach .cc>b{display:block;font:900 20px "Noto Serif TC",serif;color:#1c1b18;margin-bottom:12px}
+#app .coach ol{list-style:none;margin:0;padding:0}
+#app .coach li{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #e7dfd0;font-size:14px;line-height:1.55;color:#4a463f}
+#app .coach li i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#2f4f7a;color:#fff;display:grid;place-items:center;font-size:17px}
+#app .coach li b{display:block;font:700 16px "Noto Sans TC",sans-serif;color:#1c1b18}
+#app .coach button{margin-top:14px;width:100%;border:0;border-radius:999px;background:#1c1b18;color:#fff;font:700 16px "Noto Sans TC",sans-serif;padding:13px 0}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -1957,7 +1966,7 @@ function renderPOv(){const p=$('p-ov');
  const city=(c,img,n,rng,t)=>`<article style="--c:${c}"><span class="im" style="background-image:url(${ph1(img)})"></span><div class="tx"><b>${n}</b><small>${rng}</small><p>${t}</p></div></article>`;
  const row=i=>{const d=days[i],u=pics(i)[0];return `<li><button type="button" data-go="${i}" style="--c:${C(i)}"><span class="n"><b>${d.date.split('/')[1]}</b>週${d.wk}</span><span class="t"><b>${SHORT[i]}</b></span><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"></span></button></li>`};
  const card=i=>{const d=days[i],u=pics(i)[0];return `<button type="button" class="phc pdc" data-go="${i}" style="--c:${C(i)}"><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"><i>${d.date.split('/')[1]}<small>週${d.wk}</small></i></span><b>${SHORT[i]}</b></button>`};
- const grp=(c,n,rng,ids,h)=>`<div class="pgrp" style="--c:${c}"><h3><b>${n}</b><small>${rng}</small></h3><div class="phl-w">${h&&!localStorage.getItem('swHint')?'<div class="pswh"><span>‹</span>左右滑動看每一天<span>›</span></div>':''}<div class="phl">${ids.map(card).join('')}</div></div></div>`;
+ const grp=(c,n,rng,ids,h)=>`<div class="pgrp" style="--c:${c}"><h3><b>${n}</b><small>${rng}</small></h3><div class="phl-w"><div class="phl">${ids.map(card).join('')}</div></div></div>`;
  p.innerHTML=`<div class="pov"><header class="phero" style="background-image:url(${ph1('forbidden-city')})"><div class="pht"><span class="pbadge">九天八夜</span><small>家族旅行・2027</small><h1>曲阜・北京</h1><p>孔子故里與北平城下</p><em>2027.5.15 — 5.23</em></div></header>
 <section class="psec"><h2>旅程概要</h2><div class="pgl">${glance.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></section>
 <section class="psec"><h2>旅程亮點</h2><div class="phl">${hl}</div></section>
@@ -1966,6 +1975,7 @@ function renderPOv(){const p=$('p-ov');
 <section class="psec"><h2>景點補充</h2><p class="psub">有空可以順路去走走</p><div class="phl">${ex}</div></section>
 <section class="psec"><h2>餐桌</h2><div class="phl">${fd}</div></section>
 <footer class="pft"><b>家族旅行專列</b>曲阜 ・ 北京 ・ 2027</footer></div>`;
+ let cs=0;try{cs=localStorage.getItem('coach1')}catch(_){}if(!cs){const c=document.createElement('div');c.className='coach';c.innerHTML=`<div class="cc"><b>怎麼看這本路書</b><ol><li><i>⇆</i><span><b>左右滑動</b>照片卡片可以左右滑，看更多天和景點</span></li><li><i>☝︎</i><span><b>點一下</b>卡片會跳起來，表示選到了</span></li><li><i>☝︎☝︎</i><span><b>再點一次</b>就會進入那一天的行程</span></li></ol><button type="button">知道了</button></div>`;p.appendChild(c);c.querySelector('button').onclick=()=>{c.classList.add('off');setTimeout(()=>c.remove(),400);try{localStorage.setItem('coach1','1')}catch(_){}}}
  const hn=p.querySelector('.pswh');if(hn){const off=()=>{if(!hn.isConnected||hn.classList.contains('off'))return;hn.classList.add('off');try{localStorage.setItem('swHint','1')}catch(e){}};p.querySelectorAll('.phl').forEach(r=>r.addEventListener('scroll',off,{passive:true,once:true}));const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(off,4500)}});io.observe(hn)}}
 function renderP(){const p=$('p-day'),d=days[cur],ps=pics(cur),rt=(typeof ROUTE!=='undefined'&&ROUTE[cur+1])||[],no=d.title==='還沒安排';
  const nb=(i,dir)=>i<0||i>8?`<button type="button" disabled><small>${dir}</small><b>—</b></button>`:`<button type="button" data-pick="${i}"><small>${dir==='前一天'?'‹ ':''}${dir}・${days[i].date}${dir==='後一天'?' ›':''}</small><b>${SHORT[i]}</b></button>`;
