@@ -838,6 +838,12 @@ body.appmode .hero .enterapp{z-index:4;-webkit-transform:translate3d(-50%,0,0);t
 .plum{width:min(50vw,240px)!important}
 .enterapp{position:absolute;z-index:5;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:50px;padding:0 30px;border-radius:999px;border:0;background:#e8c88a;color:#1c2421;font:900 17px "Noto Sans TC",sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
 .verse .col{font-size:clamp(24px,min(9vw,calc((100svh - 240px) / 15.5)),46px)!important}
+/* tablets and computers: the app stands centred like a phone, on a calm backdrop */
+@media (min-width:600px){
+body.appmode::before{content:"";position:fixed;inset:0;z-index:59;background:radial-gradient(ellipse at 50% 30%,#3a3128 0%,#1c1814 70%)}
+#app.on{inset:auto!important;left:50%!important;top:24px!important;bottom:24px!important;width:min(480px,calc(100vw - 48px))!important;max-width:none!important;transform:translateX(-50%)!important;border-radius:30px;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+}
+@media (min-width:600px) and (max-height:700px){#app.on{top:10px!important;bottom:10px!important}}
 
 
 </style>
