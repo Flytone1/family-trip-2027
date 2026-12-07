@@ -745,6 +745,40 @@
 #app .ms2 .mst .mi{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;line-height:1.6;margin:4px 0 0}
 #app .ms2 .mst b{font-size:17px}
 #app .ms2 .mls{padding-top:8px}
+#app .pov .phl{padding-top:12px;padding-bottom:14px}
+#app .pov .phc{flex:0 0 56%!important;transition:transform .25s ease,box-shadow .25s ease;transform-origin:50% 60%}
+#app .pov .phc .im{aspect-ratio:4/5!important}
+#app .pov .phc.sel{transform:scale(1.06);z-index:2;position:relative}
+#app .pov .phc.sel .im{box-shadow:0 14px 26px -14px rgba(0,0,0,.6);outline:3px solid var(--c,#9c7a46);outline-offset:-3px}
+#app .pov .phc.sel::after{content:"再點一次進入 ›";position:absolute;left:50%;top:34%;transform:translateX(-50%);white-space:nowrap;background:rgba(20,18,15,.78);color:#fff;font:500 11.5px "Noto Sans TC",sans-serif;padding:4px 9px;border-radius:999px;letter-spacing:.05em}
+#app .pov .phc{position:relative}
+#app .pov .pxc.sel::after{display:none}
+#app .mhint2{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:5;background:rgba(20,18,15,.78);color:#fff;font-size:13.5px;padding:10px 16px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+#app .mhint2.off{opacity:0}
+#app .fs1 h3,#app .fs2 h3,#app .fs4 h3{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--c);padding-bottom:6px}
+#app .fs1 h3 b,#app .fs2 h3 b,#app .fs4 h3 b{font:600 17px "Noto Serif TC",serif;letter-spacing:.2em;color:var(--c)}
+#app .fs1 h3 small,#app .fs2 h3 small,#app .fs4 h3 small{font-size:12px;color:#77726a}
+#app .fs1 .im{aspect-ratio:4/5;margin:0 -18px 12px}
+#app .fs1 .fv{margin:0 0 12px}
+#app .fs1 .fgo{margin-top:10px;border:1px solid var(--c);background:none;color:var(--c);padding:6px 14px;font:500 13px "Noto Sans TC",sans-serif}
+#app .fs1 article{margin-bottom:34px}
+#app .fs2 .fg{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+#app .fs2 article{min-width:0}
+#app .fs2 article.wide{grid-column:1/-1}
+#app .fs2 .im{aspect-ratio:3/4;border-radius:14px;margin-bottom:8px}
+#app .fs2 b{display:block;margin-top:2px;font:600 17px "Noto Serif TC",serif;color:var(--c)}
+#app .fs2 p{margin:4px 0 0;font-size:13px;line-height:1.7;color:#46433d}
+#app .fs4 .fk{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scroll-padding:0 18px;scrollbar-width:none}
+#app .fs4 .fk::-webkit-scrollbar{display:none}
+#app .fs4 article{flex:0 0 84%;scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(0,0,0,.6)}
+#app .fs4 .ph{position:relative;aspect-ratio:4/5;background:#ddd center/cover}
+#app .fs4 .cap{position:absolute;left:0;right:0;bottom:0;padding:50px 16px 14px;background:linear-gradient(transparent,rgba(10,8,6,.75));color:#fff}
+#app .fs4 .cap small{color:#f1e3c8}
+#app .fs4 .cap b{display:block;font:600 22px "Noto Serif TC",serif}
+#app .fs4 .fplay{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);border:0;background:rgba(255,255,255,.9);color:#1c1b18;font:700 14px "Noto Sans TC",sans-serif;padding:10px 18px;border-radius:999px}
+#app .fs4 .fv{margin:0;border-radius:0}
+#app .fs4 p{margin:12px 16px 14px;font-size:13.5px;line-height:1.75;color:#46433d}
+#app .fs4 .fl{padding:0 16px 14px}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -1910,6 +1944,7 @@ const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('m
 const dnum=i=>`第 ${i+1} 天`;
 const EXTRA=[{n:'西興隆街',s:'小而舒服的開場',ph:['xixinglong','xixinglong-night'],t:'西興隆街是一條你走進來就會自動放慢腳步的街。木門頭、低樓、臨街的小窗，冬天陽光一照，整條街都很柔和。'},{n:'鼓樓',s:'把半天交給老北京的街巷',ph:['drum-tower'],t:'沿著胡同慢慢晃到鼓樓，傍晚路燈亮起來最有味道。'},{n:'國貿 CBD',s:'北京的現代面孔',ph:['cctv'],t:'央視大樓和一整片玻璃高樓，跟胡同是完全不同的北京。'}];
 function renderPOv(){const p=$('p-ov');
+ if(!p.dataset.sel){p.dataset.sel=1;p.addEventListener('click',e=>{const c=e.target.closest('.pov .phc');if(!c)return;if(!c.classList.contains('sel')){e.stopPropagation();e.preventDefault();p.querySelectorAll('.phc.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}},true)}
  const glance=[['9<small>天 8 夜</small>','2027.5.15 – 5.23'],['2<small>座城市</small>','曲阜 4 天・北京 5 天'],['1<small>段高鐵</small>','5/19 曲阜東 → 北京南'],['5.15<small>週六</small>','台灣出發']];
  const hl=HL.map(([k,n,d,i])=>`<button type="button" class="phc" data-go="${i}"><span class="im" style="background-image:url(${ph1(k)})"></span><span class="pct">${days[i].date}・${CN(i)}</span><b>${n}</b><span class="d">${d}</span></button>`).join('');
  const fd=foods.map(f=>{const m=(f.d||'').match(/5\/(\d+)/),i=m?+m[1]-15:-1,u=ph1(f.ph);return `<button type="button" class="phc pfc"${i>=0?` data-go="${i}"`:''}><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"></span><span class="pct">${i>=0?days[i].date+'・'+CN(i):'還沒排進行程'}</span><b>${f.n}</b></button>`}).join('');
@@ -1946,16 +1981,20 @@ function renderP(){const p=$('p-day'),d=days[cur],ps=pics(cur),rt=(typeof ROUTE!
 /* food styles (preview: ?fs=1|2|3) */
 function renderFoodP(){const p=$('p-food');
  const it=f=>{const m=(f.d||'').match(/5\/(\d+)/),i=m?+m[1]-15:-1,u=ph1(f.ph),bg=u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)';return {f,i,bg}};
- const L=foods.map(it);let h;
- if(FS==='2')h=`<div class="pfd fs2"><h2>這趟要吃的</h2><div class="fg">${L.map(({f,i,bg})=>`<button type="button" data-go="${i}" style="--c:${C(i)}"><span class="im" style="${bg}"></span><small>${days[i].date}・${CN(i)}</small><b>${f.n}</b></button>`).join('')}</div></div>`;
- else if(FS==='3'){const extra=f=>`${f.vid?`<video class="fv" src="${IMGBASE}${f.vid}" poster="${ph1(f.poster)||''}" controls playsinline preload="none"></video>`:''}${f.list?`<div class="fl"><p>★ 推薦 ${f.list.filter(x=>x[2]).length} 家</p><ol>${f.list.map((x,j)=>`<li class="${x[2]?'rec':'more'}"><b>${x[2]?'★ ':''}${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol><button type="button" class="flm" onclick="this.parentNode.classList.toggle('all');this.textContent=this.parentNode.classList.contains('all')?'收起':'看全部 ${f.list.length} 家'">看全部 ${f.list.length} 家</button></div>`:''}`;
-  const row=({f,i,bg})=>`<div class="fr${f.vid||f.list?' fx':''}" style="--c:${i>=0?C(i):'#8a6a35'}"><span class="im" style="${bg}"${i>=0?` data-go="${i}"`:''}></span><span class="tx"><small>${i>=0?`${days[i].date}（週${days[i].wk}）`:'還沒排進行程'}</small><b>${f.n}</b><em>${f.t}</em></span>${extra(f)}</div>`;
-  const g=(n,c,arr)=>arr.length?`<h3 style="--c:${c}"><b>${n}</b><small>${arr.length} 項</small></h3>${arr.map(row).join('')}`:'';
-  h=`<div class="pfd fs3"><h2>這趟要吃的</h2>${g('曲阜','var(--qf)',L.filter(x=>x.i>=0&&isQ(x.i)))}${g('北京','var(--bj)',L.filter(x=>x.i>=0&&!isQ(x.i)))}${g('北京其他推薦','#8a6a35',L.filter(x=>x.i<0))}</div>`}
- else h=`<div class="pfd fs1"><h2>這趟要吃的</h2>${L.map(({f,i,bg})=>`<article style="--c:${C(i)}"><span class="im" style="${bg}"></span><small>${days[i].date}（週${days[i].wk}）・${CN(i)}</small><b>${f.n}</b><p>${f.t}</p><button type="button" data-go="${i}">看這天行程 ›</button></article>`).join('')}</div>`;
+ const L=foods.map(it),when=i=>i>=0?`${days[i].date}（週${days[i].wk}）・${CN(i)}`:'北京・還沒排進行程',col=i=>i>=0?C(i):'#8a6a35';
+ const vid=f=>f.vid?`<video class="fv" src="${IMGBASE}${f.vid}" poster="${ph1(f.poster)||''}" controls playsinline preload="none"></video>`:'';
+ const lst=f=>f.list?`<div class="fl"><p>★ 推薦 ${f.list.filter(x=>x[2]).length} 家</p><ol>${f.list.map(x=>`<li class="${x[2]?'rec':'more'}"><b>${x[2]?'★ ':''}${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol><button type="button" class="flm" onclick="this.parentNode.classList.toggle('all');this.textContent=this.parentNode.classList.contains('all')?'收起':'看全部 ${f.list.length} 家'">看全部 ${f.list.length} 家</button></div>`:'';
+ const groups=[['曲阜','var(--qf)',L.filter(x=>x.i>=0&&isQ(x.i))],['北京','var(--bj)',L.filter(x=>x.i>=0&&!isQ(x.i))],['北京其他推薦','#8a6a35',L.filter(x=>x.i<0)]].filter(g=>g[2].length);
+ const gh=(n,c,a)=>`<h3 style="--c:${c}"><b>${n}</b><small>${a.length} 項</small></h3>`;
+ let h;
+ if(FS==='1')h=`<div class="pfd fs1"><h2>這趟要吃的</h2>${groups.map(([n,c,a])=>gh(n,c,a)+a.map(({f,i,bg})=>`<article style="--c:${col(i)}">${f.vid?vid(f):`<span class="im" style="${bg}"></span>`}<small>${when(i)}</small><b>${f.n}</b><p>${f.t}</p>${lst(f)}${i>=0?`<button type="button" class="fgo" data-go="${i}">看這天行程 ›</button>`:''}</article>`).join('')).join('')}</div>`;
+ else if(FS==='2')h=`<div class="pfd fs2"><h2>這趟要吃的</h2>${groups.map(([n,c,a])=>gh(n,c,a)+`<div class="fg">${a.map(({f,i,bg})=>`<article class="${f.vid||f.list?'wide':''}" style="--c:${col(i)}">${f.vid?vid(f):`<span class="im" style="${bg}"></span>`}<small>${when(i)}</small><b>${f.n}</b>${f.vid||f.list?`<p>${f.t}</p>`:''}${lst(f)}</article>`).join('')}</div>`).join('')}</div>`;
+ else if(FS==='4')h=`<div class="pfd fs4"><h2>這趟要吃的</h2>${groups.map(([n,c,a])=>gh(n,c,a)+`<div class="fk">${a.map(({f,i,bg})=>`<article style="--c:${col(i)}"><div class="ph" style="${bg}">${f.vid?`<button type="button" class="fplay" onclick="const v=this.closest('article').querySelector('video');v.hidden=false;v.play();this.parentNode.hidden=true">▶ 看影片</button>`:''}<span class="cap"><small>${when(i)}</small><b>${f.n}</b></span></div>${f.vid?vid(f).replace('<video','<video hidden'):''}<p>${f.t}</p>${lst(f)}</article>`).join('')}</div>`).join('')}</div>`;
+ else {const row=({f,i,bg})=>`<div class="fr${f.vid||f.list?' fx':''}" style="--c:${col(i)}"><span class="im" style="${bg}"${i>=0?` data-go="${i}"`:''}></span><span class="tx"><small>${when(i)}</small><b>${f.n}</b><em>${f.t}</em></span>${vid(f)}${lst(f)}</div>`;
+  h=`<div class="pfd fs3"><h2>這趟要吃的</h2>${groups.map(([n,c,a])=>gh(n,c,a)+a.map(row).join('')).join('')}</div>`}
  p.innerHTML=h}
 /* ---------- B: photo-rich layout ---------- */
-const GAL=[['qufu-city'],['nishan'],['confucius-temple'],['taishan'],['qianmen-street','hutong-red','shichahai-lake','shichahai-night'],['fc-lion','fc-blossom','forbidden-city','temple-of-heaven','duck-chef'],['mutianyu','summer-palace','tongguo'],['crafts'],['hutong-door']];
+const GAL=[['qufu-city','welcome-dinner'],['nishan'],['confucius-temple'],['taishan'],['qianmen-street','hutong-red','xixinglong','xixinglong-night','shichahai-lake','shichahai-night'],['fc-lion','fc-blossom','forbidden-city','temple-of-heaven','duck-qs','duck-chef'],['mutianyu','summer-palace','tongguo2','tongguo'],['crafts','drum-tower','gongyan'],['hutong-door']];
 const IMGBASE=/\/staging(-b)?\//.test(location.pathname)?'../img/':'img/';
 const pics=i=>GAL[i].flatMap(k=>PH[k]?[].concat(PH[k]):[]);
 const galPage=i=>{const d=days[i],ps=pics(i);return `<div class="gal" id="agal">${ps.map(u=>`<div class="gp" style="background-image:url(${u})"></div>`).join('')}</div>${ps.length>1?`<div class="gcnt"><span id="agcn">1</span> / ${ps.length}</div>`:''}`};
@@ -1993,6 +2032,7 @@ function renderStops(){const el=$('astops');if(!el)return;const d=days[cur],q=ma
  el.innerHTML=`<div class="mho"><i>宿</i><span>從住處出發・${d.stay}</span></div>`+mRoute.stops.map((s,j)=>`${j?'<div class="mleg"></div>':''}<div class="mst" data-fk="${s.k}" style="--c:${C(cur)}"><i>${j+1}</i><div><b>${s.n}</b><em>${s.t}</em>${INTRO[s.n]?`<p class="mi">${INTRO[s.n]}</p>`:''}${PMODE?'':`<div class="mbt"><a href="https://uri.amap.com/search?keyword=${encodeURIComponent(navq(s.n))}&city=${encodeURIComponent(city)}&callnative=1" target="_blank" rel="noopener">高德導航</a><a class="g" href="https://maps.apple.com/?q=${encodeURIComponent(navq(s.n)+' '+city)}" target="_blank" rel="noopener">Apple 地圖</a></div>`}</div></div>`).join('')}
 addEventListener('message',e=>{const m=e.data||{};if(m.mapRoute){mRoute=m.mapRoute;renderStops()}});
 function renderMap(){const p=$('p-map');
+ if(PMODE&&!p.dataset.hint){p.dataset.hint=1;let seen=0;try{seen=localStorage.getItem('mapHint')}catch(e){}if(!seen)setTimeout(()=>{const m=p.querySelector('.mmap');if(!m)return;const h=document.createElement('div');h.className='mhint2';h.textContent='兩指可以放大縮小，單指可以拖曳移動';m.appendChild(h);setTimeout(()=>h.classList.add('off'),4500);setTimeout(()=>h.remove(),5200);try{localStorage.setItem('mapHint','1')}catch(e){}},1200)}
  p.classList.add('ms'+MS);if(MST)p.classList.add('mt-'+MST);
  if(!p.firstChild){p.innerHTML=`<div class="m3"><div class="gds" id="amds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}"><b>${x.date.split('/')[1]}</b><span>${x.wk}</span></button>`).join('')}</div><div class="mmap"><iframe id="amf" title="手繪地圖"></iframe><div class="mtool" id="afull"><button type="button" data-city="q">曲阜全圖</button><button type="button" data-city="b">北京全圖</button><button type="button" class="mx" data-mx="1">⤢ 放大</button></div></div><div class="mls" id="astops"></div></div>`}
  const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}?v=20261207f#embed&d=${mapFull?0:cur+1}${MST?'&st='+MST:''}`,mf=$('amf');
