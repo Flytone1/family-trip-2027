@@ -801,6 +801,10 @@
 #app .gp,#app .phc,#app .pdc{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 #app .ftent{margin:-4px 0 14px;padding:10px 14px;border-radius:12px;background:#f1e7d3;color:#6b5330;font-size:14.5px;line-height:1.6}
 #app .fs1 small .ftag{font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;font-size:14.5px;letter-spacing:.1em;vertical-align:1px}
+#app .pnote{display:flex;gap:12px;margin:18px 22px 4px;padding:14px 16px;border-radius:14px;background:#fbf1dc;border:1.5px solid #d9a441;color:#4a3a1c}
+#app .pnote>i{flex:none;width:30px;height:30px;border-radius:50%;background:#d98a1c;color:#fff;font:900 19px/30px "Noto Sans TC",sans-serif;font-style:normal;text-align:center}
+#app .pnote b{display:block;font:700 16px "Noto Sans TC",sans-serif;color:#8a4f0c;margin:3px 0 6px}
+#app .pnote p{margin:0 0 4px;font-size:14.5px;line-height:1.65}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -1989,7 +1993,7 @@ function renderPOv(){const p=$('p-ov');
  const row=i=>{const d=days[i],u=pics(i)[0];return `<li><button type="button" data-go="${i}" style="--c:${C(i)}"><span class="n"><b>${d.date.split('/')[1]}</b>週${d.wk}</span><span class="t"><b>${SHORT[i]}</b></span><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"></span></button></li>`};
  const card=i=>{const d=days[i],u=pics(i)[0];return `<button type="button" class="phc pdc" data-go="${i}" style="--c:${C(i)}"><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"><i>${d.date.split('/')[1]}<small>週${d.wk}</small></i></span><b>${SHORT[i]}</b></button>`};
  const grp=(c,n,rng,ids,h)=>`<div class="pgrp" style="--c:${c}"><h3><b>${n}</b><small>${rng}</small></h3><div class="phl-w"><div class="phl">${ids.map(card).join('')}</div></div></div>`;
- p.innerHTML=`<div class="pov"><header class="phero" style="background-image:url(${ph1('forbidden-city')})"><div class="pht"><span class="pbadge">九天八夜</span><small>家族旅行・2027</small><h1>曲阜・北京</h1><p>孔子故里與北平城下</p><em>2027.5.15 — 5.23</em></div></header>
+ p.innerHTML=`<div class="pov"><header class="phero" style="background-image:url(${ph1('forbidden-city')})"><div class="pht"><span class="pbadge">九天八夜</span><small>家族旅行・2027</small><h1>曲阜・北京</h1><p>孔子故里與北平城下</p><em>2027.5.15 — 5.23</em></div></header><aside class="pnote"><i>!</i><div><b>2026/12/8 公告</b><p>目前行程都是暫定，會依大家的討論再調整。</p><p>有任何想法，歡迎在群組裡提出來討論。</p><p>離出發還有一段時間，很多項目要等接近出發時才能預訂。</p></div></aside>
 <section class="psec"><h2>旅程概要</h2><div class="pgl">${glance.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></section>
 <section class="psec"><h2>旅程亮點</h2><div class="phl">${hl}</div></section>
 <section class="psec"><h2>雙城記</h2><div class="p2c">${city('var(--qf)','qufu-city','曲阜','5/15–5/18・四天','在孔子故里，借一縷書香。')}${city('var(--bj)','qianmen-street','北京','5/19–5/23・五天','到北平城下，溫一盞舊茶。')}</div></section>
