@@ -1937,7 +1937,7 @@ const CN=i=>isQ(i)?'曲阜':'北京';
 const tag=i=>`<span class="ct" style="--c:${C(i)}">${CN(i)}</span>`;
 let cur=0,tab='ov';
 const BMODE=!/[?&]a=1/.test(location.search);
-const PMODE=/\/staging\//.test(location.pathname)||/[?&]p=1/.test(location.search);
+const PMODE=!/[?&]old=1/.test(location.search);
 const V={ov:PMODE?9:BMODE?8:4,day:PMODE?5:BMODE?4:3};
 const $=id=>document.getElementById(id);
 const setCity=()=>{window.__amusic&&window.__amusic();$('acity').textContent=CN(cur);$('acity').style.setProperty('--c',C(cur))};
