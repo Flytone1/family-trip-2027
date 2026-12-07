@@ -159,13 +159,13 @@ body.embed .mapbox{border-radius:0;border:0;box-shadow:none;height:100vh;height:
 if(/embed/.test(location.hash))document.body.classList.add('embed');
 const NS='http://www.w3.org/2000/svg';
 const W=document.getElementById('world');
-const DAY={5:{c:'#c0805a',d:'5/19（三）',t:'前門・大柵欄・烤鴨・什剎海'},6:{c:'#b08a4a',d:'5/20（四）',t:'故宮・景山・北海・天壇'},7:{c:'#4f8a6e',d:'5/21（五）',t:'慕田峪長城・頤和園・銅鍋涮肉'},8:{c:'#4a7398',d:'5/22（六）',t:'尚未安排'},9:{c:'#8a6d9c',d:'5/23（日）',t:'尚未安排'}};
+const DAY={5:{c:'#c0805a',d:'5/19（三）',t:'前門・大柵欄・什剎海'},6:{c:'#b08a4a',d:'5/20（四）',t:'故宮・景山・北海・天壇・烤鴨'},7:{c:'#4f8a6e',d:'5/21（五）',t:'慕田峪長城・頤和園・銅鍋涮肉'},8:{c:'#4a7398',d:'5/22（六）',t:'尚未安排'},9:{c:'#8a6d9c',d:'5/23（日）',t:'尚未安排'}};
 /* x, y = ground point; s = symbol; w = drawn width; ly = label offset */
 const S=[
  {k:'nan',n:'北京南站',x:470,y:1172,s:'station',w:96,d:5,t:'高鐵從曲阜東到這裡，搭車到飯店'},
  {k:'qianmen',n:'前門大街',x:525,y:950,s:'tower',w:92,d:5,t:'老北京商業街，傍晚亮燈最好看'},
  {k:'dashilan',n:'大柵欄',x:425,y:968,s:'hutong',w:88,d:5,t:'老字號與胡同小店'},
- {k:'duck',n:'烤鴨晚餐',x:640,y:905,s:'f-duck',w:58,d:5,food:1,t:'5/19 晚餐，前門一帶老字號'},
+ {k:'duck',n:'烤鴨晚餐',x:640,y:905,s:'f-duck',w:58,d:6,food:1,t:'5/20 晚餐，店家待確認'},
  {k:'shichahai',n:'什剎海',x:455,y:520,s:'dagoba',w:76,d:5,t:'晚上沿湖散步、看夜景'},
  {k:'gugong',n:'故宮',x:525,y:722,s:'palace',w:112,d:6,t:'午門進、神武門出，約 3–4 小時'},
  {k:'jingshan',n:'景山公園',x:525,y:605,s:'hill',w:84,d:6,t:'萬春亭看故宮全景'},
@@ -176,7 +176,7 @@ const S=[
  {k:'tiantan',n:'天壇',x:665,y:1058,s:'templeR',w:104,d:6,t:'祈年殿、回音壁、圜丘'},
  {k:'gongwang',n:'恭王府（備案）',x:415,y:550,s:'hallG',w:70,d:0,t:'備案，可換掉 5/20 的北海'}
 ];
-const ROUTE={5:['nan','qianmen','dashilan','duck','shichahai'],6:['gugong','jingshan','beihai','tiantan'],7:['mutian','yihe','tongguo'],8:[],9:[]};
+const ROUTE={5:['nan','qianmen','dashilan','shichahai'],6:['gugong','jingshan','beihai','tiantan','duck'],7:['mutian','yihe','tongguo'],8:[],9:[]};
 const by=Object.fromEntries(S.map(s=>[s.k,s]));
 const el=(t,a,p=W)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 /* seeded noise for a hand-drawn line */
