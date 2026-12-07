@@ -805,6 +805,11 @@
 #app .pnote>i{flex:none;width:30px;height:30px;border-radius:50%;background:#d98a1c;color:#fff;font:900 19px/30px "Noto Sans TC",sans-serif;font-style:normal;text-align:center}
 #app .pnote b{display:block;font:700 16px "Noto Sans TC",sans-serif;color:#8a4f0c;margin:3px 0 6px}
 #app .pnote p{margin:0 0 4px;font-size:14.5px;line-height:1.65}
+#app .cnote .cc{border-top:5px solid #d98a1c}
+#app .cnote .nh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#app .cnote .nh i{flex:none;width:34px;height:34px;border-radius:50%;background:#d98a1c;color:#fff;font:900 21px/34px "Noto Sans TC",sans-serif;font-style:normal;text-align:center}
+#app .cnote .nh b{font:800 19px "Noto Sans TC",sans-serif;color:#8a4f0c}
+#app .cnote p{margin:0 0 8px;font-size:15.5px;line-height:1.7;color:#3d362c}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -2001,7 +2006,7 @@ function renderPOv(){const p=$('p-ov');
 <section class="psec"><h2>景點補充</h2><p class="psub">有空可以順路去走走</p><div class="phl">${ex}</div></section>
 <section class="psec"><h2>餐桌</h2><div class="phl">${fd}</div></section>
 <footer class="pft"><b>家族旅行專列</b>曲阜 ・ 北京 ・ 2027</footer></div>`;
- let cs=0;try{cs=localStorage.getItem('coach2')}catch(_){}if(!cs){const c=document.createElement('div');c.className='coach';c.innerHTML=`<div class="cc"><ol><li><i>⇆</i><span><b>左右滑動</b>照片卡片可以左右滑，看更多天和景點</span></li><li><i>☝︎</i><span><b>點一下</b>卡片會跳起來，表示選到了</span></li><li><i>☝︎☝︎</i><span><b>再點一次</b>就會進入那一天的行程</span></li></ol><button type="button">知道了</button></div>`;p.appendChild(c);c.querySelector('button').onclick=()=>{c.classList.add('off');setTimeout(()=>c.remove(),400);try{localStorage.setItem('coach2','1')}catch(_){}}}
+ const NOTE='note20261208';const coachFn=()=>{let cs=0;try{cs=localStorage.getItem('coach2')}catch(_){}if(!cs){const c=document.createElement('div');c.className='coach';c.innerHTML=`<div class="cc"><ol><li><i>⇆</i><span><b>左右滑動</b>照片卡片可以左右滑，看更多天和景點</span></li><li><i>☝︎</i><span><b>點一下</b>卡片會跳起來，表示選到了</span></li><li><i>☝︎☝︎</i><span><b>再點一次</b>就會進入那一天的行程</span></li></ol><button type="button">知道了</button></div>`;p.appendChild(c);c.querySelector('button').onclick=()=>{c.classList.add('off');setTimeout(()=>c.remove(),400);try{localStorage.setItem('coach2','1')}catch(_){}}}};let ns=0;try{ns=localStorage.getItem(NOTE)}catch(_){}if(!ns){const c=document.createElement('div');c.className='coach cnote';c.innerHTML=`<div class="cc"><div class="nh"><i>!</i><b>2026/12/8 公告</b></div><p>目前行程都是暫定，會依大家的討論再調整。</p><p>有任何想法，歡迎在群組裡提出來討論。</p><p>離出發還有一段時間，很多項目要等接近出發時才能預訂。</p><button type="button">知道了</button></div>`;p.appendChild(c);c.querySelector('button').onclick=()=>{c.classList.add('off');setTimeout(()=>{c.remove();coachFn()},350);try{localStorage.setItem(NOTE,'1')}catch(_){}}}else coachFn();
  const hn=p.querySelector('.pswh');if(hn){const off=()=>{if(!hn.isConnected||hn.classList.contains('off'))return;hn.classList.add('off');try{localStorage.setItem('swHint','1')}catch(e){}};p.querySelectorAll('.phl').forEach(r=>r.addEventListener('scroll',off,{passive:true,once:true}));const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(off,4500)}});io.observe(hn)}}
 function renderP(){const p=$('p-day'),d=days[cur],ps=pics(cur),rt=(typeof ROUTE!=='undefined'&&ROUTE[cur+1])||[],no=d.title==='還沒安排';
  const nb=(i,dir)=>i<0||i>8?`<button type="button" disabled><small>${dir}</small><b>—</b></button>`:`<button type="button" data-pick="${i}"><small>${dir==='前一天'?'‹ ':''}${dir}・${days[i].date}${dir==='後一天'?' ›':''}</small><b>${SHORT[i]}</b></button>`;
