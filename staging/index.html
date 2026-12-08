@@ -1016,7 +1016,7 @@
 #app .cv .r p em{white-space:nowrap}
 #app .cv .r p>span:first-child{flex:1;min-width:0}
 #app .cv .r .s2{flex:none}
-#app .cv .sno,#app .cv .meta,#app .cv .no,#app .cv .stamp,#app .cv .dn{display:none}
+#app .cv .sno,#app .cv .meta,#app .cv .no,#app .cv .stamp,#app .cv .dn,#app .cv .ic{display:none}
 #app .cv4{background:#e9e3d6}
 #app .cv4 .chd{margin:calc(18px + env(safe-area-inset-top)) 14px 0;padding:22px 20px 20px;background:#fffdf8;border-radius:4px 4px 0 0;box-shadow:0 1px 0 #e6dccb}
 #app .cv4 .sno{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #1c1b18;font:600 14.5px "Noto Serif TC",serif;letter-spacing:.12em}
@@ -1216,6 +1216,107 @@
 #app .cv10 .tot strong{color:#7a5a32}
 #app .cv10>.tot{margin:26px 16px 0;padding:18px 20px;border:0;border-radius:18px;background:linear-gradient(135deg,#d8bf94,#b8915a);}
 #app .cv10>.tot span,#app .cv10>.tot strong{color:#fff}
+#app .nd,#app .nd *{font-family:"Noto Sans TC",-apple-system,"Helvetica Neue",Arial,sans-serif!important}
+#app .nd .hin small,#app .nd .no,#app .nd .stamp,#app .nd .meta{display:none!important}
+#app .nd .sno{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:26px;opacity:.7}
+#app .nd .lb{letter-spacing:.06em;font-weight:500}
+#app .nd .hin>b{font-weight:700;letter-spacing:-.01em;font-size:46px;margin:4px 0 20px}
+#app .nd strong{font-weight:700!important}
+#app .nd .tt span,#app .nd .tot span{letter-spacing:.04em;font-weight:500}
+#app .nd .gh{align-items:center;gap:12px}
+#app .nd .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--c) 20%,#fff);color:var(--c);font-weight:700;font-size:17px;flex:none;font-style:normal}
+#app .nd .gt b{letter-spacing:.06em;font-weight:700;font-size:19px}
+#app .nd .gh strong{font-size:19px}
+#app .nd .r{border-bottom:1px solid rgba(0,0,0,.06)}
+#app .nd .r:last-of-type{border-bottom:0}
+#app .nd .r .l b{font-weight:500}
+#app .nd .r .l strong{font-size:16px}
+#app .nd .r p em{border:0;border-radius:999px;padding:1px 10px;font-size:14.5px;background:rgba(0,0,0,.05);color:inherit}
+#app .nd .dh b{font-weight:700;font-size:17px}
+#app .nd .tot{border-top:0}
+#app .nd .tot span{font-weight:700}
+#app .nd .tot strong{font-size:24px}
+#app .nd .g .tot.sm strong{font-size:19px}
+#app .nd .st{font-weight:700!important}
+#app .cv11{background:#f3f0e9;color:#2e2f2b}
+#app .cv11 .chd{padding:calc(36px + env(safe-area-inset-top)) 22px 6px}
+#app .cv11 .lb{color:#6f7468}
+#app .cv11 .hin>b{color:#2e2f2b}
+#app .cv11 .tt{display:flex;padding:14px 18px;border-radius:16px;background:#cfdacb;color:#2e3b2c}
+#app .cv11 .tt strong{color:#2e3b2c}
+#app .cv11 .bars{margin:20px 22px 0;height:12px;gap:4px}
+#app .cv11 .bars i{border-radius:6px;opacity:.75}
+#app .cv11 .lg{justify-content:flex-start;margin:12px 22px 0;color:#6f7468}
+#app .cv11 .g{margin:20px 14px 0;padding:6px 18px 6px;background:#fff;border-radius:22px}
+#app .cv11 .gh{padding:14px 0 12px;margin:0;border-bottom:1px solid #efece5}
+#app .cv11 .gt b{color:#2e2f2b}
+#app .cv11 .gh strong{color:#2e2f2b}
+#app .cv11 .gt small,#app .cv11 .r p,#app .cv11 .dh span{color:#8a8b84}
+#app .cv11 .r p em{background:#eef2ec;color:#4d6248}
+#app .cv11 .g .tot{margin:4px -18px 0;padding:14px 18px;background:#f8f6f1;border-radius:0 0 18px 18px}
+#app .cv11>.tot{margin:20px 14px 0;padding:20px;border-radius:22px;background:#5f7a5b}
+#app .cv11>.tot span,#app .cv11>.tot strong{color:#fff}
+#app .cv11 .rate{margin:26px 22px 0;color:#9a9a92}
+#app .cv12{background:#fbfaf7;color:#2b2d33}
+#app .cv12 .chd{margin:calc(16px + env(safe-area-inset-top)) 14px 0;padding:22px 22px 20px;border-radius:26px;background:#dbe4ee;color:#25364a}
+#app .cv12 .lb{color:#4d6078}
+#app .cv12 .hin>b{color:#25364a}
+#app .cv12 .tt{display:flex;padding-top:12px;border-top:2px solid rgba(37,54,74,.12)}
+#app .cv12 .tt strong{color:#25364a}
+#app .cv12 .bars{margin:18px 22px 0;height:12px;gap:4px}
+#app .cv12 .bars i{border-radius:6px}
+#app .cv12 .lg{justify-content:flex-start;margin:12px 22px 0;color:#7c8088}
+#app .cv12 .g{margin:16px 14px 0;padding:6px 18px 8px;border-radius:26px;background:color-mix(in srgb,var(--c) 13%,#fff)}
+#app .cv12 .gh{padding:14px 0 10px;margin:0;border-bottom:2px solid rgba(255,255,255,.8)}
+#app .cv12 .ic{background:#fff}
+#app .cv12 .gt b,#app .cv12 .gh strong{color:#2b2d33}
+#app .cv12 .gt small,#app .cv12 .r p,#app .cv12 .dh span{color:#6c6f76}
+#app .cv12 .r{border-bottom:2px solid rgba(255,255,255,.75)}
+#app .cv12 .r p em{background:#fff}
+#app .cv12 .g .tot{margin:6px 0 0;padding:12px 14px;background:#fff;border-radius:16px}
+#app .cv12>.tot{margin:16px 14px 0;padding:20px;border-radius:26px;background:#f0e3c8}
+#app .cv12>.tot strong{color:#7a5a24}
+#app .cv12 .rate{margin:26px 22px 0;color:#9a9ca2}
+#app .cv13{background:#fff;color:#222}
+#app .cv13 .chd{padding:calc(36px + env(safe-area-inset-top)) 22px 4px}
+#app .cv13 .lb{color:#888}
+#app .cv13 .hin>b{font-size:54px;color:#222}
+#app .cv13 .tt{display:flex;padding-top:14px;border-top:2px solid #222}
+#app .cv13 .tt span{color:#888}
+#app .cv13 .tt strong{color:#222}
+#app .cv13 .bars{margin:24px 22px 0;height:72px;gap:6px}
+#app .cv13 .bars i{border-radius:14px;opacity:.85}
+#app .cv13 .lg{justify-content:space-between;margin:10px 22px 0;color:#555;font-weight:500}
+#app .cv13 .g{margin:40px 22px 0}
+#app .cv13 .gh{padding-bottom:14px;margin:0;border-bottom:2px solid #222}
+#app .cv13 .ic{border-radius:12px;background:var(--c);color:#fff}
+#app .cv13 .gt b,#app .cv13 .gh strong{color:#222}
+#app .cv13 .gt small,#app .cv13 .r p,#app .cv13 .dh span{color:#8c8c8c}
+#app .cv13 .r{padding:14px 0;border-bottom:1px solid #eee}
+#app .cv13 .r p em{background:#f2f2f2;color:#555}
+#app .cv13 .g .tot{margin:6px 0 0;padding:14px 0 0;border-top:2px solid #222}
+#app .cv13>.tot{margin:32px 22px 0;padding:20px;border-radius:18px;background:#f4d58d}
+#app .cv13>.tot span,#app .cv13>.tot strong{color:#3a2f12}
+#app .cv13 .rate{margin:28px 22px 0;color:#aaa}
+#app .cv14{background:#f2efe8;color:#26313b}
+#app .cv14 .chd{padding:calc(36px + env(safe-area-inset-top)) 22px 26px;background:#4b6a84;color:#fff;border-radius:0 0 30px 30px}
+#app .cv14 .lb{color:rgba(255,255,255,.75)}
+#app .cv14 .hin>b{color:#fff}
+#app .cv14 .tt{display:flex;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.14)}
+#app .cv14 .tt strong{color:#fff}
+#app .cv14 .bars{margin:22px 22px 0;height:12px;gap:4px}
+#app .cv14 .bars i{border-radius:6px}
+#app .cv14 .lg{justify-content:flex-start;margin:12px 22px 0;color:#6d7680}
+#app .cv14 .g{margin:18px 14px 0;padding:6px 18px 6px;background:#fff;border-radius:22px}
+#app .cv14 .gh{padding:14px 0 12px;margin:0;border-bottom:1px solid #eeebe4}
+#app .cv14 .ic{border-radius:12px}
+#app .cv14 .gt b,#app .cv14 .gh strong{color:#26313b}
+#app .cv14 .gt small,#app .cv14 .r p,#app .cv14 .dh span{color:#86909a}
+#app .cv14 .r p em{background:#e8eef3;color:#4b6a84}
+#app .cv14 .g .tot{margin:4px -18px 0;padding:14px 18px;background:#f7f5f0;border-radius:0 0 18px 18px}
+#app .cv14>.tot{margin:18px 14px 0;padding:20px;border-radius:22px;background:#d9c9a8}
+#app .cv14>.tot span,#app .cv14>.tot strong{color:#3b2f19}
+#app .cv14 .rate{margin:26px 22px 0;color:#9aa0a6}
 #app.lux #p-ov{padding:0}
 #app.lux .sty{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;background:#0d0c0a;scrollbar-width:none}
 #app.lux .sty::-webkit-scrollbar{display:none}
@@ -2492,9 +2593,9 @@ function renderCostV(){const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.ro
  const G=COSTG.map(([n,sub,c,items])=>({n,sub,c,items,t:items.reduce((a,x)=>a+x[2],0)})),per=G.reduce((a,g)=>a+g.t,0);
  const IMG={'曲阜':'qufu-city','北京':'qianmen-street','共同':''};
  const row=(n,d,a,s2,tag)=>`<div class="r"><div class="l"><b>${n}</b><i class="ld"></i><strong>${a}</strong></div>${d||s2||tag?`<p><span>${d||''}${tag?`<em>${tag}</em>`:''}</span>${s2?`<span class="s2">${s2}</span>`:''}</p>`:''}</div>`;
- const gh=(n,sub,c,t,img)=>`<header class="gh" style="--c:${c}">${img?`<span class="im" style="background-image:url(${ph1(img)})"></span>`:'<span class="im none"></span>'}<div class="gt"><b>${n}</b><small>${sub}</small></div><strong>${t}</strong></header>`;
+ const gh=(n,sub,c,t,img)=>`<header class="gh" style="--c:${c}">${img?`<span class="im" style="background-image:url(${ph1(img)})"></span>`:'<span class="im none"></span>'}<i class="ic">${n[0]}</i><div class="gt"><b>${n}</b><small>${sub}</small></div><strong>${t}</strong></header>`;
  const qsum=Q.rows.reduce((a,r)=>a+(r[3]==='人'?r[2]*Q.pax:r[2]),0),otot=OWNSUM.reduce((a,x)=>a+x[1],0),odays=[...new Set(OWNSUM.map(x=>x[2]))];
- p.innerHTML=`<div class="cv cv${CV}">
+ p.innerHTML=`<div class="cv cv${CV}${+CV>=11?' nd':''}">
  <header class="chd"><span class="im" style="background-image:url(${ph1('forbidden-city')})"></span><div class="hin"><div class="sno"><span>家族旅行・花費明細</span><span>No. 2027-0515</span></div><small>花　費</small><div class="meta"><p><i>期間</i>2027/5/15 – 5/23</p><p><i>人數</i>8 人</p><p><i>製表</i>2026/12/8</p></div><p class="lb">每人約</p><b>${nt(per)}</b><div class="tt"><span>8 人合計</span><strong>${nt(per*N)}</strong></div></div><div class="dn" style="--g:conic-gradient(${(()=>{let a=0;return G.map(g=>{const b=a+g.t/per*100;const r=`${g.c} ${a}% ${b}%`;a=b;return r}).join(',')})()})"><i></i><div>${G.map(g=>`<p style="--c:${g.c}"><b>${g.n}</b><span>${Math.round(g.t/per*100)}%</span></p>`).join('')}</div></div></header>
  <div class="bars">${G.map(g=>`<i style="flex:${g.t};background:${g.c}"></i>`).join('')}</div><div class="lg">${G.map(g=>`<span style="--c:${g.c}"><i></i>${g.n}</span>`).join('')}</div>
  ${G.map((g,k)=>`<section class="g" style="--c:${g.c}"><i class="no">0${k+1}</i>${gh(g.n,g.sub,g.c,nt(g.t),IMG[g.n])}${g.items.map(([n,t,v,st])=>row(n,t,nt(v),'',st==='定'?'已確定':'估算')).join('')}</section>`).join('')}
