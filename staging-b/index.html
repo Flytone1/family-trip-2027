@@ -836,80 +836,66 @@
 #app .pq .qtot b{margin-left:auto;font:800 24px Georgia,serif;color:#e8c88a}
 #app .pq .qtot small{flex-basis:100%;text-align:right;font-size:14.5px;opacity:.8}
 #app .pq .qno{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#6b6255}
-#app.lux .phero{height:100%;min-height:100%;overflow:hidden;background-size:0 0!important}
-#app.lux .phero::before{content:"";position:absolute;inset:0;background:inherit;background-size:cover!important;background-position:center 42%;animation:kb 18s ease-out forwards;z-index:0}
+#app.lux #p-ov{padding:0}
+#app.lux .sty{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;background:#0d0c0a;scrollbar-width:none}
+#app.lux .sty::-webkit-scrollbar{display:none}
+#app.lux .sp{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;color:#fff}
+#app.lux .sp .bg{position:absolute;inset:-2%;background:#2a2620 center/cover;transform:scale(1.08);transition:transform 6s ease-out}
+#app.lux .sp.on .bg{transform:scale(1)}
+#app.lux .sp .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.55) 0%,rgba(8,7,6,0) 26%,rgba(8,7,6,0) 42%,rgba(8,7,6,.82) 78%,rgba(8,7,6,.92) 100%)}
+#app.lux .prog{position:absolute;z-index:6;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:4px;transition:opacity .4s;pointer-events:none}
+#app.lux .prog.hide{opacity:0}
+#app.lux .prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}
+#app.lux .prog i.done{background:rgba(255,255,255,.85)}
+#app.lux .prog i.cur{background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+#app.lux .sp .shd{position:absolute;z-index:2;left:24px;top:calc(34px + env(safe-area-inset-top));display:flex;align-items:center;gap:14px;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+#app.lux .sp .no{font:400 64px/1 "Didot","Bodoni 72",Georgia,serif}
+#app.lux .sp .shd div{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:1px solid rgba(255,255,255,.6);font-size:15px;letter-spacing:.2em}
+#app.lux .sp .bot{position:absolute;z-index:2;left:24px;right:24px;bottom:calc(84px + env(safe-area-inset-bottom))}
+#app.lux .sp .svc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#app.lux .sp .sb{padding:4px 12px;border-radius:999px;background:var(--c);font:700 14.5px "Noto Sans TC",sans-serif;letter-spacing:.1em}
+#app.lux .sp h2{margin:0 0 12px;font:500 30px/1.35 "Noto Serif TC",serif;letter-spacing:.1em}
+#app.lux .sp ol{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;counter-reset:st;font-size:15.5px}
+#app.lux .sp ol li{counter-increment:st;display:flex;align-items:center}
+#app.lux .sp ol li::before{content:counter(st);width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,.8);display:inline-grid;place-items:center;font:400 14.5px Georgia,serif;margin-right:6px}
+#app.lux .sp ol li:not(:last-child)::after{content:"";width:16px;height:1px;background:rgba(255,255,255,.6);margin:0 8px}
+#app.lux .sp .th{display:flex;gap:6px;margin-bottom:16px}
+#app.lux .sp .th span{width:58px;height:58px;border-radius:6px;background:#333 center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+#app.lux .sp .th em{align-self:center;margin-left:4px;font-style:normal;font-size:15px;opacity:.85}
+#app.lux .sp .go{width:100%;min-height:50px;border:0;border-radius:999px;background:#fff;color:#1c1b18;font:700 16px "Noto Sans TC",sans-serif;letter-spacing:.2em}
+#app.lux .sp .go::after{content:"  ›"}
+#app.lux .cov .cin{position:absolute;z-index:2;left:26px;right:26px;bottom:calc(86px + env(safe-area-inset-bottom));text-align:center}
+#app.lux .cov small{letter-spacing:.5em;font-size:14.5px;opacity:.9}
+#app.lux .cov h1{margin:12px 0 8px;font:500 46px/1.2 "Noto Serif TC",serif;letter-spacing:.2em}
+#app.lux .cov h1 em{font-style:normal;color:#e8c88a}
+#app.lux .cov p{margin:0;letter-spacing:.3em;font-size:15px}
+#app.lux .cov .note{margin:26px 0 0;padding:14px 16px;border:1px solid rgba(232,200,138,.7);border-radius:6px;background:rgba(10,9,7,.4);text-align:left;font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.92)}
+#app.lux .cov .note b{display:block;color:#e8c88a;letter-spacing:.15em;margin-bottom:4px}
+#app.lux .cov .up{margin-top:22px;font-size:14.5px;letter-spacing:.4em;animation:upc 2s ease-in-out infinite}
+#app.lux .cov .up::before{content:"︿";display:block;font-size:18px}
 
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-#app.lux .phero::after{z-index:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(10,9,7,.62) 100%)!important}
-#app.lux .pht{padding:0 28px calc(64px + env(safe-area-inset-bottom));text-align:center}
-#app.lux .pht h1{font:500 44px/1.2 "Noto Serif TC",serif;letter-spacing:.32em;margin:14px 0 10px;text-indent:.32em}
-#app.lux .pht small{letter-spacing:.5em}
-#app.lux .pht p{letter-spacing:.3em;opacity:.9}
-#app.lux .pht em{display:inline-block;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.45);letter-spacing:.35em}
-#app.lux .pht .pbadge{border:0;padding:0;letter-spacing:.6em;font-size:14.5px}
-#app.lux .phero .pht::after{content:"往下滑";display:block;margin:28px auto 0;font-size:14.5px;letter-spacing:.5em;opacity:.8;animation:cue 2.2s ease-in-out infinite}
-
-@keyframes cue{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(6px);opacity:.9}}
-#app.lux .pnote{margin:34px 24px 0;background:none;border:0;border-top:1px solid #9c7a46;border-bottom:1px solid #9c7a46;border-radius:0;padding:18px 4px;color:#3d362c}
-#app.lux .pnote>i{background:#9c7a46;width:26px;height:26px;font-size:16px;line-height:26px}
-#app.lux .pnote b{color:#9c7a46;letter-spacing:.16em}
-#app.lux .pov{counter-reset:sec}
-#app.lux .psec{padding:64px 24px 0}
-#app.lux .psec h2{font:500 26px/1.3 "Noto Serif TC",serif;letter-spacing:.24em;margin-bottom:22px}
-#app.lux .psec h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font:400 44px/1 "Didot","Bodoni 72",Georgia,serif;letter-spacing:0;color:#9c7a46;margin-bottom:8px}
-#app.lux .psec h2::after{width:44px;margin-top:16px}
-#app.lux .lzs{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-#app.lux .lzs.in{opacity:1;transform:none}
-#app.lux .pgl{border:0;gap:26px 18px}
-#app.lux .pgl div{border:0!important;padding:0!important}
-#app.lux .pgl b{font-size:40px}
-#app.lux .phl{gap:14px;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin:0 -24px;padding:6px 24px 10px}
-#app.lux .phc{flex:0 0 78%!important;position:relative;scroll-snap-align:start}
-#app.lux .phc .im{aspect-ratio:3/4!important;border-radius:4px;overflow:hidden;position:relative}
-#app.lux .phc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,9,7,.72) 100%)}
-#app.lux .phc>b,#app.lux .phc>.pct,#app.lux .phc>span.d{position:absolute;left:18px;right:18px;z-index:2;color:#fff;margin:0}
-#app.lux .phc>b{bottom:44px;font:500 24px/1.3 "Noto Serif TC",serif;letter-spacing:.12em}
-#app.lux .phc>.pct{bottom:auto;top:16px;color:#fff;opacity:.92;letter-spacing:.3em}
-#app.lux .phc>span.d{bottom:16px;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#app.lux .pdc>b{bottom:18px}
-#app.lux .pdc .im i{background:none!important;font-size:40px;padding:16px 18px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-#app.lux .pdc .im i small{font-size:14.5px;letter-spacing:.3em}
-#app.lux .pdc .im .svc{left:auto;right:12px;top:14px;bottom:auto;background:rgba(255,255,255,.92);color:#1c1b18;border-radius:999px;z-index:2}
-#app.lux .phc.sel{transform:translateY(-6px) scale(1.03)}
-#app.lux .phc.sel .im{outline:2px solid #fff;outline-offset:-8px}
-#app.lux .phc.hint::after{top:50%;z-index:3}
-#app.lux .pfc .im{aspect-ratio:3/4!important}
-#app.lux .p2c{grid-template-columns:1fr;gap:14px}
-#app.lux .p2c article{position:relative;background:none}
-#app.lux .p2c .im{aspect-ratio:16/10;border-radius:4px}
-#app.lux .p2c .tx{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(10,9,7,.7));border-radius:0 0 4px 4px}
-#app.lux .p2c .tx b{color:#fff!important;font-size:26px;letter-spacing:.3em}
-#app.lux .p2c .tx small,#app.lux .p2c .tx p{color:rgba(255,255,255,.9)!important}
-#app.lux .pq .qsv button{border-radius:4px;box-shadow:none;border:1px solid #e3d9c6;border-top:3px solid var(--c)}
-#app.lux .pq .qt{border-radius:4px;box-shadow:0 18px 40px -28px rgba(0,0,0,.4)}
-#app.lux .pq .qtot{border-radius:4px;background:#1c1b18}
-#app.lux .pq .qtot b{font-weight:400;font-size:30px}
-#app.lux .pday .gds{position:relative;z-index:3}
-#app.lux .pdh{margin:0}
-#app.lux .gal{padding:0;gap:0;scroll-padding:0}
-#app.lux .gp{flex:0 0 100%;border-radius:0;aspect-ratio:auto;height:62vh;max-height:560px}
-#app.lux .pdh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(10,9,7,.72));pointer-events:none}
-#app.lux .gcnt{z-index:2;top:14px;bottom:auto;right:14px}
-#app.lux .pdt{position:relative;z-index:2;margin-top:-170px;padding:0 24px 18px;color:#fff;pointer-events:none;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
-#app.lux .pdt .pey{color:rgba(255,255,255,.9)}
-#app.lux .pdt h2{color:#fff;font:500 25px/1.4 "Noto Serif TC",serif;letter-spacing:.1em;margin:8px 0 6px}
-#app.lux .pdt .pl{color:rgba(255,255,255,.85)}
-#app.lux .pblk{margin:30px 24px 0;border-top:0;padding-top:0}
-#app.lux .pblk>.pey{display:flex;align-items:center;gap:12px}
-#app.lux .pblk>.pey::after{content:"";flex:1;height:1px;background:#ddd3c2}
-#app.lux .psvc .sv{border-radius:4px}
-#app.lux .ptip{border-radius:4px}
-#app.lux .tabs{background:rgba(255,253,249,.96);box-shadow:0 14px 34px -14px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05)}
-#app.lux .tabs button{color:#77726a}
+@keyframes upc{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:1}}
+#app.lux .mid{background:#f6f2ea;color:#1c1b18;display:grid;place-items:center;text-align:center}
+#app.lux .mid small{letter-spacing:.5em;color:#9c7a46;font-size:14.5px}
+#app.lux .mid b{display:block;margin:14px 0 10px;font:500 30px "Noto Serif TC",serif;letter-spacing:.15em}
+#app.lux .mid p{color:#77726a;letter-spacing:.2em}
+#app.lux .end{background:#f6f2ea;color:#1c1b18;display:flex;align-items:center}
+#app.lux .ein{width:100%;padding:0 26px calc(70px + env(safe-area-inset-bottom))}
+#app.lux .ein>small{display:block;letter-spacing:.4em;color:#9c7a46;font-size:14.5px;margin-bottom:14px}
+#app.lux .ein table{width:100%;border-collapse:collapse;border-top:1px solid #1c1b18}
+#app.lux .ein th,#app.lux .ein td{padding:13px 0;border-bottom:1px solid #ddd3c2;font-size:16px;text-align:left}
+#app.lux .ein th{font-weight:500;letter-spacing:.3em}
+#app.lux .ein td{text-align:right;font-family:Georgia,serif}
+#app.lux .ein td small{color:#77726a;font-size:14.5px}
+#app.lux .ein .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+#app.lux .ein .tot b{font:400 34px Georgia,serif;color:#9c7a46}
+#app.lux .ein p{color:#77726a;font-size:14.5px;line-height:1.7}
+#app.lux .ein .top1{margin-top:14px;border:1px solid #1c1b18;background:none;border-radius:999px;padding:10px 22px;font:500 15px "Noto Sans TC",sans-serif;letter-spacing:.2em;color:#1c1b18}
+#app.lux .tabs{background:rgba(255,253,249,.95);box-shadow:0 14px 34px -14px rgba(0,0,0,.6)}
+#app.lux .tabs button{color:#77726a;padding:0 11px}
 #app.lux .tabs button:not([aria-selected=true]){font-size:14.5px;gap:6px}
 #app.lux .tabs button[aria-selected=true]{background:#1c1b18;color:#fff}
 #app.lux .tabs{gap:0;padding:4px}
-#app.lux .tabs button{padding:0 11px}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -2091,7 +2077,21 @@ const HL=[['nishan','尼山聖境','孔子出生的地方，晚上有燈光秀',
 const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('ms')||(PMODE?'2':'0'),MS=MS0==='4'||MS0==='5'?'2':MS0,MST=({'2':'b','4':'c','5':'d'})[MS0]||'',FS=QS.get('fs')||(PMODE?'1':'0');
 const dnum=i=>`第 ${i+1} 天`;
 const EXTRA=[{n:'西興隆街',s:'小而舒服的開場',ph:['xixinglong','xixinglong-night'],t:'西興隆街是一條你走進來就會自動放慢腳步的街。木門頭、低樓、臨街的小窗，冬天陽光一照，整條街都很柔和。'},{n:'鼓樓',s:'把半天交給老北京的街巷',ph:['drum-tower'],t:'沿著胡同慢慢晃到鼓樓，傍晚路燈亮起來最有味道。'},{n:'國貿 CBD',s:'北京的現代面孔',ph:['cctv'],t:'央視大樓和一整片玻璃高樓，跟胡同是完全不同的北京。'}];
-function renderPOv(){const p=$('p-ov');
+function renderStory(){const p=$('p-ov');
+ const svc=i=>SVC[i]?SVC[i].map(x=>`<span class="sb">${x[1]}</span>`).join(''):'';
+ const pg=i=>{const d=days[i],ps=pics(i),rt=ROUTE[i+1]||[];return `<section class="sp" data-i="${i+1}" style="--c:${C(i)}"><div class="bg" style="background-image:url(${ps[0]||''})"></div><div class="sh"></div>
+ <header class="shd"><b class="no">${String(i+1).padStart(2,'0')}</b><div><span>${d.date}・週${d.wk}</span><span>${CN(i)}</span></div></header>
+ <div class="bot"><div class="svc">${svc(i)}</div><h2>${SHORT[i]}</h2>${rt.length?`<ol>${rt.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${ps.length>1?`<div class="th">${ps.slice(1,4).map(u=>`<span style="background-image:url(${u})"></span>`).join('')}${ps.length>4?`<em>+${ps.length-4}</em>`:''}</div>`:''}<button type="button" class="go" data-go="${i}">看這天的完整行程</button></div></section>`};
+ const Q=QUOTE,sum=Q.rows.reduce((a,r)=>a+(r[3]==='人'?r[2]*Q.pax:r[2]),0),f=n=>'¥'+n.toLocaleString('en-US');
+ p.innerHTML=`<nav class="prog hide">${days.map((d,i)=>`<i style="--c:${C(i)}"></i>`).join('')}</nav><div class="sty">
+ <section class="sp cov" data-i="0"><div class="bg" style="background-image:url(${ph1('forbidden-city')})"></div><div class="sh"></div><div class="cin"><small>家族旅行・2027</small><h1>曲阜<em>・</em>北京</h1><p>九天八夜　5.15 — 5.23</p><div class="note"><b>2026/12/8 公告</b>目前行程都是暫定，會依大家的討論再調整。有任何想法，歡迎在群組裡提出來討論。離出發還有一段時間，很多項目要等接近出發時才能預訂。</div><div class="up">往上滑，一天一頁</div></div></section>
+ ${days.map((d,i)=>(i===4?`<section class="sp mid" data-i="x"><div class="min"><small>5/19　高鐵</small><b>曲阜東 → 北京南</b><p>告別孔子故里，往北平城下</p></div></section>`:'')+pg(i)).join('')}
+ <section class="sp end" data-i="10"><div class="ein"><small>北京旅行社報價・人民幣</small><table>${Q.rows.map(([k,t,v,u])=>`<tr><th>${k}</th><td>${f(v)}<small>／${u}</small></td></tr>`).join('')}</table><div class="tot"><span>合計（${Q.pax} 人）</span><b>${f(sum)}</b></div><p>不含酒店與正餐，自費項目寫在每天行程裡。</p><button type="button" class="top1">回到第一頁</button></div></section></div>`;
+ const sc=p.querySelector('.sty'),bars=[...p.querySelectorAll('.prog i')],pages=[...p.querySelectorAll('.sp')];
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.55){pages.forEach(x=>x.classList.toggle('on',x===e.target));const n=e.target.dataset.i;const k=n==='x'?4:+n;bars.forEach((b,j)=>{b.classList.toggle('done',j<k-1||(n==='10'));b.classList.toggle('cur',j===k-1)});p.querySelector('.prog').classList.toggle('hide',n==='0'||n==='10')}},{root:sc,threshold:[.55]});pages.forEach(x=>io.observe(x));
+ p.querySelector('.top1').onclick=()=>sc.scrollTo({top:0,behavior:'smooth'});
+ let ns=0;try{ns=localStorage.getItem('stHint')}catch(_){}if(!ns){try{localStorage.setItem('stHint','1')}catch(_){}}}
+function renderPOv(){if(LUX)return renderStory();const p=$('p-ov');
  if(!p.dataset.sel){p.dataset.sel=1;p.addEventListener('click',e=>{const c=e.target.closest('.pov .phc');if(!c)return;if(!c.classList.contains('sel')){e.stopPropagation();e.preventDefault();p.querySelectorAll('.phc.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');let sh=0;try{sh=localStorage.getItem('selHint')}catch(_){}if(!sh){c.classList.add('hint');try{localStorage.setItem('selHint','1')}catch(_){}setTimeout(()=>c.classList.remove('hint'),2600)}c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}},true)}
  const glance=[['9<small>天 8 夜</small>','2027.5.15 – 5.23'],['2<small>座城市</small>','曲阜 4 天・北京 5 天'],['1<small>段高鐵</small>','5/19 曲阜東 → 北京南'],['5.15<small>週六</small>','台灣出發']];
  const hl=HL.map(([k,n,d,i])=>`<button type="button" class="phc" data-go="${i}"><span class="im" style="background-image:url(${ph1(k)})"></span><span class="pct">${days[i].date}・${CN(i)}</span><b>${n}</b><span class="d">${d}</span></button>`).join('');
