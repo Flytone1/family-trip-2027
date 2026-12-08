@@ -1317,6 +1317,44 @@
 #app .cv14>.tot{margin:18px 14px 0;padding:20px;border-radius:22px;background:#d9c9a8}
 #app .cv14>.tot span,#app .cv14>.tot strong{color:#3b2f19}
 #app .cv14 .rate{margin:26px 22px 0;color:#9aa0a6}
+#app .cv15{background:#faf8f4;color:#222}
+#app .cv15,#app .cv15 *{font-family:"Noto Sans TC",-apple-system,"Helvetica Neue",Arial,sans-serif!important}
+#app .cv15 .chd{padding:calc(64px + env(safe-area-inset-top)) 28px 10px}
+#app .cv15 .hin small{display:block;font-size:14.5px;letter-spacing:.5em;color:#9a948a;margin-bottom:40px;font-weight:500}
+#app .cv15 .lb{color:#9a948a;letter-spacing:.2em}
+#app .cv15 .hin>b{font-weight:300;font-size:58px;letter-spacing:-.02em;margin:6px 0 14px;color:#1d1d1b}
+#app .cv15 .tt{justify-content:flex-start;gap:12px;color:#9a948a}
+#app .cv15 .tt span{letter-spacing:.1em}
+#app .cv15 .tt strong{font-size:17px;font-weight:400;color:#555}
+#app .cv15 .bars,#app .cv15 .lg,#app .cv15 .no,#app .cv15 .ic,#app .cv15 .stamp,#app .cv15 .meta,#app .cv15 .sno{display:none!important}
+#app .cv15 .g{margin:0 28px;border-top:1px solid #e6e1d8}
+#app .cv15 .g:first-of-type{margin-top:46px}
+#app .cv15 .gh{position:relative;display:flex;align-items:center;padding:22px 0 24px;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#app .cv15 .gh::before{content:"";position:absolute;left:0;bottom:12px;height:3px;width:var(--w,0);background:var(--c);border-radius:2px;opacity:.8}
+#app .cv15 .gt b{font-weight:500;font-size:18px;letter-spacing:.12em;color:#222}
+#app .cv15 .gt small{display:block;margin-top:2px;color:#a29c92;letter-spacing:.04em}
+#app .cv15 .gh strong{font-weight:300!important;font-size:24px;color:#222}
+#app .cv15 .gh::after{content:"";width:8px;height:8px;margin-left:14px;border-right:1.5px solid #aaa;border-bottom:1.5px solid #aaa;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+#app .cv15 .g.open .gh::after{transform:rotate(225deg)}
+#app .cv15 .g>:not(.gh){display:none}
+#app .cv15 .g.open>:not(.gh):not(.no):not(.stamp){display:block}
+#app .cv15 .g.open>.dh{display:flex}
+#app .cv15 .g.open>.tot{display:flex}
+#app .cv15 .g.open{padding-bottom:16px}
+#app .cv15 .r{padding:10px 0;border:0}
+#app .cv15 .r .l b{font-weight:400;color:#333}
+#app .cv15 .r .l strong{font-weight:400!important;font-size:16px;color:#333}
+#app .cv15 .r p{color:#a29c92}
+#app .cv15 .r p em{display:none}
+#app .cv15 .dh b{font-weight:500;font-size:16px}
+#app .cv15 .tot{border-top:1px solid #eee9e0}
+#app .cv15 .tot span{font-weight:500;letter-spacing:.06em}
+#app .cv15 .tot strong{font-weight:400!important;font-size:20px;color:#222}
+#app .cv15 .g .tot.sm strong{font-size:18px}
+#app .cv15>.tot{margin:0 28px;padding:24px 0;border-top:1px solid #222}
+#app .cv15>.tot strong{font-size:26px;font-weight:300!important}
+#app .cv15 .st{font-weight:500!important}
+#app .cv15 .rate{margin:40px 28px 0;color:#b3ada3}
 #app.lux #p-ov{padding:0}
 #app.lux .sty{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;background:#0d0c0a;scrollbar-width:none}
 #app.lux .sty::-webkit-scrollbar{display:none}
@@ -2598,12 +2636,12 @@ function renderCostV(){const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.ro
  p.innerHTML=`<div class="cv cv${CV}${+CV>=11?' nd':''}">
  <header class="chd"><span class="im" style="background-image:url(${ph1('forbidden-city')})"></span><div class="hin"><div class="sno"><span>家族旅行・花費明細</span><span>No. 2027-0515</span></div><small>花　費</small><div class="meta"><p><i>期間</i>2027/5/15 – 5/23</p><p><i>人數</i>8 人</p><p><i>製表</i>2026/12/8</p></div><p class="lb">每人約</p><b>${nt(per)}</b><div class="tt"><span>8 人合計</span><strong>${nt(per*N)}</strong></div></div><div class="dn" style="--g:conic-gradient(${(()=>{let a=0;return G.map(g=>{const b=a+g.t/per*100;const r=`${g.c} ${a}% ${b}%`;a=b;return r}).join(',')})()})"><i></i><div>${G.map(g=>`<p style="--c:${g.c}"><b>${g.n}</b><span>${Math.round(g.t/per*100)}%</span></p>`).join('')}</div></div></header>
  <div class="bars">${G.map(g=>`<i style="flex:${g.t};background:${g.c}"></i>`).join('')}</div><div class="lg">${G.map(g=>`<span style="--c:${g.c}"><i></i>${g.n}</span>`).join('')}</div>
- ${G.map((g,k)=>`<section class="g" style="--c:${g.c}"><i class="no">0${k+1}</i>${gh(g.n,g.sub,g.c,nt(g.t),IMG[g.n])}${g.items.map(([n,t,v,st])=>row(n,t,nt(v),'',st==='定'?'已確定':'估算')).join('')}</section>`).join('')}
+ ${G.map((g,k)=>`<section class="g" style="--c:${g.c};--w:${(g.t/per*100).toFixed(1)}%"><i class="no">0${k+1}</i>${gh(g.n,g.sub,g.c,nt(g.t),IMG[g.n])}${g.items.map(([n,t,v,st])=>row(n,t,nt(v),'',st==='定'?'已確定':'估算')).join('')}</section>`).join('')}
  <div class="tot"><span>每人合計</span><strong>${nt(per)}</strong></div>
  <section class="g" style="--c:var(--bj)">${gh('北京旅行社報價','5/19 – 5/23・人民幣','var(--bj)',f(qsum),'')}${Q.rows.map(([k,t,v,u])=>row(k,t,`${f(v)}<small>／${u}</small>`,'約 '+TW(v),'')).join('')}<div class="tot sm"><span>合計（8 人）・每人約 ${f(Math.round(qsum/N))}</span><strong>${f(qsum)}<small>約 ${TW(qsum)}</small></strong></div></section>
  <section class="g" style="--c:#8a6a35">${gh('每人自費項目','現場付・人民幣','#8a6a35',f(otot),'')}${odays.map(i=>`<div class="dh" style="--c:${C(i)}"><b>${days[i].date}</b><span>週${days[i].wk}・${SHORT[i]}</span></div>`+OWNSUM.filter(x=>x[2]===i).map(([n,v,,t])=>row(n,t,f(v),'約 '+TW(v),'')).join('')).join('')}<div class="tot sm"><span>每人自費合計</span><strong>${f(otot)}<small>約 ${TW(otot)}</small></strong></div></section>
  <section class="g" style="--c:#1c1b18">${gh('付款進度','訂好或付款後告訴我，我會更新','#1c1b18','','')}${PAY.map(([n,t,st])=>`<div class="r pay2"><div class="l"><b>${n}</b><i class="ld"></i><strong class="st ${st==='已付清'?'done':st==='已付訂金'?'half':''}">${st}</strong></div><p><span>${t}</span></p></div>`).join('')}</section>
- <p class="rate">匯率標準：臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01），1 人民幣 ＝ ${RATE} 台幣，實際以換匯當天為準。</p><div class="stamp"><b>暫估</b><span>2026.12.8</span></div></div>`}
+ <p class="rate">匯率標準：臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01），1 人民幣 ＝ ${RATE} 台幣，實際以換匯當天為準。</p><div class="stamp"><b>暫估</b><span>2026.12.8</span></div></div>`;if(CV==='15')p.querySelectorAll('.cv15 .gh').forEach(h=>h.onclick=()=>h.parentNode.classList.toggle('open'))}
 function renderCost(){if(CV!=='0')return renderCostV();const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
  const G=COSTG.map(([n,sub,c,items])=>({n,sub,c,items,t:items.reduce((a,x)=>a+x[2],0)})),per=G.reduce((a,g)=>a+g.t,0);
  p.innerHTML=`<div class="pcost"><h2>花費</h2>
