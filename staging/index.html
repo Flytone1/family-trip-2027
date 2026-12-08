@@ -1016,7 +1016,7 @@
 #app .cv .r p em{white-space:nowrap}
 #app .cv .r p>span:first-child{flex:1;min-width:0}
 #app .cv .r .s2{flex:none}
-#app .cv .sno,#app .cv .meta,#app .cv .no,#app .cv .stamp,#app .cv .dn,#app .cv .ic{display:none}
+#app .cv .sno,#app .cv .meta,#app .cv .no,#app .cv .stamp,#app .cv .dn,#app .cv .ic,#app .cv .art,#app .cv .qa{display:none}
 #app .cv4{background:#e9e3d6}
 #app .cv4 .chd{margin:calc(18px + env(safe-area-inset-top)) 14px 0;padding:22px 20px 20px;background:#fffdf8;border-radius:4px 4px 0 0;box-shadow:0 1px 0 #e6dccb}
 #app .cv4 .sno{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #1c1b18;font:600 14.5px "Noto Serif TC",serif;letter-spacing:.12em}
@@ -1355,6 +1355,58 @@
 #app .cv15>.tot strong{font-size:26px;font-weight:300!important}
 #app .cv15 .st{font-weight:500!important}
 #app .cv15 .rate{margin:40px 28px 0;color:#b3ada3}
+#app .cv16{background:#f3f4f9;color:#16161d;--p1:#ffd9b8;--p2:#e7c6fa;--p3:#b5f2db;--p4:#c6e3fb;--p5:#fadcf0;--p6:#e9e9ef}
+#app .cv16,#app .cv16 *{font-family:-apple-system,"SF Pro Display","Noto Sans TC","Helvetica Neue",Arial,sans-serif!important}
+#app .cv16 .chd{margin:calc(22px + env(safe-area-inset-top)) 18px 0;padding:20px 22px 18px;background:#16161d;color:#fff;border-radius:24px;overflow:hidden}
+#app .cv16 .art{display:block;position:absolute;right:0;top:0;width:62%;height:100%;pointer-events:none}
+#app .cv16 .hin{position:relative}
+#app .cv16 .sno{display:flex;justify-content:space-between;font-size:14.5px;color:rgba(255,255,255,.6);margin-bottom:22px}
+#app .cv16 .sno span+span{display:none}
+#app .cv16 .hin small,#app .cv16 .meta,#app .cv16 .no,#app .cv16 .stamp,#app .cv16 .bars,#app .cv16 .lg{display:none!important}
+#app .cv16 .lb{color:rgba(255,255,255,.7);font-size:14.5px}
+#app .cv16 .hin>b{font-weight:700;font-size:40px;letter-spacing:-.01em;margin:4px 0 26px;color:#fff}
+#app .cv16 .tt{display:flex;justify-content:flex-start;gap:10px;color:rgba(255,255,255,.65)}
+#app .cv16 .tt span{font-size:14.5px}
+#app .cv16 .tt strong{font-weight:600;font-size:15px;color:#fff}
+#app .cv16 .qa{display:flex;justify-content:space-between;margin:16px 18px 0;padding:14px 10px;background:#fff;border-radius:20px}
+#app .cv16 .qa button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;color:#4a4a55;font-size:14.5px}
+#app .cv16 .qa i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-style:normal;font-weight:700;font-size:15px;color:#16161d}
+#app .cv16 .qa button:nth-child(1) i{background:var(--p1)}
+#app .cv16 .qa button:nth-child(2) i{background:var(--p2)}
+#app .cv16 .qa button:nth-child(3) i{background:var(--p3)}
+#app .cv16 .qa button:nth-child(4) i{background:var(--p4)}
+#app .cv16 .qa button:nth-child(5) i{background:var(--p5)}
+#app .cv16 .qa button:nth-child(6) i{background:var(--p6)}
+#app .cv16 .g{margin:18px 18px 0;padding:4px 16px 8px;background:#fff;border-radius:22px;scroll-margin-top:14px}
+#app .cv16 section.g:nth-of-type(1){--pc:var(--p1)}
+#app .cv16 section.g:nth-of-type(2){--pc:var(--p2)}
+#app .cv16 section.g:nth-of-type(3){--pc:var(--p3)}
+#app .cv16 section.g:nth-of-type(4){--pc:var(--p4)}
+#app .cv16 section.g:nth-of-type(5){--pc:var(--p5)}
+#app .cv16 section.g:nth-of-type(6){--pc:var(--p6)}
+#app .cv16 .gh{display:flex;align-items:center;gap:12px;padding:14px 0 10px;margin:0;border:0}
+#app .cv16 .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#16161d;color:#fff;font-style:normal;font-weight:700;font-size:16px;flex:none}
+#app .cv16 .gt b{font-weight:700;font-size:18px;color:#16161d;letter-spacing:.02em}
+#app .cv16 .gt small{color:#9a9aa6}
+#app .cv16 .gh strong{font-weight:700;font-size:18px;color:#16161d}
+#app .cv16 .r{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;margin:6px 0;padding:10px 10px;border:0;border-radius:16px;background:#f7f7fb}
+#app .cv16 .r::before{content:attr(data-i);grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pc,#eee);font-weight:700;font-size:15px;color:#16161d}
+#app .cv16 .r .l b{font-weight:600;font-size:15.5px}
+#app .cv16 .r .ld{display:none}
+#app .cv16 .r .l{justify-content:space-between}
+#app .cv16 .r .l strong{font-weight:700;font-size:15.5px;color:#16161d}
+#app .cv16 .r p{margin-top:1px;color:#9a9aa6}
+#app .cv16 .r p em{border:0;padding:0 8px;border-radius:999px;background:var(--pc,#eee);color:#16161d;font-size:14px}
+#app .cv16 .dh{margin-top:12px}
+#app .cv16 .dh b{font-weight:700;font-size:16px;color:#16161d}
+#app .cv16 .tot{border:0}
+#app .cv16 .g .tot{margin:8px 0 4px;padding:12px 4px 4px;border-top:1px dashed #e3e3ea}
+#app .cv16 .tot span{font-weight:600;letter-spacing:.02em}
+#app .cv16 .tot strong{font-weight:700;color:#16161d}
+#app .cv16>.tot{margin:18px 18px 0;padding:18px 20px;border-radius:22px;background:var(--p3)}
+#app .cv16>.tot strong{font-size:24px}
+#app .cv16 .st{font-weight:600!important}
+#app .cv16 .rate{margin:22px 22px 0;color:#a5a5b0}
 #app.lux #p-ov{padding:0}
 #app.lux .sty{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;background:#0d0c0a;scrollbar-width:none}
 #app.lux .sty::-webkit-scrollbar{display:none}
@@ -2630,18 +2682,18 @@ const CV=new URLSearchParams(location.search).get('cv')||'0';
 function renderCostV(){const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.round(n).toLocaleString('en-US'),Q=QUOTE,f=n=>'¥'+n.toLocaleString('en-US');
  const G=COSTG.map(([n,sub,c,items])=>({n,sub,c,items,t:items.reduce((a,x)=>a+x[2],0)})),per=G.reduce((a,g)=>a+g.t,0);
  const IMG={'曲阜':'qufu-city','北京':'qianmen-street','共同':''};
- const row=(n,d,a,s2,tag)=>`<div class="r"><div class="l"><b>${n}</b><i class="ld"></i><strong>${a}</strong></div>${d||s2||tag?`<p><span>${d||''}${tag?`<em>${tag}</em>`:''}</span>${s2?`<span class="s2">${s2}</span>`:''}</p>`:''}</div>`;
+ const row=(n,d,a,s2,tag)=>`<div class="r" data-i="${n[0]}"><div class="l"><b>${n}</b><i class="ld"></i><strong>${a}</strong></div>${d||s2||tag?`<p><span>${d||''}${tag?`<em>${tag}</em>`:''}</span>${s2?`<span class="s2">${s2}</span>`:''}</p>`:''}</div>`;
  const gh=(n,sub,c,t,img)=>`<header class="gh" style="--c:${c}">${img?`<span class="im" style="background-image:url(${ph1(img)})"></span>`:'<span class="im none"></span>'}<i class="ic">${n[0]}</i><div class="gt"><b>${n}</b><small>${sub}</small></div><strong>${t}</strong></header>`;
  const qsum=Q.rows.reduce((a,r)=>a+(r[3]==='人'?r[2]*Q.pax:r[2]),0),otot=OWNSUM.reduce((a,x)=>a+x[1],0),odays=[...new Set(OWNSUM.map(x=>x[2]))];
  p.innerHTML=`<div class="cv cv${CV}${+CV>=11?' nd':''}">
- <header class="chd"><span class="im" style="background-image:url(${ph1('forbidden-city')})"></span><div class="hin"><div class="sno"><span>家族旅行・花費明細</span><span>No. 2027-0515</span></div><small>花　費</small><div class="meta"><p><i>期間</i>2027/5/15 – 5/23</p><p><i>人數</i>8 人</p><p><i>製表</i>2026/12/8</p></div><p class="lb">每人約</p><b>${nt(per)}</b><div class="tt"><span>8 人合計</span><strong>${nt(per*N)}</strong></div></div><div class="dn" style="--g:conic-gradient(${(()=>{let a=0;return G.map(g=>{const b=a+g.t/per*100;const r=`${g.c} ${a}% ${b}%`;a=b;return r}).join(',')})()})"><i></i><div>${G.map(g=>`<p style="--c:${g.c}"><b>${g.n}</b><span>${Math.round(g.t/per*100)}%</span></p>`).join('')}</div></div></header>
- <div class="bars">${G.map(g=>`<i style="flex:${g.t};background:${g.c}"></i>`).join('')}</div><div class="lg">${G.map(g=>`<span style="--c:${g.c}"><i></i>${g.n}</span>`).join('')}</div>
+ <header class="chd"><span class="im" style="background-image:url(${ph1('forbidden-city')})"></span><div class="hin"><div class="sno"><span>家族旅行・花費明細</span><span>No. 2027-0515</span></div><small>花　費</small><div class="meta"><p><i>期間</i>2027/5/15 – 5/23</p><p><i>人數</i>8 人</p><p><i>製表</i>2026/12/8</p></div><p class="lb">每人約</p><b>${nt(per)}</b><div class="tt"><span>8 人合計</span><strong>${nt(per*N)}</strong></div></div><svg class="art" viewBox="0 0 200 120" aria-hidden="true"><path d="M70 125 C 95 70, 120 95, 135 55 S 170 20, 205 -5" fill="none" stroke="#9ef0cf" stroke-width="1.4"/><path d="M150 40 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3z" fill="#9ef0cf"/><path d="M118 82 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" fill="#e5b8f7"/><circle cx="176" cy="96" r="7" fill="#e5b8f7"/><circle cx="186" cy="92" r="5" fill="#9ef0cf"/></svg><div class="dn" style="--g:conic-gradient(${(()=>{let a=0;return G.map(g=>{const b=a+g.t/per*100;const r=`${g.c} ${a}% ${b}%`;a=b;return r}).join(',')})()})"><i></i><div>${G.map(g=>`<p style="--c:${g.c}"><b>${g.n}</b><span>${Math.round(g.t/per*100)}%</span></p>`).join('')}</div></div></header>
+ <nav class="qa">${['曲阜','北京','共同','報價','自費','付款'].map((n,i)=>`<button data-g="${i}"><i>${n[0]}</i><span>${n}</span></button>`).join('')}</nav><div class="bars">${G.map(g=>`<i style="flex:${g.t};background:${g.c}"></i>`).join('')}</div><div class="lg">${G.map(g=>`<span style="--c:${g.c}"><i></i>${g.n}</span>`).join('')}</div>
  ${G.map((g,k)=>`<section class="g" style="--c:${g.c};--w:${(g.t/per*100).toFixed(1)}%"><i class="no">0${k+1}</i>${gh(g.n,g.sub,g.c,nt(g.t),IMG[g.n])}${g.items.map(([n,t,v,st])=>row(n,t,nt(v),'',st==='定'?'已確定':'估算')).join('')}</section>`).join('')}
  <div class="tot"><span>每人合計</span><strong>${nt(per)}</strong></div>
  <section class="g" style="--c:var(--bj)">${gh('北京旅行社報價','5/19 – 5/23・人民幣','var(--bj)',f(qsum),'')}${Q.rows.map(([k,t,v,u])=>row(k,t,`${f(v)}<small>／${u}</small>`,'約 '+TW(v),'')).join('')}<div class="tot sm"><span>合計（8 人）・每人約 ${f(Math.round(qsum/N))}</span><strong>${f(qsum)}<small>約 ${TW(qsum)}</small></strong></div></section>
  <section class="g" style="--c:#8a6a35">${gh('每人自費項目','現場付・人民幣','#8a6a35',f(otot),'')}${odays.map(i=>`<div class="dh" style="--c:${C(i)}"><b>${days[i].date}</b><span>週${days[i].wk}・${SHORT[i]}</span></div>`+OWNSUM.filter(x=>x[2]===i).map(([n,v,,t])=>row(n,t,f(v),'約 '+TW(v),'')).join('')).join('')}<div class="tot sm"><span>每人自費合計</span><strong>${f(otot)}<small>約 ${TW(otot)}</small></strong></div></section>
  <section class="g" style="--c:#1c1b18">${gh('付款進度','訂好或付款後告訴我，我會更新','#1c1b18','','')}${PAY.map(([n,t,st])=>`<div class="r pay2"><div class="l"><b>${n}</b><i class="ld"></i><strong class="st ${st==='已付清'?'done':st==='已付訂金'?'half':''}">${st}</strong></div><p><span>${t}</span></p></div>`).join('')}</section>
- <p class="rate">匯率標準：臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01），1 人民幣 ＝ ${RATE} 台幣，實際以換匯當天為準。</p><div class="stamp"><b>暫估</b><span>2026.12.8</span></div></div>`;if(CV==='15')p.querySelectorAll('.cv15 .gh').forEach(h=>h.onclick=()=>h.parentNode.classList.toggle('open'))}
+ <p class="rate">匯率標準：臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01），1 人民幣 ＝ ${RATE} 台幣，實際以換匯當天為準。</p><div class="stamp"><b>暫估</b><span>2026.12.8</span></div></div>`;if(CV==='16')p.querySelectorAll('.cv16 .qa button').forEach(b=>b.onclick=()=>p.querySelectorAll('.cv16 .g')[+b.dataset.g].scrollIntoView({behavior:'smooth',block:'start'}));if(CV==='15')p.querySelectorAll('.cv15 .gh').forEach(h=>h.onclick=()=>h.parentNode.classList.toggle('open'))}
 function renderCost(){if(CV!=='0')return renderCostV();const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
  const G=COSTG.map(([n,sub,c,items])=>({n,sub,c,items,t:items.reduce((a,x)=>a+x[2],0)})),per=G.reduce((a,g)=>a+g.t,0);
  p.innerHTML=`<div class="pcost"><h2>花費</h2>
