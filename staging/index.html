@@ -879,6 +879,16 @@
 #app .pay .st{flex:none;font-style:normal;font:700 14.5px "Noto Sans TC",sans-serif;padding:4px 12px;border-radius:999px;background:#eee8dd;color:#77726a}
 #app .pay .st.half{background:#fbf1dc;color:#b06d10}
 #app .pay .st.done{background:#e2efe6;color:#2f6b47}
+#app .clg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:14.5px}
+#app .clg span{display:flex;align-items:center;gap:6px}
+#app .clg i{width:10px;height:10px;border-radius:3px}
+#app .clg b{font:400 15px Georgia,serif;color:#e8c88a;margin-left:2px}
+#app .cg h3{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--c)}
+#app .cg h3 b{font:700 20px "Noto Serif TC",serif;color:var(--c);letter-spacing:.15em}
+#app .cg h3 small{font:400 14.5px "Noto Sans TC",sans-serif;color:#77726a}
+#app .cg h3 em{margin-left:auto;font:400 20px Georgia,serif;font-style:normal;color:var(--c)}
+#app .cg .clist{border-radius:0 0 16px 16px}
+#app .cg .clist li{grid-template-columns:1fr auto}
 #app.lux #p-ov{padding:0}
 #app.lux .sty{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;background:#0d0c0a;scrollbar-width:none}
 #app.lux .sty::-webkit-scrollbar{display:none}
@@ -2127,23 +2137,29 @@ const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('m
 const dnum=i=>`第 ${i+1} 天`;
 const EXTRA=[{n:'西興隆街',s:'小而舒服的開場',ph:['xixinglong','xixinglong-night'],t:'西興隆街是一條你走進來就會自動放慢腳步的街。木門頭、低樓、臨街的小窗，冬天陽光一照，整條街都很柔和。'},{n:'鼓樓',s:'把半天交給老北京的街巷',ph:['drum-tower'],t:'沿著胡同慢慢晃到鼓樓，傍晚路燈亮起來最有味道。'},{n:'國貿 CBD',s:'北京的現代面孔',ph:['cctv'],t:'央視大樓和一整片玻璃高樓，跟胡同是完全不同的北京。'}];
 function quoteHTML(){const Q=QUOTE,sum=Q.rows.reduce((a,r)=>a+(r[3]==='人'?r[2]*Q.pax:r[2]),0);const f=n=>'¥'+n.toLocaleString('en-US');return `<section class="psec pq"><h2>北京旅行社報價</h2><p class="psub">5/19 – 5/23・金額都是人民幣（¥）</p><div class="qsv">${[4,5,6,7,8].map(i=>`<button type="button" data-go="${i}" style="--c:${C(i)}"><b>${days[i].date}</b><span>${SVC[i].map(x=>x[1]).join('<br>')}</span></button>`).join('')}</div><table class="qt">${Q.rows.map(([k,t,v,u])=>`<tr><th>${k}</th><td>${t}</td><td class="v">${f(v)}<small>／${u}</small><span class="tw">約 ${TW(v)}</span></td></tr>`).join('')}</table><div class="qtot"><span>合計（以 ${Q.pax} 人計）</span><b>${f(sum)}</b><small>約 ${TW(sum)}・平均每人約 ${f(Math.round(sum/Q.pax))}（約 ${TW(sum/Q.pax)}）</small></div><div class="qown"><p class="pey">每人還要自己帶的錢（自費項目）</p><ul>${OWNSUM.map(([n,v])=>`<li><span>${n}</span><b>¥${v}<span class="tw">約 ${TW(v)}</span></b></li>`).join('')}</ul><div class="qos"><span>每人自費合計</span><b>¥${OWNSUM.reduce((a,x)=>a+x[1],0)}<span class="tw">約 ${TW(OWNSUM.reduce((a,x)=>a+x[1],0))}</span></b></div><p>遊船選小圈（¥40）會再少 ¥60；頤和園園中小景點現場另買。</p></div><p class="qno">不含：${Q.no.join('、')}。${RATE_NOTE}。</p></section>`}
-const COST=[
- ['機票','台灣 ⇄ 北京來回，經濟艙',15000,'估','五月行情約 NT$11,000–17,000'],
- ['高鐵','北京南 ⇄ 曲阜東，2 趟二等座',2505,'估','每趟約 ¥250'],
- ['住宿','8 晚（曲阜 4 晚、北京 4 晚），兩人一間',11022,'估','曲阜約 ¥400／間、北京約 ¥700／間'],
- ['曲阜門票','三孔、尼山聖境＋金聲玉振、泰山＋纜車',3277,'估','約 ¥654；60 歲以上多半半價或免費'],
- ['北京旅行社','用車、導遊、門票、餐補、雜費',4101,'定','¥819／人（8 人分攤）'],
- ['宮廷宴','5/22 晚餐',3000,'定','每人台幣 3,000'],
- ['北京自費','纜車、擺渡車、遊船、黃包車',1528,'定','¥305／人'],
- ['其他餐費','早午晚餐、小吃，約 ¥150／天',6764,'估','9 天約 ¥1,350'],
- ['曲阜交通','包車或計程車、泰山來回',2505,'估','約 ¥500'],
- ['雜支','網卡、保險、小費等',1000,'估','']];
+const COSTG=[
+ ['曲阜','5/15 – 5/18・四天','#a8743c',[
+  ['住宿','4 晚，兩人一間，約 ¥400／間',4008,'估'],
+  ['門票','三孔、尼山聖境＋金聲玉振、泰山＋纜車，約 ¥654',3277,'估'],
+  ['交通','包車或計程車、泰山來回，約 ¥500',2505,'估'],
+  ['餐費','4 天，約 ¥150／天',3006,'估']]],
+ ['北京','5/19 – 5/23・五天','#2f4f7a',[
+  ['住宿','4 晚，兩人一間，約 ¥700／間',7014,'估'],
+  ['旅行社','用車、導遊、門票、餐補、雜費，¥819／人',4101,'定'],
+  ['宮廷宴','5/22 晚餐，每人台幣 3,000',3000,'定'],
+  ['自費項目','纜車、擺渡車、遊船、黃包車，¥305／人',1528,'定'],
+  ['餐費','5 天，約 ¥150／天',3758,'估']]],
+ ['共同','機票、高鐵、雜支','#77726a',[
+  ['機票','台灣 ⇄ 北京來回經濟艙，五月行情約 NT$11,000–17,000',15000,'估'],
+  ['高鐵','北京南 ⇄ 曲阜東 2 趟二等座，每趟約 ¥250',2505,'估'],
+  ['雜支','網卡、保險、小費等',1000,'估']]]];
 const PAY=[['機票','還沒訂','未付'],['高鐵（5/15、5/19）','開賣後在 12306 實名訂','未付'],['曲阜住宿','還沒訂','未付'],['北京住宿','還沒訂','未付'],['北京旅行社','確認行程後付訂金','未付'],['宮廷宴','需提前訂位','未付'],['故宮門票','5/13 晚上 8 點小程序搶票（旅行社門票已含預約）','未訂'],['曲阜門票','三孔、尼山、泰山','未付']];
-function renderCost(){const p=$('p-cost');const per=COST.reduce((a,c)=>a+c[2],0),N=QUOTE.pax,nt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
- const pal=['#2f4f7a','#a8743c','#6f8f7a','#c9a96b','#8a5a3a','#b04a3a','#4a7398','#9c7a46','#7a6a8a','#b9ae9c'];
+function renderCost(){const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
+ const G=COSTG.map(([n,sub,c,items])=>({n,sub,c,items,t:items.reduce((a,x)=>a+x[2],0)})),per=G.reduce((a,g)=>a+g.t,0);
  p.innerHTML=`<div class="pcost"><h2>這趟要花的錢</h2><p class="cs">8 人・2027.5.15 – 5.23・金額為台幣，人民幣已換算（1 : ${RATE}）</p>
- <section class="chero"><small>每人大約</small><b>${nt(per)}</b><span>8 人合計約 ${nt(per*N)}</span><div class="cbar">${COST.map((c,k)=>`<i style="flex:${c[2]};background:${pal[k]}"></i>`).join('')}</div><p>標「估」的是行情估算，訂好後我再換成實際金額。</p></section>
- <section class="cblk"><h3>每人花費明細</h3><ul class="clist">${COST.map((c,k)=>`<li><i style="background:${pal[k]}"></i><div><b>${c[0]}<em class="${c[3]==='定'?'ok':''}">${c[3]==='定'?'已確定':'估算'}</em></b><span>${c[1]}${c[4]?`・${c[4]}`:''}</span></div><strong>${nt(c[2])}</strong></li>`).join('')}</ul><div class="csum"><span>每人合計</span><b>${nt(per)}</b></div></section>
+ <section class="chero"><small>每人大約</small><b>${nt(per)}</b><span>8 人合計約 ${nt(per*N)}</span><div class="cbar">${G.map(g=>`<i style="flex:${g.t};background:${g.c}"></i>`).join('')}</div><div class="clg">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}<b>${nt(g.t)}</b></span>`).join('')}</div><p>標「估算」的是行情估算，訂好後我再換成實際金額。</p></section>
+ ${G.map(g=>`<section class="cblk cg" style="--c:${g.c}"><h3><b>${g.n}</b><small>${g.sub}</small><em>${nt(g.t)}</em></h3><ul class="clist">${g.items.map(([n,t,v,st])=>`<li><div><b>${n}<em class="${st==='定'?'ok':''}">${st==='定'?'已確定':'估算'}</em></b><span>${t}</span></div><strong>${nt(v)}</strong></li>`).join('')}</ul></section>`).join('')}
+ <div class="csum"><span>每人合計</span><b>${nt(per)}</b></div>
  <section class="cblk">${quoteHTML().replace('<section class="psec pq">','<div class="pq">').replace(/<\/section>$/,'</div>')}</section>
  <section class="cblk"><h3>付款進度</h3><p class="cs2">訂好或付款後告訴我，我會更新狀態。</p><ul class="pay">${PAY.map(([n,t,st])=>`<li><div><b>${n}</b><span>${t}</span></div><em class="st ${st==='已付清'?'done':st==='已付訂金'?'half':''}">${st}</em></li>`).join('')}</ul></section></div>`}
 function renderStory(){const p=$('p-ov');
