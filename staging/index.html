@@ -812,6 +812,30 @@
 #app .cnote .nh i{flex:none;width:34px;height:34px;border-radius:50%;background:#d98a1c;color:#fff;font:900 21px/34px "Noto Sans TC",sans-serif;font-style:normal;text-align:center}
 #app .cnote .nh b{font:800 19px "Noto Sans TC",sans-serif;color:#8a4f0c}
 #app .cnote p{margin:0 0 8px;font-size:15.5px;line-height:1.7;color:#3d362c}
+#app .psvc .svl{display:flex;flex-direction:column;gap:8px}
+#app .psvc .sv{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff)}
+#app .psvc .sv>i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;font:800 16px/36px "Noto Sans TC",sans-serif;font-style:normal;text-align:center}
+#app .psvc .sv b{display:block;font:800 17px "Noto Sans TC",sans-serif;color:var(--c)}
+#app .psvc .sv span{font-size:14.5px;color:#4a463f}
+#app .pown ul{list-style:none;margin:0;padding:0}
+#app .pown li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #d8cdb8;font-size:15px}
+#app .pown li b{flex:none;color:#8a4f0c;font-weight:700}
+#app .pdc .im .svc{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(20,18,15,.78);color:#fff;font:700 14.5px "Noto Sans TC",sans-serif;font-style:normal;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .pq .qsv{display:flex;gap:8px;overflow-x:auto;margin:4px -22px 16px;padding:0 22px;scrollbar-width:none}
+#app .pq .qsv::-webkit-scrollbar{display:none}
+#app .pq .qsv button{flex:0 0 auto;min-width:108px;text-align:left;border:0;border-top:4px solid var(--c);border-radius:12px;background:#fff;padding:10px 12px;box-shadow:0 6px 16px -10px rgba(0,0,0,.35);color:inherit}
+#app .pq .qsv b{display:block;font:800 17px Georgia,serif;color:var(--c)}
+#app .pq .qsv span{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:#3d362c}
+#app .pq .qt{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+#app .pq .qt th,#app .pq .qt td{padding:11px 10px;border-bottom:1px solid #eee5d4;font-size:14.5px;line-height:1.55;vertical-align:top;text-align:left}
+#app .pq .qt th{width:3.2em;color:#9c7a46;font-weight:800;white-space:nowrap}
+#app .pq .qt td.v{text-align:right;white-space:nowrap;font-weight:800;color:#1c1b18}
+#app .pq .qt td.v small{font-weight:400;color:#7a7266;font-size:14.5px}
+#app .pq .qtot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:12px;padding:14px 16px;border-radius:14px;background:#1c1b18;color:#fff}
+#app .pq .qtot span{font-size:15px}
+#app .pq .qtot b{margin-left:auto;font:800 24px Georgia,serif;color:#e8c88a}
+#app .pq .qtot small{flex-basis:100%;text-align:right;font-size:14.5px;opacity:.8}
+#app .pq .qno{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:#6b6255}
 #app{position:fixed;inset:0;z-index:60;display:none!important}
 #app.on{display:flex!important}
 #app .snd{position:static}
@@ -1444,7 +1468,7 @@ const DATA={
    "date": "5/19",
    "wk": "三",
    "city": "曲阜 → 北京",
-   "title": "到北京 → 前門大街 → 大柵欄 → 什剎海",
+   "title": "到北京 → 前門大街 → 大柵欄 → 天壇",
    "items": [
     [
      "上午",
@@ -1453,8 +1477,8 @@ const DATA={
     ],
     [
      "12:00",
-     "北京南站 → 飯店寄放行李",
-     "計程車約 15–20 分"
+     "北京南站接站",
+     "旅行社派車接站，送到飯店寄放行李"
     ],
     [
      "12:30",
@@ -1463,28 +1487,23 @@ const DATA={
     ],
     [
      "14:00",
-     "辦入住、整理行李、休息",
-     "—"
+     "前門大街、大柵欄散步",
+     "步行；前門大街有鐺鐺車可坐"
     ],
     [
-     "16:30",
-     "大柵欄散步",
-     "步行；前門大街有鐺鐺車可坐"
+     "16:00",
+     "天壇：祈年殿 → 回音壁 → 圜丘",
+     "聯票已含在旅行社門票裡"
     ],
     [
      "18:00",
      "晚餐自理",
      "附近自己找喜歡的吃"
-    ],
-    [
-     "19:30",
-     "什剎海沿湖走走、看夜景",
-     "計程車約 15 分；累了就直接回飯店"
     ]
    ],
    "meal": "午餐前門大街；晚餐自理",
    "stay": "北京前門一帶（待確認）",
-   "tip": "什剎海晚上人多，大家走一起。高鐵票在 12306 實名訂。",
+   "tip": "旅行社單接站：北京南站接到飯店。天壇買的是聯票（含祈年殿、回音壁、圜丘），祈年殿等景點下午較早停止入場。高鐵票在 12306 實名訂。",
    "sky": [
     "#2c3f5c",
     "#c98a5a"
@@ -1503,12 +1522,12 @@ const DATA={
    "date": "5/20",
    "wk": "四",
    "city": "北京・中軸線",
-   "title": "故宮 → 景山 → 北海 → 天壇 → 烤鴨",
+   "title": "故宮 → 景山 → 什剎海胡同 → 烤鴨",
    "items": [
     [
      "07:45",
      "出發",
-     "地鐵 1 號線天安門東站，步行到午門"
+     "這天有導遊帶"
     ],
     [
      "08:30",
@@ -1526,14 +1545,9 @@ const DATA={
      "過馬路就到，坡道約 15 分"
     ],
     [
-     "14:00",
-     "北海公園：白塔、湖邊",
-     "景山西門過馬路"
-    ],
-    [
-     "15:30",
-     "天壇：祈年殿 → 回音壁 → 圜丘",
-     "計程車約 20–30 分"
+     "14:30",
+     "什剎海胡同遊",
+     "可以坐黃包車逛胡同（自費每人人民幣 50）"
     ],
     [
      "18:00",
@@ -1541,9 +1555,9 @@ const DATA={
      "青松別院"
     ]
    ],
-   "meal": "午餐故宮附近；晚餐北京烤鴨",
+   "meal": "午餐神武門附近；晚餐北京烤鴨（青松別院）",
    "stay": "北京（待確認）",
-   "tip": "早餐：叫外賣，或一起去牛街吃。故宮門票 2027/5/13（四）晚上 8 點在「故宮博物院」小程序開搶，用台胞證實名。當天帶台胞證正本；故宮 16:00 停止入場、週一閉館。這天走很多路，記得穿好走的鞋。天壇裡的祈年殿等景點下午較早停止入場，出發前先查好時間。",
+   "tip": "早餐：叫外賣，或一起去牛街吃。這天有導遊。故宮門票 2027/5/13（四）晚上 8 點在「故宮博物院」小程序開搶，用台胞證實名。當天帶台胞證正本；故宮 16:00 停止入場、週一閉館。這天走很多路，記得穿好走的鞋。",
    "sky": [
     "#f4dcb0",
     "#e2b47a"
@@ -1563,42 +1577,42 @@ const DATA={
    "date": "5/21",
    "wk": "五",
    "city": "北京・東北",
-   "title": "慕田峪長城＋頤和園一日遊 → 銅鍋涮肉",
+   "title": "慕田峪長城 → 農家樂 → 頤和園 → 銅鍋涮肉",
    "items": [
     [
      "早上",
-     "一日遊巴士接送出發",
-     "套裝含：來回巴士、雙語導覽、門票、擺渡車、自助午餐。費用：車票＋門票每人台幣 1,868"
+     "旅行社考斯特（中型巴士）接送出發",
+     "這天有司機＋導遊，用車 10 小時"
     ],
     [
      "上午",
      "慕田峪長城",
-     "來回纜車，或上索道、下滑道（二選一）"
+     "纜車來回每人人民幣 140、擺渡車每人 15（自費）"
     ],
     [
      "中午",
-     "自助午餐",
-     "套裝內含"
+     "農家樂午餐：雁溪漁村",
+     "柴鍋燉水庫魚"
     ],
     [
      "下午",
      "頤和園",
-     "跟導覽走"
+     "遊船大圈每人人民幣 100、小圈 40（自費）"
     ],
     [
      "傍晚",
-     "巴士送回市區",
+     "回市區",
      "—"
     ],
     [
      "晚上",
      "晚餐：銅鍋涮肉",
-     "店家待確認"
+     "店家暫定"
     ]
    ],
-   "meal": "午餐自助（套裝含）；晚餐銅鍋涮肉",
+   "meal": "午餐農家樂（雁溪漁村・柴鍋燉水庫魚）；晚餐銅鍋涮肉",
    "stay": "北京（待確認）",
-   "tip": "早餐：叫外賣，或一起去牛街吃。一日遊每人台幣 1,868（車票＋門票），要提前訂，確認集合地點與時間。滑道長輩小孩請看規定，不想坐就搭纜車上下。長城上日曬強、風大。",
+   "tip": "早餐：叫外賣，或一起去牛街吃。考斯特用車 10 小時，超時每小時人民幣 100。長城上日曬強、風大。",
    "sky": [
     "#cfe4ef",
     "#a6cbe0"
@@ -1611,37 +1625,37 @@ const DATA={
   {
    "id": "day8",
    "art": "lake",
-   "img": "crafts",
-   "place": "南鑼鼓巷",
+   "img": "chaoyang",
+   "place": "三里屯",
    "date": "5/22",
    "wk": "六",
-   "city": "北京・西北",
-   "title": "南鑼鼓巷 → 正陽門下午茶 → 宮廷宴",
+   "city": "北京・朝陽",
+   "title": "三里屯太古里 → 下午茶 → 宮廷宴",
    "items": [
     [
      "上午",
-     "南鑼鼓巷逛逛",
-     "胡同、小店；可順便體驗非遺手作（店家待確認）"
+     "睡晚一點，附近吃午餐",
+     "—"
     ],
     [
-     "12:00",
-     "午餐",
-     "南鑼鼓巷附近"
+     "13:30",
+     "三里屯、太古里逛街",
+     "潮流商場與小店"
     ],
     [
-     "15:00",
-     "正陽門下午茶",
-     "店家待確認，建議先訂位"
+     "15:30",
+     "下午茶",
+     "店家暫定"
     ],
     [
      "18:00",
      "晚餐：宮廷宴",
-     "費用：每人台幣 3,000；店家待確認，建議先訂位"
+     "費用：每人台幣 3,000"
     ]
    ],
-   "meal": "下午茶正陽門；晚餐宮廷宴",
+   "meal": "午餐飯店附近；下午茶；晚餐宮廷宴",
    "stay": "北京（待確認）",
-   "tip": "早餐：叫外賣，或一起去牛街吃。這天比較輕鬆，可以睡晚一點。",
+   "tip": "早餐：叫外賣，或一起去牛街吃。這天沒有導遊和包車，自己搭計程車。",
    "sky": [
     "#d8ebe6",
     "#9fcfc4"
@@ -1662,17 +1676,17 @@ const DATA={
    "date": "5/23",
    "wk": "日",
    "city": "北京 → 回程",
-   "title": "還沒安排",
+   "title": "送機回台灣",
    "items": [
     [
      "—",
-     "還沒安排",
-     ""
+     "旅行社送機",
+     "出發時間看回程航班"
     ]
    ],
-   "meal": "還沒安排",
+   "meal": "看航班時間",
    "stay": "—",
-   "tip": "還沒安排",
+   "tip": "旅行社單送機：飯店送到機場。回程航班確認後再補時間。",
    "sky": [
     "#e9e2f1",
     "#c4b4dc"
@@ -1701,6 +1715,14 @@ const DATA={
    "t": "5/20 晚餐在青松別院。薄餅包鴨皮、蔥絲、甜麵醬，長輩小孩都好入口。"
   },
   {
+   "n": "雁溪漁村・柴鍋燉水庫魚",
+   "d": "第 7 天・5/21 午",
+   "c": "#4a7398",
+   "k": "bowl",
+   "ph": "beigou-fish",
+   "t": "長城下來吃的農家樂，柴火大鐵鍋燉水庫魚，配貼餅子。"
+  },
+  {
    "n": "銅鍋涮肉",
    "d": "第 7 天・5/21 晚",
    "c": "#4a7398",
@@ -1709,11 +1731,11 @@ const DATA={
    "t": "老北京炭火銅鍋，清湯涮羊肉、牛肉，麻醬沾料。"
   },
   {
-   "n": "正陽門下午茶",
+   "n": "下午茶",
    "d": "第 8 天・5/22 下午",
    "c": "#9a7a3a",
    "k": "bun",
-   "t": "在正陽門一帶喝下午茶、吃點心。"
+   "t": "三里屯逛完後喝下午茶、吃點心。"
   },
   {
    "n": "宮廷宴",
@@ -1930,7 +1952,10 @@ shrimp:'<path d="M6 18.4c-2-5 1-11.2 7-11.2 4 0 6 3 6 6-3-1-6 0-7 3l-2 3.2" fill
 bag:'<path d="M5 8.2h14l-1 12.8H6z" fill="currentColor" fill-opacity=".12"/><path d="M9 8.2a3 3 0 016 0M9 12h.01M15 12h.01"/>'};
 const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${OI[k]||OI.gate}</svg>`;
 const DK=['plane','statue','temple','mount','gate','palace','wall','lake','heaven'];
-const SHORT=['飛北京，高鐵到曲阜','拜訪親戚・尼山聖境夜遊','三孔・馬車・五馬祠街','泰山・足浴・家族晚餐','前門・大柵欄・什剎海','故宮・景山・北海・天壇','長城＋頤和園一日遊','南鑼鼓巷・下午茶・宮廷宴','還沒安排'];
+const SVC={4:[['接','旅行社接站','北京南站接到飯店']],5:[['導','導遊全天','故宮、景山、什剎海有導遊帶']],6:[['車','考斯特包車','10 小時，超時每小時 ¥100'],['導','導遊全天','長城、頤和園有導遊帶']],7:[['自','自由行','沒有導遊和包車，自己搭計程車']],8:[['送','旅行社送機','飯店送到機場']]};
+const OWN={5:[['胡同黃包車','¥50／人']],6:[['慕田峪長城纜車（來回）','¥140／人'],['慕田峪長城擺渡車（來回）','¥15／人'],['頤和園遊船','大圈 ¥100／人・小圈 ¥40／人'],['頤和園園中小景點','現場買']]};
+const QUOTE={pax:8,rows:[['用車','1 天考斯特（10 小時，超時每小時 ¥100）＋單接站＋單送機',3000,'團'],['導遊','2 天導遊（5/20、5/21）',1400,'團'],['門票','全程景區預約＋大門票（天壇為聯票）',196,'人'],['餐補','導遊 2 天＋司機 1 天，每人每餐 ¥30，共 6 餐',180,'團'],['雜費','全程保險＋礦泉水＋服務費',50,'人']],no:['酒店','全程正餐（自理）']};
+const SHORT=['飛北京，高鐵到曲阜','拜訪親戚・尼山聖境夜遊','三孔・馬車・五馬祠街','泰山・足浴・家族晚餐','前門・大柵欄・天壇','故宮・景山・什剎海・烤鴨','長城・農家樂・頤和園','三里屯太古里・宮廷宴','送機回台灣'];
 const isQ=i=>i<4;
 const C=i=>isQ(i)?'var(--qf)':'var(--bj)';
 const CN=i=>isQ(i)?'曲阜':'北京';
@@ -1986,7 +2011,7 @@ const mzPage=i=>{const d=days[i],ph=[].concat(PH[d.img]||[])[0];return `<article
 /* ---------- P: premium editorial layout (staging) ---------- */
 const WKE={'日':'SUN','一':'MON','二':'TUE','三':'WED','四':'THU','五':'FRI','六':'SAT'};
 const ph1=k=>[].concat(PH[k]||[])[0]||'';
-const HL=[['nishan','尼山聖境','孔子出生的地方，晚上有燈光秀',1],['confucius-temple','三孔','孔廟、孔府、孔林，坐馬車進孔林',2],['taishan','泰山','五嶽之首，家族一起登山',3],['fc-lion','故宮','明清兩代的皇宮，午門進、神武門出',5],['temple-of-heaven','天壇','祈年殿、回音壁、圜丘',5],['mutianyu','慕田峪長城','纜車上山，滑道下山',6],['summer-palace','頤和園','皇家園林與昆明湖',6],['shichahai-night','什剎海','到北京第一晚，沿湖看夜景',4]];
+const HL=[['nishan','尼山聖境','孔子出生的地方，晚上有燈光秀',1],['confucius-temple','三孔','孔廟、孔府、孔林，坐馬車進孔林',2],['taishan','泰山','五嶽之首，家族一起登山',3],['fc-lion','故宮','明清兩代的皇宮，午門進、神武門出',5],['temple-of-heaven','天壇','祈年殿、回音壁、圜丘',4],['mutianyu','慕田峪長城','纜車上山，滑道下山',6],['summer-palace','頤和園','皇家園林與昆明湖',6],['shichahai-night','什剎海','故宮之後逛胡同、看湖景',5]];
 const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('ms')||(PMODE?'2':'0'),MS=MS0==='4'||MS0==='5'?'2':MS0,MST=({'2':'b','4':'c','5':'d'})[MS0]||'',FS=QS.get('fs')||(PMODE?'1':'0');
 const dnum=i=>`第 ${i+1} 天`;
 const EXTRA=[{n:'西興隆街',s:'小而舒服的開場',ph:['xixinglong','xixinglong-night'],t:'西興隆街是一條你走進來就會自動放慢腳步的街。木門頭、低樓、臨街的小窗，冬天陽光一照，整條街都很柔和。'},{n:'鼓樓',s:'把半天交給老北京的街巷',ph:['drum-tower'],t:'沿著胡同慢慢晃到鼓樓，傍晚路燈亮起來最有味道。'},{n:'國貿 CBD',s:'北京的現代面孔',ph:['cctv'],t:'央視大樓和一整片玻璃高樓，跟胡同是完全不同的北京。'}];
@@ -1998,13 +2023,14 @@ function renderPOv(){const p=$('p-ov');
  const ex=EXTRA.map(x=>`<article class="phc pxc"><span class="im" style="background-image:url(${ph1(x.ph[0])})"></span>${x.ph[1]?`<span class="im2" style="background-image:url(${ph1(x.ph[1])})"></span>`:''}<b>${x.n}</b>${x.s?`<span class="pct">${x.s}</span>`:''}<span class="d">${x.t}</span></article>`).join('');
  const city=(c,img,n,rng,t)=>`<article style="--c:${c}"><span class="im" style="background-image:url(${ph1(img)})"></span><div class="tx"><b>${n}</b><small>${rng}</small><p>${t}</p></div></article>`;
  const row=i=>{const d=days[i],u=pics(i)[0];return `<li><button type="button" data-go="${i}" style="--c:${C(i)}"><span class="n"><b>${d.date.split('/')[1]}</b>週${d.wk}</span><span class="t"><b>${SHORT[i]}</b></span><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"></span></button></li>`};
- const card=i=>{const d=days[i],u=pics(i)[0];return `<button type="button" class="phc pdc" data-go="${i}" style="--c:${C(i)}"><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"><i>${d.date.split('/')[1]}<small>週${d.wk}</small></i></span><b>${SHORT[i]}</b></button>`};
+ const card=i=>{const d=days[i],u=pics(i)[0];return `<button type="button" class="phc pdc" data-go="${i}" style="--c:${C(i)}"><span class="im" style="${u?`background-image:url(${u})`:'background:linear-gradient(150deg,#e7dfd0,#c9bba2)'}"><i>${d.date.split('/')[1]}<small>週${d.wk}</small></i>${SVC[i]?`<em class="svc">${SVC[i].map(x=>x[1].replace('旅行社','')).join('＋')}</em>`:''}</span><b>${SHORT[i]}</b></button>`};
  const grp=(c,n,rng,ids,h)=>`<div class="pgrp" style="--c:${c}"><h3><b>${n}</b><small>${rng}</small></h3><div class="phl-w"><div class="phl">${ids.map(card).join('')}</div></div></div>`;
  p.innerHTML=`<div class="pov"><header class="phero" style="background-image:url(${ph1('forbidden-city')})"><div class="pht"><span class="pbadge">九天八夜</span><small>家族旅行・2027</small><h1>曲阜・北京</h1><p>孔子故里與北平城下</p><em>2027.5.15 — 5.23</em></div></header><aside class="pnote"><i>!</i><div><b>2026/12/8 公告</b><p>目前行程都是暫定，會依大家的討論再調整。</p><p>有任何想法，歡迎在群組裡提出來討論。</p><p>離出發還有一段時間，很多項目要等接近出發時才能預訂。</p></div></aside>
 <section class="psec"><h2>旅程概要</h2><div class="pgl">${glance.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div></section>
 <section class="psec"><h2>旅程亮點</h2><div class="phl">${hl}</div></section>
 <section class="psec"><h2>雙城記</h2><div class="p2c">${city('var(--qf)','qufu-city','曲阜','5/15–5/18・四天','在孔子故里，借一縷書香。')}${city('var(--bj)','qianmen-street','北京','5/19–5/23・五天','到北平城下，溫一盞舊茶。')}</div></section>
 <section class="psec"><h2>每日行程</h2><p class="psub">點進去看每一天的細節</p>${grp('var(--qf)','曲阜','5/15 – 5/18',[0,1,2,3],1)}<div class="pxfer">5/19　高鐵　曲阜東 → 北京南</div>${grp('var(--bj)','北京','5/19 – 5/23',[4,5,6,7,8])}</section>
+${(()=>{const Q=QUOTE,sum=Q.rows.reduce((a,r)=>a+(r[3]==='人'?r[2]*Q.pax:r[2]),0);const f=n=>'¥'+n.toLocaleString('en-US');return `<section class="psec pq"><h2>北京旅行社報價</h2><p class="psub">5/19 – 5/23・金額都是人民幣（¥）</p><div class="qsv">${[4,5,6,7,8].map(i=>`<button type="button" data-go="${i}" style="--c:${C(i)}"><b>${days[i].date}</b><span>${SVC[i].map(x=>x[1]).join('<br>')}</span></button>`).join('')}</div><table class="qt">${Q.rows.map(([k,t,v,u])=>`<tr><th>${k}</th><td>${t}</td><td class="v">${f(v)}<small>／${u}</small></td></tr>`).join('')}</table><div class="qtot"><span>合計（以 ${Q.pax} 人計）</span><b>${f(sum)}</b><small>平均每人約 ${f(Math.round(sum/Q.pax))}</small></div><p class="qno">不含：${Q.no.join('、')}。自費項目（纜車、遊船、黃包車等）寫在當天行程裡。</p></section>`})()}
 <section class="psec"><h2>景點補充</h2><p class="psub">有空可以順路去走走</p><div class="phl">${ex}</div></section>
 <section class="psec"><h2>餐桌</h2><div class="phl">${fd}</div></section>
 <footer class="pft"><b>家族旅行專列</b>曲阜 ・ 北京 ・ 2027</footer></div>`;
@@ -2017,12 +2043,14 @@ function renderP(){const p=$('p-day'),d=days[cur],ps=pics(cur),rt=(typeof ROUTE!
  const route=`<section class="pblk"><p class="pey">今天的路線</p><div class="prt">${rt.length?rt.map((s,j)=>`<span><i class="pn">${j+1}</i>${s}</span>`).join('<i class="pa">→</i>'):'<span class="none">還沒安排</span>'}</div></section>`;
  const sched=no?'':`<section class="pblk"><p class="pey">時間安排</p><ol class="ptl">${d.items.map((it,j)=>`<li><span class="tm">${it[0]}</span><div><b>${it[1]}</b>${it[2]&&it[2]!=='—'?`<em>${it[2]}</em>`:''}</div></li>`).join('')}</ol></section>`;
  const info=no?'':`<section class="pblk pinfo"><div><i>吃</i><span>${d.meal}</span></div><div><i>住</i><span>${d.stay}</span></div></section>`;
+ const sv=SVC[cur]?`<section class="pblk psvc"><p class="pey">這天的旅行社服務</p><div class="svl">${SVC[cur].map(([i,n,t])=>`<div class="sv"><i>${i}</i><div><b>${n}</b><span>${t}</span></div></div>`).join('')}</div></section>`:'';
+ const own=OWN[cur]?`<section class="pblk pown"><p class="pey">自費項目（人民幣，現場付）</p><ul>${OWN[cur].map(([n,v])=>`<li><span>${n}</span><b>${v}</b></li>`).join('')}</ul></section>`:'';
  const tip=d.tip&&d.tip!=='還沒安排'?`<aside class="ptip"><p class="pey">提醒</p>${d.tip}</aside>`:'';
  const nav=`<nav class="pnx">${nb(cur-1,'前一天')}${nb(cur+1,'後一天')}</nav>`;
  let body;
  if(DS==='3')body=`<div class="pbd"><div class="bn">${d.date.split('/')[1]}</div><div><small>五月・週${d.wk}・${dnum(cur)}</small><b>${CN(cur)}</b></div></div><div class="pdt"><h2>${d.title}</h2></div>${ps.length?`<div class="pth">${ps.map(u=>`<span style="background-image:url(${u})"></span>`).join('')}</div>`:''}${route}${sched}${info}${tip}${nav}`;
  else if(DS==='2')body=`<div class="pdh">${gal}<div class="pov2">${head}</div></div>${route}${sched}${info}${tip}${nav}`;
- else body=`<div class="pdh">${gal}</div><div class="pdt">${head}<div class="pl">${d.city}</div></div>${route}${sched}${info}${tip}${nav}`;
+ else body=`<div class="pdh">${gal}</div><div class="pdt">${head}<div class="pl">${d.city}</div></div>${sv}${route}${sched}${own}${info}${tip}${nav}`;
  p.innerHTML=`<div class="pday ds${DS}" style="--c:${C(cur)}"><div class="gds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}" aria-current="${i===cur}"><b>${x.date.split('/')[1]}</b><span>${x.wk}</span></button>`).join('')}</div><div class="psc">${body}</div></div>`;
  const g=p.querySelector('.gal'),n=p.querySelector('.pgn');if(g&&n)g.addEventListener('scroll',()=>{n.textContent=Math.min(ps.length,Math.round(g.scrollLeft/g.clientWidth)+1)},{passive:true});
  const on=p.querySelector('.gds [aria-current=true]');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
@@ -2042,7 +2070,7 @@ function renderFoodP(){const p=$('p-food');
   h=`<div class="pfd fs3"><h2>這趟要吃的</h2>${groups.map(([n,c,a])=>gh(n,c,a)+a.map(row).join('')).join('')}</div>`}
  p.innerHTML=h}
 /* ---------- B: photo-rich layout ---------- */
-const GAL=[['qufu-city','welcome-dinner'],['nishan'],['confucius-temple'],['taishan'],['qianmen-street','hutong-red','xixinglong','xixinglong-night','shichahai-lake','shichahai-night'],['fc-lion','fc-blossom','forbidden-city','temple-of-heaven','duck-qs','duck-chef'],['mutianyu','summer-palace','tongguo2','tongguo'],['crafts','drum-tower','gongyan'],['hutong-door']];
+const GAL=[['qufu-city','welcome-dinner'],['nishan'],['confucius-temple'],['taishan'],['qianmen-street','hutong-red','temple-of-heaven','xixinglong','xixinglong-night'],['fc-lion','fc-blossom','forbidden-city','shichahai-lake','shichahai-night','duck-qs','duck-chef'],['mutianyu','beigou-fish','summer-palace','tongguo2','tongguo'],['chaoyang','cbd-night','gongyan'],['hutong-door']];
 const IMGBASE=/\/staging(-b)?\//.test(location.pathname)?'../img/':'img/';
 const pics=i=>GAL[i].flatMap(k=>PH[k]?[].concat(PH[k]):[]);
 const galPage=i=>{const d=days[i],ps=pics(i);return `<div class="gal" id="agal">${ps.map(u=>`<div class="gp" style="background-image:url(${u})"></div>`).join('')}</div>${ps.length>1?`<div class="gcnt"><span id="agcn">1</span> / ${ps.length}</div>`:''}`};
@@ -2070,11 +2098,11 @@ function renderDay(){const p=$('p-day');
 function dots(){const ds=$('adots');if(ds)[...ds.children].forEach((e,j)=>e.classList.toggle('on',j===cur))}
 
 /* ---------- map ---------- */
-const ROUTE={1:['曲阜東站','古城住宿・散步'],2:['尼山聖境'],3:['孔廟','孔府','孔林','五馬祠街'],4:['泰山'],5:['北京南站','前門大街','大柵欄','什剎海'],6:['故宮','景山公園','北海公園','天壇','烤鴨晚餐'],7:['慕田峪長城','頤和園','銅鍋涮肉'],8:['南鑼鼓巷','正陽門'],9:[]};
+const ROUTE={1:['曲阜東站','古城住宿・散步'],2:['尼山聖境'],3:['孔廟','孔府','孔林','五馬祠街'],4:['泰山'],5:['北京南站','前門大街','大柵欄','天壇'],6:['故宮','景山公園','什剎海','烤鴨晚餐'],7:['慕田峪長城','雁溪漁村（農家樂）','頤和園','銅鍋涮肉'],8:['三里屯太古里','下午茶'],9:[]};
 let mapSrc='',mapFull='',mRoute=null,mBig=false;
 const NAVQ={'烤鴨晚餐':'北京烤鴨','古城住宿・散步':'曲阜明故城','天安門廣場':'天安門廣場','北京南站':'北京南站','銅鍋涮肉':'銅鍋涮肉'};
 const navq=n=>(NAVQ[n]||n).replace(/（.*?）/g,'');
-const INTRO={"北京南站": "北京主要的高鐵站，從曲阜東來的高鐵在這裡下車，出站搭計程車到飯店。", "前門大街": "正陽門南邊的老商業街，石板步行街兩旁都是老字號，還有復古的鐺鐺車。", "大柵欄": "前門大街西側的老街區，同仁堂、瑞蚨祥、內聯陞等百年老店都在這一帶。", "烤鴨晚餐": "北京烤鴨用薄餅包鴨皮、蔥絲、黃瓜和甜麵醬一起吃。店家待確認。", "什剎海": "由前海、後海、西海連成的湖區，沿湖有胡同和銀錠橋，晚上燈光很美。", "故宮": "明清兩代的皇宮，又叫紫禁城，是世界上規模最大的古代宮殿群之一。要事先實名預約。", "景山公園": "就在故宮北邊的小山，爬到山頂萬春亭，可以看到整片故宮的金色屋頂。", "北海公園": "歷史悠久的皇家園林，湖中瓊華島上有白塔，湖上可以划船。", "天壇": "明清皇帝祭天、祈求豐收的地方，祈年殿是北京的代表建築，回音壁很好玩。", "慕田峪長城": "樹多、景色漂亮的一段長城，有纜車和滑道，很適合全家一起去。", "頤和園": "清代皇家園林，有昆明湖和萬壽山，湖邊長廊上畫滿了彩繪。", "銅鍋涮肉": "老北京吃法，炭火銅鍋清湯涮羊肉，沾芝麻醬吃。店家待確認。", "南鑼鼓巷": "有幾百年歷史的老胡同，兩旁是小店、咖啡館和四合院，可以體驗非遺手作。", "正陽門": "老北京內城的正門，也就是大家說的「前門」，城樓和箭樓一前一後。", "曲阜東站": "曲阜的高鐵站，下車後搭車進古城。", "古城住宿・散步": "曲阜明故城是明代為保護孔廟而建的城，城裡走路就能到三孔。", "尼山聖境": "孔子出生地尼山腳下的文化園區，有巨大的孔子像，晚上有燈光秀。", "孔廟": "祭祀孔子的廟，大成殿氣勢雄偉。孔廟、孔府、孔林合稱「三孔」，是世界文化遺產。", "孔府": "孔子嫡系後代住的地方，號稱「天下第一家」。", "孔林": "孔子和孔家後代的家族墓地，樹林很大，可以坐馬車或電瓶車遊覽。", "五馬祠街": "曲阜古城裡的老街，可以逛逛、吃小吃。", "泰山": "五嶽之首，古代皇帝來這裡封禪，可以搭纜車上山。", "萬仞宮牆（南門）": "曲阜古城的南門，城牆上刻著「萬仞宮牆」四個大字。"};
+const INTRO={"北京南站": "北京主要的高鐵站，從曲阜東來的高鐵在這裡下車，出站搭計程車到飯店。", "前門大街": "正陽門南邊的老商業街，石板步行街兩旁都是老字號，還有復古的鐺鐺車。", "大柵欄": "前門大街西側的老街區，同仁堂、瑞蚨祥、內聯陞等百年老店都在這一帶。", "烤鴨晚餐": "北京烤鴨用薄餅包鴨皮、蔥絲、黃瓜和甜麵醬一起吃。店家：青松別院。", "什剎海": "由前海、後海、西海連成的湖區，沿湖有胡同和銀錠橋，可以坐黃包車逛胡同。", "雁溪漁村（農家樂）": "長城腳下的農家菜，招牌是柴火大鐵鍋燉水庫魚。", "三里屯太古里": "北京最熱鬧的潮流商圈，露天街區裡有各種品牌店和餐廳。", "下午茶": "逛完三里屯坐下來喝茶、吃點心，店家暫定。", "故宮": "明清兩代的皇宮，又叫紫禁城，是世界上規模最大的古代宮殿群之一。要事先實名預約。", "景山公園": "就在故宮北邊的小山，爬到山頂萬春亭，可以看到整片故宮的金色屋頂。", "北海公園": "歷史悠久的皇家園林，湖中瓊華島上有白塔，湖上可以划船。", "天壇": "明清皇帝祭天、祈求豐收的地方，祈年殿是北京的代表建築，回音壁很好玩。", "慕田峪長城": "樹多、景色漂亮的一段長城，有纜車和滑道，很適合全家一起去。", "頤和園": "清代皇家園林，有昆明湖和萬壽山，湖邊長廊上畫滿了彩繪。", "銅鍋涮肉": "老北京吃法，炭火銅鍋清湯涮羊肉，沾芝麻醬吃。店家暫定。", "南鑼鼓巷": "有幾百年歷史的老胡同，兩旁是小店、咖啡館和四合院，可以體驗非遺手作。", "正陽門": "老北京內城的正門，也就是大家說的「前門」，城樓和箭樓一前一後。", "曲阜東站": "曲阜的高鐵站，下車後搭車進古城。", "古城住宿・散步": "曲阜明故城是明代為保護孔廟而建的城，城裡走路就能到三孔。", "尼山聖境": "孔子出生地尼山腳下的文化園區，有巨大的孔子像，晚上有燈光秀。", "孔廟": "祭祀孔子的廟，大成殿氣勢雄偉。孔廟、孔府、孔林合稱「三孔」，是世界文化遺產。", "孔府": "孔子嫡系後代住的地方，號稱「天下第一家」。", "孔林": "孔子和孔家後代的家族墓地，樹林很大，可以坐馬車或電瓶車遊覽。", "五馬祠街": "曲阜古城裡的老街，可以逛逛、吃小吃。", "泰山": "五嶽之首，古代皇帝來這裡封禪，可以搭纜車上山。", "萬仞宮牆（南門）": "曲阜古城的南門，城牆上刻著「萬仞宮牆」四個大字。"};
 function renderStops(){const el=$('astops');if(!el)return;const d=days[cur],q=mapFull?mapFull==='q':isQ(cur),city=q?'曲阜':'北京';
  if(mapFull||!mRoute||!mRoute.stops.length){el.innerHTML=`<p class="mhint">${mapFull?'這是'+city+'全圖。點地圖上的小房子看說明，右下角可以放大縮小。':(mRoute&&!mRoute.stops.length?'這天還沒安排。':'這天的路線載入中…')}</p>`;return}
  el.innerHTML=`<div class="mho"><i>宿</i><span>從住處出發・${d.stay}</span></div>`+mRoute.stops.map((s,j)=>`${j?'<div class="mleg"></div>':''}<div class="mst" data-fk="${s.k}" style="--c:${C(cur)}"><i>${j+1}</i><div><b>${s.n}</b><em>${s.t}</em>${INTRO[s.n]?`<p class="mi">${INTRO[s.n]}</p>`:''}${PMODE?'':`<div class="mbt"><a href="https://uri.amap.com/search?keyword=${encodeURIComponent(navq(s.n))}&city=${encodeURIComponent(city)}&callnative=1" target="_blank" rel="noopener">高德導航</a><a class="g" href="https://maps.apple.com/?q=${encodeURIComponent(navq(s.n)+' '+city)}" target="_blank" rel="noopener">Apple 地圖</a></div>`}</div></div>`).join('')}
@@ -2083,7 +2111,7 @@ function renderMap(){const p=$('p-map');
  if(PMODE&&!p.dataset.hint){p.dataset.hint=1;let seen=0;try{seen=localStorage.getItem('mapHint')}catch(e){}if(!seen)setTimeout(()=>{const m=p.querySelector('.mmap');if(!m)return;const h=document.createElement('div');h.className='mhint2';h.textContent='兩指可以放大縮小，單指可以拖曳移動';m.appendChild(h);setTimeout(()=>h.classList.add('off'),4500);setTimeout(()=>h.remove(),5200);try{localStorage.setItem('mapHint','1')}catch(e){}},1200)}
  p.classList.add('ms'+MS);if(MST)p.classList.add('mt-'+MST);
  if(!p.firstChild){p.innerHTML=`<div class="m3"><div class="gds" id="amds">${days.map((x,i)=>`<button type="button" data-pick="${i}" style="--c:${C(i)}"><b>${x.date.split('/')[1]}</b><span>${x.wk}</span></button>`).join('')}</div><div class="mmap"><iframe id="amf" title="手繪地圖"></iframe><div class="mtool" id="afull"><button type="button" data-city="q">曲阜全圖</button><button type="button" data-city="b">北京全圖</button><button type="button" class="mx" data-mx="1">不顯示介紹</button></div></div><div class="mls" id="astops"></div></div>`}
- const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}?v=20261207f#embed&d=${mapFull?0:cur+1}${MST?'&st='+MST:''}`,mf=$('amf');
+ const f=(mapFull?mapFull==='q':isQ(cur))?'qf.html':'bj.html',src=`${f}?v=20261208a#embed&d=${mapFull?0:cur+1}${MST?'&st='+MST:''}`,mf=$('amf');
  if(src!==mapSrc){mRoute=null;if(!mapSrc.startsWith(f))mf.src=src;else mf.contentWindow?mf.contentWindow.location.replace(src):mf.src=src;mapSrc=src}
  p.querySelector('.m3').classList.toggle('big',mBig);const mx=p.querySelector('[data-mx]');mx.textContent=mBig?'顯示介紹':'不顯示介紹';
  $('amds').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',!mapFull&&j===cur));$('afull').querySelectorAll('[data-city]').forEach(b=>b.setAttribute('aria-current',b.dataset.city===mapFull));
