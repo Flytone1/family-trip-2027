@@ -889,6 +889,44 @@
 #app .cg h3 em{margin-left:auto;font:400 20px Georgia,serif;font-style:normal;color:var(--c)}
 #app .cg .clist{border-radius:0 0 16px 16px}
 #app .cg .clist li{grid-template-columns:1fr auto}
+#app .chero{display:block}
+#app .chero b{font-size:40px}
+#app .chero .cto{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid rgba(232,200,138,.35)}
+#app .chero .cto b{font-size:24px;margin:0;color:#e8c88a}
+#app .chero small{display:block}
+#app .crate{margin:12px 2px 0;font-size:14.5px;line-height:1.7;color:#6b6255}
+#app .crate b{margin-right:8px;padding:1px 8px;border-radius:999px;background:#efe7d6;color:#8a6a35;font-weight:700}
+#app .qown h4{margin:0;font:700 18px "Noto Serif TC",serif;letter-spacing:.08em}
+#app .qown .osub{margin:2px 0 12px;font-size:14.5px;color:#77726a}
+#app .qown .qos small{display:block;font-weight:400;font-size:14.5px;color:#7a7266}
+#app .ot1{list-style:none;margin:0;padding:0}
+#app .pq .qown .ot1 li b{flex:initial;text-align:left;color:#1c1b18}
+#app .pq .qown .ot1 li .opr b{color:var(--c);text-align:right}
+#app .pq .qown .ot1 li .odt b{color:#fff;text-align:center}
+#app .pq .qown .ot1 li{display:grid;justify-content:stretch;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed #ddd3c2}
+#app .ot1 .odt{background:var(--c);color:#fff;border-radius:10px;text-align:center;padding:6px 0}
+#app .ot1 .odt b{display:block;font:400 24px/1 Georgia,serif;color:#fff}
+#app .ot1 .odt small{font-size:14.5px;opacity:.9;color:#fff}
+#app .ot1 .onm{text-align:left}
+#app .ot1 .onm b,#app .ot2 .tb b,#app .ot3 .oi b{display:block;font:700 15.5px "Noto Sans TC",sans-serif}
+#app .ot1 small,#app .ot2 small,#app .ot3 small{display:block;font-size:14.5px;color:#7a7266}
+#app .ot1 .opr,#app .ot2 .tp,#app .ot3 .op{text-align:right}
+#app .ot1 .opr b,#app .ot2 .tp b,#app .ot3 .op b{font:700 18px Georgia,serif;color:var(--c)}
+#app .ot2{display:flex;flex-direction:column;gap:10px}
+#app .ot2 .tk{display:grid;grid-template-columns:64px 1fr auto;align-items:center;background:#fbf8f2;border:1px solid #e7dfd0;border-radius:12px;overflow:hidden;position:relative}
+#app .ot2 .stub{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--c);color:#fff;border-right:2px dashed #fbf8f2;padding:10px 0}
+#app .ot2 .stub b{font:400 18px Georgia,serif}
+#app .ot2 .stub small{color:#fff;opacity:.9}
+#app .ot2 .tb{padding:10px 12px}
+#app .ot2 .tp{padding:10px 14px 10px 0}
+#app .ot2 .tk::before,#app .ot2 .tk::after{content:"";position:absolute;left:57px;width:14px;height:14px;border-radius:50%;background:#fff}
+#app .ot2 .tk::before{top:-7px}
+#app .ot2 .tk::after{bottom:-7px}
+#app .ot3 .og{margin-bottom:14px;border-left:3px solid var(--c);padding-left:12px}
+#app .ot3 .oh{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+#app .ot3 .oh b{font:400 22px Georgia,serif;color:var(--c)}
+#app .ot3 .oh span{font-size:14.5px;color:#77726a}
+#app .ot3 .oi{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #ddd3c2}
 #app.lux #p-ov{padding:0}
 #app.lux .sty{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;background:#0d0c0a;scrollbar-width:none}
 #app.lux .sty::-webkit-scrollbar{display:none}
@@ -2069,10 +2107,11 @@ const icon=(k,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"
 const DK=['plane','statue','temple','mount','gate','palace','wall','lake','heaven'];
 const SVC={4:[['接','旅行社接站','北京南站接到飯店']],5:[['導','導遊全天','故宮、景山、什剎海有導遊帶']],6:[['車','考斯特包車','10 小時，超時每小時 ¥100'],['導','導遊全天','長城、頤和園有導遊帶']],7:[['自','自由行','沒有導遊和包車，自己搭計程車']],8:[['送','旅行社送機','飯店送到機場']]};
 const OWN={5:[['胡同黃包車','¥50／人']],6:[['慕田峪長城纜車（來回）','¥140／人'],['慕田峪長城擺渡車（來回）','¥15／人'],['頤和園遊船','大圈 ¥100／人・小圈 ¥40／人'],['頤和園園中小景點','現場買']]};
-const RATE=5.01,RATE_NOTE='匯率：台灣銀行 2026/12/8 人民幣現金賣出 1 : 5.01，實際以換匯當天為準';
+const RATE=5.01,RATE_NOTE='匯率標準：臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01），1 人民幣 ＝ 5.01 台幣；實際以換匯當天為準';
 const TW=n=>'NT$'+Math.round(n*RATE).toLocaleString('en-US');
 const twx=t=>t.replace(/¥(\d+)/g,(m,n)=>`${m}<span class="tw">（約 ${TW(+n)}）</span>`);
-const OWNSUM=[['胡同黃包車（5/20）',50],['慕田峪長城纜車來回（5/21）',140],['慕田峪長城擺渡車來回（5/21）',15],['頤和園遊船大圈（5/21）',100]];
+const OWNSUM=[['胡同黃包車',50,5,'什剎海胡同遊'],['慕田峪長城纜車（來回）',140,6,'上下山'],['慕田峪長城擺渡車（來回）',15,6,'停車場到纜車站'],['頤和園遊船（大圈）',100,6,'小圈 ¥40']];
+const OS=new URLSearchParams(location.search).get('os')||'1';
 const QUOTE={pax:8,rows:[['用車','1 天考斯特（10 小時，超時每小時 ¥100）＋單接站＋單送機',3000,'團'],['導遊','2 天導遊（5/20、5/21）',1400,'團'],['門票','全程景區預約＋大門票（天壇為聯票）',196,'人'],['餐補','導遊 2 天＋司機 1 天，每人每餐 ¥30，共 6 餐',180,'團'],['雜費','全程保險＋礦泉水＋服務費',50,'人']],no:['酒店','全程正餐（自理）']};
 const SHORT=['飛北京，高鐵到曲阜','拜訪親戚・尼山聖境夜遊','三孔・馬車・五馬祠街','泰山・足浴・家族晚餐','前門・大柵欄・天壇','故宮・景山・什剎海・烤鴨','長城・農家樂・頤和園','三里屯太古里・宮廷宴','送機回台灣'];
 const isQ=i=>i<4;
@@ -2136,7 +2175,12 @@ const HL=[['nishan','尼山聖境','孔子出生的地方，晚上有燈光秀',
 const QS=new URLSearchParams(location.search),DS=QS.get('ds')||'1',MS0=QS.get('ms')||(PMODE?'2':'0'),MS=MS0==='4'||MS0==='5'?'2':MS0,MST=({'2':'b','4':'c','5':'d'})[MS0]||'',FS=QS.get('fs')||(PMODE?'1':'0');
 const dnum=i=>`第 ${i+1} 天`;
 const EXTRA=[{n:'西興隆街',s:'小而舒服的開場',ph:['xixinglong','xixinglong-night'],t:'西興隆街是一條你走進來就會自動放慢腳步的街。木門頭、低樓、臨街的小窗，冬天陽光一照，整條街都很柔和。'},{n:'鼓樓',s:'把半天交給老北京的街巷',ph:['drum-tower'],t:'沿著胡同慢慢晃到鼓樓，傍晚路燈亮起來最有味道。'},{n:'國貿 CBD',s:'北京的現代面孔',ph:['cctv'],t:'央視大樓和一整片玻璃高樓，跟胡同是完全不同的北京。'}];
-function quoteHTML(){const Q=QUOTE,sum=Q.rows.reduce((a,r)=>a+(r[3]==='人'?r[2]*Q.pax:r[2]),0);const f=n=>'¥'+n.toLocaleString('en-US');return `<section class="psec pq"><h2>北京旅行社報價</h2><p class="psub">5/19 – 5/23・金額都是人民幣（¥）</p><div class="qsv">${[4,5,6,7,8].map(i=>`<button type="button" data-go="${i}" style="--c:${C(i)}"><b>${days[i].date}</b><span>${SVC[i].map(x=>x[1]).join('<br>')}</span></button>`).join('')}</div><table class="qt">${Q.rows.map(([k,t,v,u])=>`<tr><th>${k}</th><td>${t}</td><td class="v">${f(v)}<small>／${u}</small><span class="tw">約 ${TW(v)}</span></td></tr>`).join('')}</table><div class="qtot"><span>合計（以 ${Q.pax} 人計）</span><b>${f(sum)}</b><small>約 ${TW(sum)}・平均每人約 ${f(Math.round(sum/Q.pax))}（約 ${TW(sum/Q.pax)}）</small></div><div class="qown"><p class="pey">每人還要自己帶的錢（自費項目）</p><ul>${OWNSUM.map(([n,v])=>`<li><span>${n}</span><b>¥${v}<span class="tw">約 ${TW(v)}</span></b></li>`).join('')}</ul><div class="qos"><span>每人自費合計</span><b>¥${OWNSUM.reduce((a,x)=>a+x[1],0)}<span class="tw">約 ${TW(OWNSUM.reduce((a,x)=>a+x[1],0))}</span></b></div><p>遊船選小圈（¥40）會再少 ¥60；頤和園園中小景點現場另買。</p></div><p class="qno">不含：${Q.no.join('、')}。${RATE_NOTE}。</p></section>`}
+function quoteHTML(){const Q=QUOTE,sum=Q.rows.reduce((a,r)=>a+(r[3]==='人'?r[2]*Q.pax:r[2]),0);const f=n=>'¥'+n.toLocaleString('en-US');return `<section class="psec pq"><h2>北京旅行社報價</h2><p class="psub">5/19 – 5/23・金額都是人民幣（¥）</p><div class="qsv">${[4,5,6,7,8].map(i=>`<button type="button" data-go="${i}" style="--c:${C(i)}"><b>${days[i].date}</b><span>${SVC[i].map(x=>x[1]).join('<br>')}</span></button>`).join('')}</div><table class="qt">${Q.rows.map(([k,t,v,u])=>`<tr><th>${k}</th><td>${t}</td><td class="v">${f(v)}<small>／${u}</small><span class="tw">約 ${TW(v)}</span></td></tr>`).join('')}</table><div class="qtot"><span>合計（以 ${Q.pax} 人計）</span><b>${f(sum)}</b><small>約 ${TW(sum)}・平均每人約 ${f(Math.round(sum/Q.pax))}（約 ${TW(sum/Q.pax)}）</small></div>${(()=>{const tot=OWNSUM.reduce((a,x)=>a+x[1],0),dd=i=>days[i].date,wk=i=>'週'+days[i].wk;
+ let body;
+ if(OS==='2')body=`<div class="ot2">${OWNSUM.map(([n,v,i,t])=>`<div class="tk" style="--c:${C(i)}"><div class="stub"><b>${dd(i)}</b><small>${wk(i)}</small></div><div class="tb"><b>${n}</b><small>${t}</small></div><div class="tp"><b>¥${v}</b><small>約 ${TW(v)}</small></div></div>`).join('')}</div>`;
+ else if(OS==='3'){const g=[...new Set(OWNSUM.map(x=>x[2]))];body=`<div class="ot3">${g.map(i=>`<div class="og" style="--c:${C(i)}"><div class="oh"><b>${dd(i)}</b><span>${wk(i)}・${SHORT[i]}</span></div>${OWNSUM.filter(x=>x[2]===i).map(([n,v,,t])=>`<div class="oi"><div><b>${n}</b><small>${t}</small></div><div class="op"><b>¥${v}</b><small>約 ${TW(v)}</small></div></div>`).join('')}</div>`).join('')}</div>`}
+ else body=`<ul class="ot1">${OWNSUM.map(([n,v,i,t])=>`<li style="--c:${C(i)}"><span class="odt"><b>${dd(i).split('/')[1]}</b><small>${wk(i)}</small></span><span class="onm"><b>${n}</b><small>${t}</small></span><span class="opr"><b>¥${v}</b><small>約 ${TW(v)}</small></span></li>`).join('')}</ul>`;
+ return `<div class="qown os${OS}"><h4>每人自費項目</h4><p class="osub">現場付，人民幣</p>${body}<div class="qos"><span>每人自費合計</span><b>¥${tot}<small>約 ${TW(tot)}</small></b></div></div>`})()}<p class="qno">不含：${Q.no.join('、')}。${RATE_NOTE}。</p></section>`}
 const COSTG=[
  ['曲阜','5/15 – 5/18・四天','#a8743c',[
   ['住宿','4 晚，兩人一間，約 ¥400／間',4008,'估'],
@@ -2156,8 +2200,8 @@ const COSTG=[
 const PAY=[['機票','還沒訂','未付'],['高鐵（5/15、5/19）','開賣後在 12306 實名訂','未付'],['曲阜住宿','還沒訂','未付'],['北京住宿','還沒訂','未付'],['北京旅行社','確認行程後付訂金','未付'],['宮廷宴','需提前訂位','未付'],['故宮門票','5/13 晚上 8 點小程序搶票（旅行社門票已含預約）','未訂'],['曲阜門票','三孔、尼山、泰山','未付']];
 function renderCost(){const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
  const G=COSTG.map(([n,sub,c,items])=>({n,sub,c,items,t:items.reduce((a,x)=>a+x[2],0)})),per=G.reduce((a,g)=>a+g.t,0);
- p.innerHTML=`<div class="pcost"><h2>這趟要花的錢</h2><p class="cs">8 人・2027.5.15 – 5.23・金額為台幣，人民幣已換算（1 : ${RATE}）</p>
- <section class="chero"><small>每人大約</small><b>${nt(per)}</b><span>8 人合計約 ${nt(per*N)}</span><div class="cbar">${G.map(g=>`<i style="flex:${g.t};background:${g.c}"></i>`).join('')}</div><div class="clg">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}<b>${nt(g.t)}</b></span>`).join('')}</div><p>標「估算」的是行情估算，訂好後我再換成實際金額。</p></section>
+ p.innerHTML=`<div class="pcost"><h2>花費</h2>
+ <section class="chero"><div><small>每人約</small><b>${nt(per)}</b></div><div class="cto"><small>8 人合計</small><b>${nt(per*N)}</b></div></section><p class="crate"><b>匯率標準</b>臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01）：1 人民幣 ＝ ${RATE} 台幣。實際以換匯當天為準。</p>
  ${G.map(g=>`<section class="cblk cg" style="--c:${g.c}"><h3><b>${g.n}</b><small>${g.sub}</small><em>${nt(g.t)}</em></h3><ul class="clist">${g.items.map(([n,t,v,st])=>`<li><div><b>${n}<em class="${st==='定'?'ok':''}">${st==='定'?'已確定':'估算'}</em></b><span>${t}</span></div><strong>${nt(v)}</strong></li>`).join('')}</ul></section>`).join('')}
  <div class="csum"><span>每人合計</span><b>${nt(per)}</b></div>
  <section class="cblk">${quoteHTML().replace('<section class="psec pq">','<div class="pq">').replace(/<\/section>$/,'</div>')}</section>
