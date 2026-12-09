@@ -2049,6 +2049,48 @@
 #app .nc.mc .nhd .hm b{color:var(--hacc)}
 #app .nc.mc .nhd .pgb i{background:var(--hacc)}
 #app .nc.mc .nhd .pgt{color:var(--hink);opacity:.75}
+#app .nc .ni{display:grid!important}
+#app .nc .ni svg{display:block}
+#app .nc .rmb{margin:-6px 0 12px;font-size:15px;opacity:.75}
+#app .nc .hm em{font-style:normal;font-size:13px;opacity:.7}
+#app .nc .ncap{margin:14px 0 0;font-size:14px;font-weight:700;color:var(--sub)}
+#app .nc .nbar2 i.em{background:var(--line)!important}
+#app .nc .nlg{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+#app .nc .nlg button{display:flex;align-items:center;gap:7px;min-width:0;font-size:13.5px;color:var(--sub)}
+#app .nc .nlg button span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .nc .nlg button b{color:var(--ink);font-weight:600;font-size:13px}
+#app .nc .nlg button i{flex:none}
+#app .nc .av{flex:none;width:96px;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#app .nc .av b{font-size:15.5px;font-weight:700}
+#app .nc .av small{font-size:12.5px;color:var(--sub)}
+#app .nc .nr .nt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .nc .nr .nt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .nc .nr.q .nt b{white-space:normal}
+#app .nc .nr{min-height:64px}
+#app .nc .dt{flex:none;display:grid;place-items:center;width:48px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--kc,var(--acc)) 12%,#fff);color:var(--kc,var(--acc));font-size:14px;font-weight:700}
+#app .nc .dt.all{background:var(--tint);color:var(--sub);font-weight:600;font-size:13px}
+#app .nc .r3{min-height:0;padding:11px 0;gap:8px}
+#app .nc .r3 .nt b{font-size:14.5px;font-weight:500;white-space:normal}
+#app .nc .r3 .c{flex:none;width:78px;text-align:right;font-size:14.5px;font-weight:600}
+#app .nc .r3 .c+.c{width:84px}
+#app .nc .r3.th{border-top:0;padding:4px 0 8px;font-size:12.5px;color:var(--sub)}
+#app .nc .r3.th .c{font-size:12.5px;font-weight:600;color:var(--sub)}
+#app .nc.mc .nhd.hc1{background:#2a2c2f;color:#f4f3f0}
+#app .nc.mc .nhd.hc1 .hm b,#app .nc.mc .nhd.hc1 .pgb i{color:#cfd6d4;background:none}
+#app .nc.mc .nhd.hc1 .pgb i{background:#5fb3ab}
+#app .nc.mc .nhd.hc2{margin:calc(14px + env(safe-area-inset-top)) 14px 0;padding:22px;border-radius:26px;background:radial-gradient(120% 80% at 100% 0,rgba(255,255,255,.12),transparent 55%),linear-gradient(155deg,#4a4d52 0%,#2a2c30 50%,#17181a 100%);color:#f4f3f0;box-shadow:0 18px 30px -18px rgba(0,0,0,.6)}
+#app .nc.mc .nhd.hc2 .hm b{color:#d8d0c1}
+#app .nc.mc .nhd.hc2 .pgb i{background:#d8d0c1}
+#app .nc.mc .nhd.hc3{margin:calc(14px + env(safe-area-inset-top)) 14px 0;padding:22px;border-radius:26px;background:#e3e2de;color:#1b1c1e}
+#app .nc.mc .nhd.hc3 .lb,#app .nc.mc .nhd.hc3 .pgt{color:#1b1c1e}
+#app .nc.mc .nhd.hc3 .hm b{color:#2f7f79}
+#app .nc.mc .nhd.hc3 .pgb{background:#cfcdc8}
+#app .nc.mc .nhd.hc3 .pgb i{background:#2f7f79}
+#app .nc.mc .nhd.hc4{margin:calc(14px + env(safe-area-inset-top)) 14px 0;padding:22px 22px 0;border-radius:26px;overflow:hidden;background:#18191b;color:#f4f3f0}
+#app .nc.mc .nhd.hc4 .hm b{color:#fff}
+#app .nc.mc .nhd.hc4 .pgb{display:none}
+#app .nc .hcs{display:flex;height:8px;margin:18px -22px 0}
+#app .nc .hcs i{flex:1;background:var(--kc)}
 #app .nc .nbar small{display:block;font-size:12.5px;opacity:.75}
 #app .nc .nbar b{font-size:20px;font-weight:700}
 #app .nc .nbar div+div{text-align:right}
@@ -3437,19 +3479,20 @@ function renderCostN(){const p=$('p-cost'),N=QUOTE.pax,nt=n=>'NT$'+Math.round(n)
  const nq=ASK.reduce((a,x)=>a+x[1].length,0),npd=PAY.filter(x=>x[2]==='已付清').length;
  const orig=([,,v,cu,u])=>v>0?(cu==='RMB'?f(v):'NT$'+v.toLocaleString('en-US'))+(u==='團'?'・8 人合計':'・每人'):(u==='團'?'8 人合計後平分':'');
  const amt=x=>x[2]>0?`<b class="am">${nt(tw(x))}</b>`:`<span class="wt">待報價</span>`;
- const row=x=>`<div class="nr${x[2]>0?' ok':''}"><i class="ni">${icoS(icoK(x[0]))}</i><div class="nt"><b>${x[0]}</b>${[x[1],orig(x)].filter(Boolean).length?`<small>${[x[1],orig(x)].filter(Boolean).join('・')}</small>`:''}</div>${amt(x)}</div>`;
+ const Q0=new URLSearchParams(location.search),RS=Q0.get('rs')||'1',HC=Q0.get('hc')||'1',dt=x=>{const m=(x[0]+' '+x[1]).match(/5\/\d+/);return m?m[0]:'全程'},nm=x=>x[0].replace(/^5\/\d+\s*/,''),rv=x=>x[2]>0?(x[3]==='RMB'?x[2]:x[2]/RATE)/(x[4]==='團'?N:1):0,note=x=>[x[1].replace(/^5\/\d+(?=$|[；，])[；，]?\s*/,''),x[4]==='團'?'8 人平分':''].filter(Boolean).join('・'),av=x=>x[2]>0?`<div class="av"><b>${nt(tw(x))}</b><small>${f(Math.round(rv(x)))}</small></div>`:`<div class="av"><span class="wt">待報價</span></div>`;
+ const row=x=>RS==='3'?`<div class="nr r3"><div class="nt"><b>${x[0]}</b></div><span class="c">${x[2]>0?f(Math.round(rv(x))):'—'}</span><span class="c">${x[2]>0?nt(tw(x)):'待報價'}</span></div>`:RS==='2'?`<div class="nr r2${x[2]>0?' ok':''}"><i class="ni">${icoS(icoK(x[0]))}</i><div class="nt"><b>${x[0]}</b>${note(x)?`<small>${note(x)}</small>`:''}</div>${av(x)}</div>`:`<div class="nr r1${x[2]>0?' ok':''}"><span class="dt${dt(x)==='全程'?' all':''}">${dt(x)}</span><div class="nt"><b>${nm(x)}</b>${note(x)?`<small>${note(x)}</small>`:''}</div>${av(x)}</div>`;
  const head=(ic,n,sub,r)=>`<header class="nh"><i class="ni big">${icoS(ic)}</i><div class="nt"><b>${n}</b><small>${sub}</small></div><strong>${r}</strong><em class="chv"></em></header>`;
- const sec=g=>`<section class="ns" data-k="${g.k}"${sk(g.k)}>${head(icoK(g.n),g.n,`${g.sub}・已填 ${g.fill}／${g.items.length}`,g.t>0?nt(g.t):'待報價')}<div class="nb">${g.items.map(row).join('')}<div class="nst"><span>${g.n}・每人小計</span><b>${nt(g.t)}</b></div></div></section>`;
+ const sec=g=>`<section class="ns" data-k="${g.k}"${sk(g.k)}>${head(icoK(g.n),g.n,`${g.sub}・已填 ${g.fill}／${g.items.length}`,g.t>0?nt(g.t):'待報價')}<div class="nb">${RS==='3'?'<div class="nr r3 th"><div class="nt">項目</div><span class="c">人民幣／人</span><span class="c">台幣／人</span></div>':''}${g.items.map(row).join('')}<div class="nst"><span>${g.n}・每人小計</span><b>${nt(g.t)}</b></div></div></section>`;
  const ask=`<section class="ns" data-k="ask"${sk(7)}>${head('doc','待旅行社回覆','回覆後我再填進上面的金額',nq+' 題')}<div class="nb">${ASK.map(([t,qs])=>`<p class="nsh">${t}</p>`+qs.map(q=>`<div class="nr q"><i class="ni">${icoS('ring')}</i><div class="nt"><b>${q}</b></div></div>`).join('')).join('')}</div></section>`;
  const pay=`<section class="ns" data-k="pay"${sk(8)}>${head('check','付款進度','訂好或付款後告訴我，我會更新',`${npd}／${PAY.length}`)}<div class="nb">${PAY.map(([n,t,st])=>`<div class="nr"><i class="ni">${icoS(st==='已付清'?'check':st==='已付訂金'?'half':'ring')}</i><div class="nt"><b>${n}</b><small>${t}</small></div><span class="chip${st==='已付清'?' done':''}">${st}</span></div>`).join('')}</div></section>`;
  const ref=`<section class="ns" data-k="ref"${sk(9)}>${head('receipt','之前的估算（參考）','還沒報價前的行情估算',nt(est))}<div class="nb">${COSTG.map(([n,sub,,it])=>`<p class="nsh">${n}・${sub}</p>`+it.map(([a,t,v])=>`<div class="nr"><i class="ni">${icoS(icoK(a))}</i><div class="nt"><b>${a}</b><small>${t}</small></div><b class="am">${nt(v)}</b></div>`).join('')).join('')}<p class="nsh">北京旅行社舊報價・8 人</p>${QUOTE.rows.map(([k,t,v,u])=>`<div class="nr"><i class="ni">${icoS(icoK(k))}</i><div class="nt"><b>${k}</b><small>${t}</small></div><b class="am">${f(v)}<small>／${u}</small></b></div>`).join('')}<div class="nst"><span>舊報價合計（8 人）</span><b>${f(qsum)}</b></div></div></section>`;
  const rate=`<p class="nrate">匯率標準：臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01），1 人民幣 ＝ ${RATE} 台幣，實際以換匯當天為準。人民幣金額會自動換成台幣；寫「8 人合計」的項目會平分到每人。</p>`;
- const big=`<p class="lb">每人目前合計</p><b class="big">${nt(per)}</b><div class="hm"><span>8 人合計<b>${nt(per*N)}</b></span><span>原本估算<b>${nt(est)}</b></span></div><div class="pgb"><i style="--p:${pct}%"></i></div><p class="pgt">已填 ${fill}／${all.length} 項，其餘待報價</p>`;
- const bar=`<div class="nbar2">${CG.filter(g=>g.t>0).map(g=>`<i style="flex:${g.t}${KC?';--kc:'+KC[g.k]:''}"></i>`).join('')}</div><div class="nlg">${CG.filter(g=>g.t>0).map(g=>`<span${sk(g.k)}><i></i>${g.n}<b>${Math.round(g.t/per*100)}%</b></span>`).join('')}</div>`;
+ const big=`<p class="lb">每人</p><b class="big">${nt(per)}</b><p class="rmb">約 ${f(Math.round(per/RATE))}</p><div class="hm"><span>8 人合計<b>${nt(per*N)}</b><em>約 ${f(Math.round(per*N/RATE))}</em></span><span>已填<b>${fill}／${all.length} 項</b><em>其餘待報價</em></span></div><div class="pgb"><i style="--p:${pct}%"></i></div>${HC==='4'?`<div class="hcs">${CG.map(g=>`<i${sk(g.k)}></i>`).join('')}</div>`:''}`;
+ const bar=`<p class="ncap">各類花費</p><div class="nbar2">${CG.map(g=>`<i style="flex:${g.t>0?g.t:0}${KC?';--kc:'+KC[g.k]:''}"></i>`).join('')}${per>0?'':'<i class="em" style="flex:1"></i>'}</div><div class="nlg">${CG.map(g=>`<button type="button" data-to="${g.k}"${sk(g.k)}><i></i><span>${g.n}</span><b>${g.t>0?Math.round(g.t/per*100)+'%':'待報價'}</b></button>`).join('')}</div>`;
  let body;
  if(CL==='2'){const tabs=[['all','總覽',-1],...CG.map(g=>[String(g.k),g.n,g.k]),['ask','待問',7],['pay','付款',8],['ref','參考',9]];
-  const ov=`<div class="np on" data-k="all">${per>0?`<div class="ncard">${bar}</div>`:''}<div class="ncard nlist">${CG.map(g=>`<button type="button" class="nr go" data-to="${g.k}"${sk(g.k)}><i class="ni">${icoS(icoK(g.n))}</i><div class="nt"><b>${g.n}</b><small>已填 ${g.fill}／${g.items.length}</small></div>${g.t>0?`<b class="am">${nt(g.t)}</b>`:'<span class="wt">待報價</span>'}</button>`).join('')}<button type="button" class="nr go" data-to="ask"${sk(7)}><i class="ni">${icoS('doc')}</i><div class="nt"><b>待旅行社回覆</b><small>${nq} 題</small></div><span class="wt">看問題</span></button></div>${rate}</div>`;
-  body=`<header class="nhd">${big}</header><nav class="ntab">${tabs.map(([k,n,c],i)=>`<button type="button" data-k="${k}"${c>=0?sk(c):''}${i?'':' class="on"'}>${n}</button>`).join('')}</nav>${ov}${CG.map(g=>`<div class="np" data-k="${g.k}">${sec(g)}</div>`).join('')}<div class="np" data-k="ask">${ask}</div><div class="np" data-k="pay">${pay}</div><div class="np" data-k="ref">${ref}</div>`}
+  const ov=`<div class="np on" data-k="all"><div class="ncard">${bar}</div><div class="ncard nlist">${CG.map(g=>`<button type="button" class="nr go" data-to="${g.k}"${sk(g.k)}><i class="ni">${icoS(icoK(g.n))}</i><div class="nt"><b>${g.n}</b><small>已填 ${g.fill}／${g.items.length}</small></div>${g.t>0?`<b class="am">${nt(g.t)}</b>`:'<span class="wt">待報價</span>'}</button>`).join('')}<button type="button" class="nr go" data-to="ask"${sk(7)}><i class="ni">${icoS('doc')}</i><div class="nt"><b>待旅行社回覆</b><small>${nq} 題</small></div><span class="wt">看問題</span></button></div>${rate}</div>`;
+  body=`<header class="nhd hc${HC}">${big}</header><nav class="ntab">${tabs.map(([k,n,c],i)=>`<button type="button" data-k="${k}"${c>=0?sk(c):''}${i?'':' class="on"'}>${n}</button>`).join('')}</nav>${ov}${CG.map(g=>`<div class="np" data-k="${g.k}">${sec(g)}</div>`).join('')}<div class="np" data-k="ask">${ask}</div><div class="np" data-k="pay">${pay}</div><div class="np" data-k="ref">${ref}</div>`}
  else if(CL==='3')body=`<header class="nhd">${big}</header>${CG.map(sec).join('')}${ask}${pay}${ref}${rate}<div class="nbar"><div><small>每人目前合計</small><b>${nt(per)}</b></div><div><small>已填</small><b>${fill}／${all.length}</b></div></div>`;
  else body=`<header class="nhero">${big}</header><div class="ntiles">${CG.map(g=>`<button type="button" class="tile" data-to="${g.k}"><i class="ni">${icoS(icoK(g.n))}</i><b>${g.n}</b><span>${g.t>0?nt(g.t):'待報價'}</span><em><i style="--p:${Math.round(g.fill/g.items.length*100)}%"></i>${g.fill}／${g.items.length}</em></button>`).join('')}<button type="button" class="tile" data-to="ask"><i class="ni">${icoS('doc')}</i><b>待旅行社回覆</b><span>${nq} 題</span><em>回覆後更新</em></button></div>${CG.map(sec).join('')}${ask}${pay}${ref}${rate}`;
  p.innerHTML=`<div class="nc l${CL} p${CP}${KC?' mc':''}">${body}</div>`;
