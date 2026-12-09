@@ -2108,6 +2108,13 @@
 #app .nc .row2 small{flex:1;font-size:14px;opacity:.75}
 #app .nc .row2 b{font-size:17px;color:var(--hacc)}
 #app .nc .row2 em{font-style:normal;font-size:13px;opacity:.7}
+#app .nc .n78 .fatp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+#app .nc .n78 .fatp i{display:block;padding:9px 10px;border-radius:12px;background:color-mix(in srgb,var(--kc) 16%,#fff);color:var(--kc);font-style:normal;font-size:12.5px;min-width:0}
+#app .nc .n78 .fatp b{display:block;font-size:14px;line-height:1.35}
+#app .nc.mc .nhd.hc2 .big{color:#d9bd84}
+#app .nc.mc .nhd.hc2 .rmb{color:#fff;opacity:1}
+#app .nc.mc .nhd.hc2 .row2 b{color:#d9bd84}
+#app .nc.mc .nhd.hc2 .row2 em{color:#fff;opacity:1}
 #app .nc .nbar small{display:block;font-size:12.5px;opacity:.75}
 #app .nc .nbar b{font-size:20px;font-weight:700}
 #app .nc .nbar div+div{text-align:right}
@@ -3508,7 +3515,7 @@ function renderCostN(){const p=$('p-cost'),N=QUOTE.pax,nt=n=>'NT$'+Math.round(n)
  const bar=`<p class="ncap">各類花費</p><div class="nbar2">${CG.map(g=>`<i style="flex:${g.t>0?g.t:0}${KC?';--kc:'+KC[g.k]:''}"></i>`).join('')}${per>0?'':'<i class="em" style="flex:1"></i>'}</div><div class="nlg">${CG.map(g=>`<button type="button" data-to="${g.k}"${sk(g.k)}><i></i><span>${g.n}</span><b>${g.t>0?Math.round(g.t/per*100)+'%':'待報價'}</b></button>`).join('')}</div>`;
  let body;
  if(CL==='2'){const tabs=[['all','總覽',-1],...CG.map(g=>[String(g.k),g.n,g.k]),['ask','待問',7],['pay','付款',8],['ref','參考',9]];
-  const pend=CG.filter(g=>!(g.t>0)),ov=`<div class="np on" data-k="all"><div class="ncard n78"><p class="ncap">各類花費</p>${per>0?`<div class="fat">${CG.filter(g=>g.t>0).map(g=>`<i style="flex:${g.t};background:${KC?KC[g.k]:'var(--acc)'}">${g.n} ${Math.round(g.t/per*100)}%</i>`).join('')}</div>`:''}${pend.length?`<p class="pend">還沒報價：${pend.map(g=>g.n).join('、')}</p>`:''}<div class="l8">${CG.map(g=>`<button type="button" class="li8" data-to="${g.k}"${sk(g.k)}><i class="dot"></i><span>${g.n}<small>${g.fill}／${g.items.length}</small></span><b${g.t>0?'':' class="w"'}>${g.t>0?nt(g.t):'待報價'}</b><em><i style="width:${per>0?(g.t/per*100).toFixed(1):0}%"></i></em></button>`).join('')}</div></div><div class="ncard nlist"><button type="button" class="nr go" data-to="ask"${sk(7)}><i class="ni">${icoS('doc')}</i><div class="nt"><b>待旅行社回覆</b><small>${nq} 題</small></div><span class="wt">看問題</span></button></div>${rate}</div>`;
+  const pend=CG.filter(g=>!(g.t>0)),ov=`<div class="np on" data-k="all"><div class="ncard n78"><p class="ncap">各類花費</p>${per>0?`<div class="fat">${CG.filter(g=>g.t>0).map(g=>`<i style="flex:${g.t};background:${KC?KC[g.k]:'var(--acc)'}">${g.n} ${Math.round(g.t/per*100)}%</i>`).join('')}</div>`:''}${pend.length?`<div class="fatp">${pend.map(g=>`<i style="--kc:${KC?KC[g.k]:'var(--acc)'}"><b>${g.n}</b>待報價</i>`).join('')}</div>`:''}<div class="l8">${CG.map(g=>`<button type="button" class="li8" data-to="${g.k}"${sk(g.k)}><i class="dot"></i><span>${g.n}<small>${g.fill}／${g.items.length}</small></span><b${g.t>0?'':' class="w"'}>${g.t>0?nt(g.t):'待報價'}</b><em><i style="width:${per>0?(g.t/per*100).toFixed(1):0}%"></i></em></button>`).join('')}</div></div><div class="ncard nlist"><button type="button" class="nr go" data-to="ask"${sk(7)}><i class="ni">${icoS('doc')}</i><div class="nt"><b>待旅行社回覆</b><small>${nq} 題</small></div><span class="wt">看問題</span></button></div>${rate}</div>`;
   body=`<header class="nhd hc${HC}">${big}</header><nav class="ntab">${tabs.map(([k,n,c],i)=>`<button type="button" data-k="${k}"${c>=0?sk(c):''}${i?'':' class="on"'}>${n}</button>`).join('')}</nav>${ov}${CG.map(g=>`<div class="np" data-k="${g.k}">${sec(g)}</div>`).join('')}<div class="np" data-k="ask">${ask}</div><div class="np" data-k="pay">${pay}</div><div class="np" data-k="ref">${ref}</div>`}
  else if(CL==='3')body=`<header class="nhd">${big}</header>${CG.map(sec).join('')}${ask}${pay}${ref}${rate}<div class="nbar"><div><small>每人目前合計</small><b>${nt(per)}</b></div><div><small>已填</small><b>${fill}／${all.length}</b></div></div>`;
  else body=`<header class="nhero">${big}</header><div class="ntiles">${CG.map(g=>`<button type="button" class="tile" data-to="${g.k}"><i class="ni">${icoS(icoK(g.n))}</i><b>${g.n}</b><span>${g.t>0?nt(g.t):'待報價'}</span><em><i style="--p:${Math.round(g.fill/g.items.length*100)}%"></i>${g.fill}／${g.items.length}</em></button>`).join('')}<button type="button" class="tile" data-to="ask"><i class="ni">${icoS('doc')}</i><b>待旅行社回覆</b><span>${nq} 題</span><em>回覆後更新</em></button></div>${CG.map(sec).join('')}${ask}${pay}${ref}${rate}`;
