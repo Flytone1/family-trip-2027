@@ -1939,6 +1939,16 @@
 #app .cv29 .pay2.todo .ps{color:#c2b8a3}
 #app .cv29 .pay2 .st{background:#f4efe3;color:#8f8676!important}
 #app .stl{display:inline-block;margin-left:8px;color:var(--c,#9c7a46);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#app .cv .est{margin:6px 0 0;font-size:14.5px;color:#9a8f78}
+#app .cv .cvh{margin:34px 20px 0;font:700 19px "Noto Sans TC",sans-serif;color:#141414;letter-spacing:.04em}
+#app .cv .cvh small{display:block;margin-top:2px;font-size:14.5px;font-weight:500;color:#9a8f78;letter-spacing:0}
+#app .cv .wait{font-weight:600;font-size:14.5px;color:#b0a58f;padding:2px 10px;border-radius:999px;background:#f4efe3}
+#app .cv .pay2 .q{font-weight:500!important;line-height:1.5}
+#app .cv17 .g .dh{display:none}
+#app .cv17 .g.open>.dh{display:flex!important;margin:14px 0 2px}
+#app .cv17>.tot.est2{background:#e9e2d1}
+#app .cv17>.tot.est2 span{color:#141414}
+#app .cv17>.tot.est2 strong{color:#6e5634}
 #app.lux #p-ov{padding:0}
 #app.lux .sty{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;background:#0d0c0a;scrollbar-width:none}
 #app.lux .sty::-webkit-scrollbar{display:none}
@@ -2667,7 +2677,7 @@ const DATA={
     ]
    ],
    "meal": "午餐前門大街自理；晚餐自理，打車去吃馬老師銅鍋涮肉（預計）",
-   "stay": "北京前門一帶（待確認）",
+   "stay": "北京華商壹棠酒店公寓（國貿店）",
    "tip": "早上從曲阜搭高鐵到北京站，高鐵時間還沒出來，開賣後在 12306 實名訂。到站有找車送到酒店。下午喝咖啡、逛前門大街和大柵欄，晚上自理，打車去吃馬老師銅鍋涮肉（預計）。",
    "sky": [
     "#2c3f5c",
@@ -2726,7 +2736,7 @@ const DATA={
     ]
    ],
    "meal": "午餐神武門附近；晚餐打車去吃北京烤鴨（青松別院）",
-   "stay": "北京（待確認）",
+   "stay": "北京華商壹棠酒店公寓（國貿店）",
    "tip": "早餐：叫外賣，或一起去牛街吃。這天有導遊、不包車，景點之間和晚餐都打車；出發時間待定（故宮 8:30 開門）。故宮門票 2027/5/13（四）晚上 8 點在「故宮博物院」小程序開搶，用台胞證實名。當天帶台胞證正本；故宮 16:00 停止入場、週一閉館。天壇祈年殿下午較早停止入場。這天走很多路，記得穿好走的鞋。",
    "sky": [
     "#f4dcb0",
@@ -2776,7 +2786,7 @@ const DATA={
     ]
    ],
    "meal": "午餐北溝村農家樂；晚餐在海淀吃或回酒店附近吃（打車）",
-   "stay": "北京（待確認）",
+   "stay": "北京華商壹棠酒店公寓（國貿店）",
    "tip": "早餐：叫外賣，或帶在車上吃。白天有 9 座包車，沒有導遊；晚餐在海淀吃或回酒店附近吃，打車。慕田峪 7:30 開門，可以早點出發避開人潮。長城上日曬強、風大，帶帽子和薄外套。",
    "sky": [
     "#cfe4ef",
@@ -2824,7 +2834,7 @@ const DATA={
     ]
    ],
    "meal": "早餐牛街；午餐宮廷宴（御仙都皇家菜博物館）；晚餐還沒安排",
-   "stay": "北京（待確認）",
+   "stay": "北京華商壹棠酒店公寓（國貿店）",
    "tip": "這天沒有導遊和包車，全天打車。牛街是回民街區，不要帶含豬肉的食物進店。御仙都在西四環，從牛街打車約 30 分鐘，12:30 開吃。",
    "sky": [
     "#d8ebe6",
@@ -3214,26 +3224,51 @@ const COSTG=[
   ['機票','台灣 ⇄ 北京來回經濟艙，五月行情約 NT$11,000–17,000',15000,'估'],
   ['高鐵','5/15 北京南 → 曲阜東、5/19 曲阜東 → 北京站，二等座，單程約 NT$1,500、來回 NT$3,000；目前還訂不到票',3000,'估'],
   ['雜支','網卡、保險、小費等',1000,'估']]]];
+/* 費用計算：金額填 0＝待報價；cur 'NT' 台幣或 'RMB' 人民幣（自動換算）；unit '人'＝每人、'團'＝8 人合計 */
+const CALC=[
+ ['交通','機票、接送、高鐵、包車',[
+  ['機票（台灣 ⇄ 北京首都機場來回）','經濟艙',0,'NT','人'],
+  ['5/15 首都機場 → 北京高鐵站','接機、有行李；包車或地鐵待旅行社建議',0,'RMB','團'],
+  ['高鐵 北京 → 曲阜東（5/15）','二等座',0,'NT','人'],
+  ['高鐵 曲阜東 → 北京（5/19）','二等座；可否代購待問',0,'NT','人'],
+  ['5/19 北京高鐵站 → 酒店','有行李，單趟車資',0,'RMB','團'],
+  ['5/22 一日包車','酒店 → 慕田峪長城 → 頤和園 → 酒店；9 小時，超時每小時 ¥100',0,'RMB','團'],
+  ['5/23 酒店 → 首都機場送機','有行李，單趟車資',0,'RMB','團']]],
+ ['住宿','北京、曲阜',[
+  ['北京 華商壹棠酒店公寓（國貿店）','5/19–5/23 四晚；房型待報價',0,'RMB','團'],
+  ['曲阜 漫亭花園','5/15–5/19 四晚；約 ¥350–500／間・晚',0,'RMB','團']]],
+ ['網路','SIM 卡、網路',[
+  ['SIM 卡／網路','中國可用的網卡或 eSIM',0,'NT','人']]]];
+const ASK=[
+ ['用車',['5/15 首都機場 → 北京高鐵站：建議包車還是坐地鐵？包車請給接機費用明細','5/19 曲阜 → 北京的高鐵票可以代購嗎？還是要自己買？','5/19 北京高鐵站 → 酒店：單趟車資','5/22 一日包車：是否含司機、油費、高速費、停車費？','5/23 酒店 → 首都機場送機：單趟車資','包車服務 9 小時、超時每小時 ¥100，是否正確？','是否含乘客保險？','請提供車輛外觀與內部照片','車型：考斯特是 12 座還是 14 座？小一點的賓士威霆是幾座？']],
+ ['酒店',['華商壹棠（國貿店）5/19 入住、5/23 退房，三種房型每晚房價：豪華大床房、豪華兩房公寓、經典兩房公寓','連住四晚有沒有優惠？','房價是否含稅、含早餐？有沒有其他費用？','可以免費取消或更改嗎？']]];
 const PAY=[['機票','還沒訂','未付'],['高鐵（5/15、5/19）','時間還沒出來，開賣後在 12306 實名訂','未付'],['曲阜住宿','漫亭花園，還沒訂','未付'],['北京住宿','還沒訂','未付'],['北京旅行社','確認行程後付訂金','未付'],['宮廷宴','需提前訂位','未付'],['故宮門票','5/13 晚上 8 點小程序搶票（旅行社門票已含預約）','未訂'],['曲阜門票','三孔、尼山、泰山','未付']];
 const CV=new URLSearchParams(location.search).get('cv')||'29';
-const ICP={plane:'<path d="M10.5 13.5 3 11l1.5-1.5 7.5 1L16 6c1-1 2.5-1.5 3-1s0 2-1 3l-4.5 4.5 1 7.5L13 21.5z"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8.5 21l1.5-4M15.5 21 14 17"/><circle cx="9" cy="13.5" r=".6"/><circle cx="15" cy="13.5" r=".6"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M5 16v2.5h3V16M16 16v2.5h3V16"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',bed:'<path d="M3 19V6M3 14h18v5M21 14a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.7"/>',ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7.5v1.5M14 11.2v1.6M14 15v1.5"/>',bowl:'<path d="M3 11h18a9 9 0 0 1-18 0zM8 21h8M9 3.5c0 2 2 2 2 4.5M13.5 3.5c0 2 2 2 2 4.5"/>',flag:'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15.5 14.5h2"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',cable:'<path d="M3 5.5 21 3M12 4.3V8"/><rect x="6" y="8" width="12" height="10" rx="2"/><path d="M6 12.5h12"/>',boat:'<path d="M3 15h18l-2.5 4.5h-13zM12 4v11M12 5l6 8h-6"/>',tea:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2 2 0 0 1 0 4H17M8 3.5v2M12 3.5v2"/>',rick:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9H7.5"/>',bus:'<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/>',yuan:'<circle cx="12" cy="12" r="9"/><path d="M9 7.5l3 4 3-4M12 11.5V17M9 12.5h6M9 15h6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8L16 9.5"/>',ring:'<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>',half:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',temple:'<path d="M3 9l9-5 9 5M5 9v10M19 9v10M3 19h18M9.5 19v-5h5v5"/>',gate:'<path d="M2.5 10 12 5l9.5 5M4 10h16M6 10v10M18 10v10M10 20v-4a2 2 0 0 1 4 0v4M3 20h18"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12.5h7M9 16.5h7"/>'};
-const ICR=[[/機票/,'plane'],[/高鐵/,'train'],[/纜車|索道|滑道/,'cable'],[/擺渡|巴士|接駁/,'bus'],[/船/,'boat'],[/黃包車|人力/,'rick'],[/用車|交通|包車|計程|送機|接機/,'car'],[/住宿|飯店|酒店/,'bed'],[/票/,'ticket'],[/導遊/,'person'],[/旅行社/,'flag'],[/茶/,'tea'],[/餐|宴|飯|食|鴨|涮|鍋/,'bowl'],[/自費/,'wallet'],[/雜/,'receipt'],[/付款|訂/,'check'],[/曲阜/,'temple'],[/報價/,'doc'],[/北京/,'gate'],[/共同/,'globe']];
+const ICP={plane:'<path d="M10.5 13.5 3 11l1.5-1.5 7.5 1L16 6c1-1 2.5-1.5 3-1s0 2-1 3l-4.5 4.5 1 7.5L13 21.5z"/>',train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8.5 21l1.5-4M15.5 21 14 17"/><circle cx="9" cy="13.5" r=".6"/><circle cx="15" cy="13.5" r=".6"/>',car:'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M5 16v2.5h3V16M16 16v2.5h3V16"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',bed:'<path d="M3 19V6M3 14h18v5M21 14a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.7"/>',ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7.5v1.5M14 11.2v1.6M14 15v1.5"/>',bowl:'<path d="M3 11h18a9 9 0 0 1-18 0zM8 21h8M9 3.5c0 2 2 2 2 4.5M13.5 3.5c0 2 2 2 2 4.5"/>',flag:'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15.5 14.5h2"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',cable:'<path d="M3 5.5 21 3M12 4.3V8"/><rect x="6" y="8" width="12" height="10" rx="2"/><path d="M6 12.5h12"/>',boat:'<path d="M3 15h18l-2.5 4.5h-13zM12 4v11M12 5l6 8h-6"/>',tea:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2 2 0 0 1 0 4H17M8 3.5v2M12 3.5v2"/>',rick:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9H7.5"/>',bus:'<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20v-3M16 20v-3"/>',yuan:'<circle cx="12" cy="12" r="9"/><path d="M9 7.5l3 4 3-4M12 11.5V17M9 12.5h6M9 15h6"/>',wifi:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.3a9.5 9.5 0 0 1 13 0M8.6 15.5a5 5 0 0 1 6.8 0"/><circle cx="12" cy="18.6" r="1"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8L16 9.5"/>',ring:'<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>',half:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',temple:'<path d="M3 9l9-5 9 5M5 9v10M19 9v10M3 19h18M9.5 19v-5h5v5"/>',gate:'<path d="M2.5 10 12 5l9.5 5M4 10h16M6 10v10M18 10v10M10 20v-4a2 2 0 0 1 4 0v4M3 20h18"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12.5h7M9 16.5h7"/>'};
+const ICR=[[/網路|SIM|網卡/,'wifi'],[/^待問|待回覆/,'doc'],[/^交通$/,'car'],[/機票/,'plane'],[/高鐵/,'train'],[/纜車|索道|滑道/,'cable'],[/擺渡|巴士|接駁/,'bus'],[/船/,'boat'],[/黃包車|人力/,'rick'],[/用車|交通|包車|計程|送機|接機/,'car'],[/住宿|飯店|酒店/,'bed'],[/票/,'ticket'],[/導遊/,'person'],[/旅行社/,'flag'],[/茶/,'tea'],[/餐|宴|飯|食|鴨|涮|鍋/,'bowl'],[/自費/,'wallet'],[/雜/,'receipt'],[/付款|訂/,'check'],[/曲阜/,'temple'],[/報價/,'doc'],[/北京/,'gate'],[/共同/,'globe']];
 const icoK=n=>(ICR.find(([r])=>r.test(n))||[0,'yuan'])[1],icoS=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICP[k]}</svg>`,ico=n=>`<i class="ri">${icoS(icoK(n))}</i>`;
 function renderCostV(){const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.round(n).toLocaleString('en-US'),Q=QUOTE,f=n=>'¥'+n.toLocaleString('en-US');
  const G=COSTG.map(([n,sub,c,items])=>({n,sub,c,items,t:items.reduce((a,x)=>a+x[2],0)})),per=G.reduce((a,g)=>a+g.t,0);
  const IMG={'曲阜':'qufu-city','北京':'qianmen-street','共同':''};
+ const ctw=([,,v,cu,u])=>(cu==='RMB'?v*RATE:v)/(u==='團'?N:1),CG=CALC.map(([n,sub,items],k)=>({n,sub,items,c:['#a8874a','#1f5a46','#3b3a36'][k%3],t:items.reduce((a,x)=>a+ctw(x),0)})),cper=CG.reduce((a,g)=>a+g.t,0),call=CG.flatMap(g=>g.items),cfill=call.filter(x=>x[2]>0).length;
+ const crow=x=>{const[n,d,v,cu,u]=x;return row(n,d,v>0?nt(ctw(x)):'<span class="wait">待報價</span>',v>0?(cu==='RMB'?'¥'+v.toLocaleString('en-US'):'NT$'+v.toLocaleString('en-US'))+(u==='團'?'／8 人':'／人'):(u==='團'?'8 人合計':'每人'),'')};
  const row=(n,d,a,s2,tag)=>`<div class="r" data-i="${n[0]}">${ico(n)}<div class="l"><b>${n}</b><i class="ld"></i><strong>${a}</strong></div>${d||s2||tag?`<p><span>${d||''}${tag?`<em>${tag}</em>`:''}</span>${s2?`<span class="s2">${s2}</span>`:''}</p>`:''}</div>`;
  const gh=(n,sub,c,t,img)=>`<header class="gh" style="--c:${c}">${img?`<span class="im" style="background-image:url(${ph1(img)})"></span>`:'<span class="im none"></span>'}<i class="ic" data-t="${n[0]}">${icoS(icoK(n))}</i><div class="gt"><b>${n}</b><small>${sub}</small></div><strong>${t}</strong></header>`;
  const qsum=Q.rows.reduce((a,r)=>a+(r[3]==='人'?r[2]*Q.pax:r[2]),0),otot=OWNSUM.reduce((a,x)=>a+x[1],0),odays=[...new Set(OWNSUM.map(x=>x[2]))];
  p.innerHTML=`<div class="cv ${/^(19|2[0-9])$/.test(CV)?'cv17 cv'+CV:'cv'+CV}${+CV>=11&&+CV<=14?' nd':''}">
- <header class="chd"><span class="im" style="background-image:url(${ph1('forbidden-city')})"></span><div class="hin"><div class="sno"><span>家族旅行・花費明細</span><span>No. 2027-0515</span></div><small>花　費</small><div class="meta"><p><i>期間</i>2027/5/15 – 5/23</p><p><i>人數</i>8 人</p><p><i>製表</i>2026/12/8</p></div><p class="lb">每人約</p><b>${nt(per)}</b><div class="tt"><span>8 人合計</span><strong>${nt(per*N)}</strong></div></div>${(()=>{const all=G.flatMap(g=>g.items),cf=all.filter(x=>x[3]==='定').reduce((a,x)=>a+x[2],0),pc=Math.round(cf/per*100);return `<div class="pg" style="--pct:${pc}%"><i><b></b></i><p><span>已確定 ${pc}%</span><em>其餘為估算</em></p></div><div class="sub"><div><small>8 人合計</small><b>${nt(per*N)}</b></div><div><small>旅行社報價・8 人</small><b>${f(qsum)}</b></div></div>`})()}<svg class="art" viewBox="0 0 200 120" aria-hidden="true"><path d="M70 125 C 95 70, 120 95, 135 55 S 170 20, 205 -5" fill="none" stroke="#9ef0cf" stroke-width="1.4"/><path d="M150 40 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3z" fill="#9ef0cf"/><path d="M118 82 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" fill="#e5b8f7"/><circle cx="176" cy="96" r="7" fill="#e5b8f7"/><circle cx="186" cy="92" r="5" fill="#9ef0cf"/></svg><div class="dn" style="--g:conic-gradient(${(()=>{let a=0;return G.map(g=>{const b=a+g.t/per*100;const r=`${g.c} ${a}% ${b}%`;a=b;return r}).join(',')})()})"><i></i><div>${G.map(g=>`<p style="--c:${g.c}"><b>${g.n}</b><span>${Math.round(g.t/per*100)}%</span></p>`).join('')}</div></div></header>
- <nav class="qa">${['曲阜','北京','共同','報價','自費','付款'].map((n,i)=>`<button data-g="${i}"><i>${icoS(icoK(n==='自費'?'自費':n==='付款'?'付款':n))}</i><span>${n}</span></button>`).join('')}</nav><div class="bars">${G.map(g=>`<i style="flex:${g.t};background:${g.c}"></i>`).join('')}</div><div class="lg">${G.map(g=>`<span style="--c:${g.c}"><i></i>${g.n}<b class="lp">${Math.round(g.t/per*100)}%</b></span>`).join('')}</div>
+ <header class="chd"><span class="im" style="background-image:url(${ph1('forbidden-city')})"></span><div class="hin"><div class="sno"><span>家族旅行・花費明細</span><span>No. 2027-0515</span></div><small>花　費</small><div class="meta"><p><i>期間</i>2027/5/15 – 5/23</p><p><i>人數</i>8 人</p><p><i>製表</i>2026/12/8</p></div><p class="lb">每人目前合計</p><b>${nt(cper)}</b><div class="tt"><span>8 人合計</span><strong>${nt(cper*N)}</strong></div><p class="est">原本估算每人約 ${nt(per)}，報價進來後會換成實際金額</p></div>${(()=>{const pc=Math.round(cfill/call.length*100);return `<div class="pg" style="--pct:${pc}%"><i><b></b></i><p><span>已填 ${cfill}／${call.length} 項</span><em>其餘待報價</em></p></div><div class="sub"><div><small>8 人合計</small><b>${nt(cper*N)}</b></div><div><small>旅行社報價・8 人</small><b>${f(qsum)}</b></div></div>`})()}<svg class="art" viewBox="0 0 200 120" aria-hidden="true"><path d="M70 125 C 95 70, 120 95, 135 55 S 170 20, 205 -5" fill="none" stroke="#9ef0cf" stroke-width="1.4"/><path d="M150 40 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3z" fill="#9ef0cf"/><path d="M118 82 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" fill="#e5b8f7"/><circle cx="176" cy="96" r="7" fill="#e5b8f7"/><circle cx="186" cy="92" r="5" fill="#9ef0cf"/></svg><div class="dn" style="--g:conic-gradient(${(()=>{let a=0;return G.map(g=>{const b=a+g.t/per*100;const r=`${g.c} ${a}% ${b}%`;a=b;return r}).join(',')})()})"><i></i><div>${G.map(g=>`<p style="--c:${g.c}"><b>${g.n}</b><span>${Math.round(g.t/per*100)}%</span></p>`).join('')}</div></div></header>
+ <nav class="qa">${[['交通',0],['住宿',1],['網路',2],['待問',3],['報價',7],['自費',8],['付款',9]].map(([n,i])=>`<button data-g="${i}"><i>${icoS(icoK(n==='自費'?'自費':n==='付款'?'付款':n))}</i><span>${n}</span></button>`).join('')}</nav>${cper>0?`<div class="bars">${CG.map(g=>`<i style="flex:${g.t};background:${g.c}"></i>`).join('')}</div><div class="lg">${CG.map(g=>`<span style="--c:${g.c}"><i></i>${g.n}<b class="lp">${Math.round(g.t/cper*100)}%</b></span>`).join('')}</div>`:''}
+ <h3 class="cvh">費用計算<small>金額有報價就填進來，總數自動加總</small></h3>
+ ${CG.map(g=>`<section class="g" style="--c:${g.c}">${gh(g.n,g.sub,g.c,g.t>0?nt(g.t):'待報價','')}${g.items.map(crow).join('')}<div class="tot sm"><span>${g.n}・每人</span><strong>${nt(g.t)}<small>8 人 ${nt(g.t*N)}</small></strong></div></section>`).join('')}
+ <div class="tot"><span>目前每人合計</span><strong>${nt(cper)}</strong></div>
+ <section class="g" style="--c:#1c1b18">${gh('待旅行社回覆','詢價的問題，回覆後我再更新','#1c1b18',`${ASK.reduce((a,x)=>a+x[1].length,0)} 題`,'')}${ASK.map(([t,qs])=>`<div class="dh"><b>${t}</b></div>`+qs.map(q=>`<div class="r pay2 todo" data-i="?"><i class="ri ps">${icoS('ring')}</i><div class="l"><b class="q">${q}</b></div></div>`).join('')).join('')}</section>
+ <h3 class="cvh">之前的估算（參考）<small>還沒有報價前的行情估算</small></h3>
  ${G.map((g,k)=>`<section class="g" style="--c:${g.c};--w:${(g.t/per*100).toFixed(1)}%"><i class="no">0${k+1}</i>${gh(g.n,g.sub,g.c,nt(g.t),IMG[g.n])}${g.items.map(([n,t,v,st])=>row(n,t,nt(v),'',st==='定'?'已確定':'估算')).join('')}</section>`).join('')}
- <div class="tot"><span>每人合計</span><strong>${nt(per)}</strong></div>
+ <div class="tot est2"><span>估算每人合計</span><strong>${nt(per)}</strong></div>
  <section class="g" style="--c:var(--bj)">${gh('北京旅行社報價','5/19 – 5/23・人民幣','var(--bj)',f(qsum),'')}${Q.rows.map(([k,t,v,u])=>row(k,t,`${f(v)}<small>／${u}</small>`,'約 '+TW(v),'')).join('')}<div class="tot sm"><span>合計（8 人）・每人約 ${f(Math.round(qsum/N))}</span><strong>${f(qsum)}<small>約 ${TW(qsum)}</small></strong></div></section>
  <section class="g" style="--c:#8a6a35">${gh('每人自費項目','現場付・人民幣','#8a6a35',f(otot),'')}${odays.map(i=>`<div class="dh" style="--c:${C(i)}"><b>${days[i].date}</b><span>週${days[i].wk}・${SHORT[i]}</span></div>`+OWNSUM.filter(x=>x[2]===i).map(([n,v,,t])=>row(n,t,f(v),'約 '+TW(v),'')).join('')).join('')}<div class="tot sm"><span>每人自費合計</span><strong>${f(otot)}<small>約 ${TW(otot)}</small></strong></div></section>
  <section class="g" style="--c:#1c1b18">${gh('付款進度','訂好或付款後告訴我，我會更新','#1c1b18',`${PAY.filter(x=>x[2]==='已付清').length}／${PAY.length} 完成`,'')}${PAY.map(([n,t,st])=>`<div class="r pay2 ${st==='已付清'?'done':st==='已付訂金'?'half':'todo'}" data-i="${n[0]}"><i class="ri ps">${icoS(st==='已付清'?'check':st==='已付訂金'?'half':'ring')}</i><div class="l"><b>${n}</b><i class="ld"></i><strong class="st ${st==='已付清'?'done':st==='已付訂金'?'half':''}">${st}</strong></div><p><span>${t}</span></p></div>`).join('')}</section>
- <p class="rate">匯率標準：臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01），1 人民幣 ＝ ${RATE} 台幣，實際以換匯當天為準。</p><div class="stamp"><b>暫估</b><span>2026.12.8</span></div></div>`;if(/^(1[6-9]|2[0-9])$/.test(CV))p.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const g=p.querySelectorAll('.g')[+b.dataset.g];g.classList.add('open');g.scrollIntoView({behavior:'smooth',block:'start'})});if(/^(17|19|2[0-9])$/.test(CV)){p.querySelectorAll('.cv17 .gh').forEach(h=>h.onclick=()=>h.parentNode.classList.toggle('open'));const nb=p.querySelector('.cv17 .hin>b');if(nb&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const T=per,t0=performance.now(),D=1100;nb.textContent=nt(0);const st=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);nb.textContent=nt(T*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}const pg=p.querySelector('.cv17 .pg');if(pg){pg.classList.remove('go');requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.add('go')))}}if(CV==='15')p.querySelectorAll('.cv15 .gh').forEach(h=>h.onclick=()=>h.parentNode.classList.toggle('open'))}
+ <p class="rate">匯率標準：臺灣銀行人民幣「現金賣出」牌告價（2026/12/8 19:01），1 人民幣 ＝ ${RATE} 台幣，實際以換匯當天為準。</p><div class="stamp"><b>暫估</b><span>2026.12.8</span></div></div>`;if(/^(1[6-9]|2[0-9])$/.test(CV))p.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{const g=p.querySelectorAll('.g')[+b.dataset.g];g.classList.add('open');g.scrollIntoView({behavior:'smooth',block:'start'})});if(/^(17|19|2[0-9])$/.test(CV)){p.querySelectorAll('.cv17 .gh').forEach(h=>h.onclick=()=>h.parentNode.classList.toggle('open'));const nb=p.querySelector('.cv17 .hin>b');if(nb&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const T=cper,t0=performance.now(),D=1100;nb.textContent=nt(0);const st=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);nb.textContent=nt(T*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}const pg=p.querySelector('.cv17 .pg');if(pg){pg.classList.remove('go');requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.add('go')))}}if(CV==='15')p.querySelectorAll('.cv15 .gh').forEach(h=>h.onclick=()=>h.parentNode.classList.toggle('open'))}
 function renderCost(){if(CV!=='0')return renderCostV();const p=$('p-cost');const N=QUOTE.pax,nt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
  const G=COSTG.map(([n,sub,c,items])=>({n,sub,c,items,t:items.reduce((a,x)=>a+x[2],0)})),per=G.reduce((a,g)=>a+g.t,0);
  p.innerHTML=`<div class="pcost"><h2>花費</h2>
