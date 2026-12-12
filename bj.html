@@ -188,26 +188,32 @@ if(/embed/.test(location.hash))document.body.classList.add('embed');
 const STB=/st=[bcd]/.test(location.hash),STC=/st=c/.test(location.hash),STD=/st=d/.test(location.hash);if(STB)document.body.classList.add('stb');if(STC)document.body.classList.add('stc');if(STD)document.body.classList.add('std');
 const NS='http://www.w3.org/2000/svg';
 const W=document.getElementById('world');
-const DAY={5:{c:'#c0805a',d:'5/19（三）',t:'前門・大柵欄・什剎海'},6:{c:'#b08a4a',d:'5/20（四）',t:'故宮・景山・北海・天壇・烤鴨'},7:{c:'#4f8a6e',d:'5/21（五）',t:'慕田峪長城・頤和園・銅鍋涮肉'},8:{c:'#4a7398',d:'5/22（六）',t:'南鑼鼓巷・正陽門下午茶・宮廷宴'},9:{c:'#8a6d9c',d:'5/23（日）',t:'還沒安排'}};
+const DAY={5:{c:'#c0805a',d:'5/19（三）',t:'前門・咖啡店・大柵欄・銅鍋涮肉'},6:{c:'#b08a4a',d:'5/20（四）',t:'故宮・景山・天壇・烤鴨'},7:{c:'#4f8a6e',d:'5/21（五）',t:'慕田峪長城・北溝村・頤和園'},8:{c:'#4a7398',d:'5/22（六）',t:'牛街・御仙都宮廷宴・三里屯・國貿'},9:{c:'#8a6d9c',d:'5/23（日）',t:'送機回家'}};
 /* x, y = ground point; s = symbol; w = drawn width; ly = label offset */
 const S=[
- {k:'nan',n:'北京南站',x:470,y:1172,s:'station',w:96,d:5,t:'高鐵從曲阜東到這裡，搭車到飯店'},
+ {k:'nan',n:'北京高鐵站',x:675,y:858,s:'station',w:96,d:5,t:'高鐵從曲阜東到這裡，專車送到酒店'},
  {k:'qianmen',n:'前門大街',x:525,y:950,s:'tower',w:92,d:5,t:'老北京商業街，傍晚亮燈最好看'},
  {k:'dashilan',n:'大柵欄',x:425,y:968,s:'hutong',w:88,d:5,t:'老字號與胡同小店'},
- {k:'duck',n:'烤鴨晚餐',x:640,y:905,s:'f-duck',w:58,d:6,food:1,t:'5/20 晚餐，店家待確認'},
- {k:'shichahai',n:'什剎海',x:455,y:520,s:'dagoba',w:76,d:5,t:'晚上沿湖散步、看夜景'},
+ {k:'duck',n:'烤鴨晚餐',x:640,y:905,s:'f-duck',w:58,d:6,food:1,t:'5/20 晚餐，青松別院，打車過去'},
+ {k:'shichahai',n:'什剎海',x:455,y:520,s:'dagoba',w:76,d:0,t:'湖邊與胡同，可坐黃包車'},
  {k:'gugong',n:'故宮',x:525,y:722,s:'palace',w:112,d:6,t:'午門進、神武門出，約 3–4 小時'},
  {k:'jingshan',n:'景山公園',x:525,y:605,s:'hill',w:84,d:6,t:'萬春亭看故宮全景'},
- {k:'beihai',n:'北海公園',x:418,y:680,s:'dagoba',w:84,d:6,t:'白塔、湖邊，可搭船'},
- {k:'mutian',n:'慕田峪長城',x:840,y:168,s:'wall',w:150,d:7,t:'一日遊巴士，纜車或索道＋滑道'},
- {k:'yihe',n:'頤和園',x:175,y:330,s:'summer',w:110,d:7,t:'一日遊下午，跟導覽走'},
- {k:'tongguo',n:'銅鍋涮肉',x:650,y:800,s:'f-bowl',w:58,d:7,food:1,t:'晚上回市區吃，店家待確認'},
- {k:'tiantan',n:'天壇',x:665,y:1058,s:'templeR',w:104,d:6,t:'祈年殿、回音壁、圜丘'},
- {k:'nanluo',n:'南鑼鼓巷',x:600,y:560,s:'hutong',w:84,d:8,t:'胡同小店，可體驗非遺手作'},
- {k:'zhengyang',n:'正陽門',x:525,y:885,s:'gate',w:92,d:8,t:'下午茶，店家待確認'},
- {k:'gongwang',n:'恭王府（備案）',x:415,y:550,s:'hallG',w:70,d:0,t:'備案，可換掉 5/20 的北海'}
+ {k:'beihai',n:'北海公園',x:418,y:680,s:'dagoba',w:84,d:0,t:'故宮西北邊，白塔與湖'},
+ {k:'mutian',n:'慕田峪長城',x:840,y:168,s:'wall',w:150,d:7,t:'包車，纜車自費'},
+ {k:'yanxi',n:'北溝村農家樂',x:790,y:228,s:'f-bowl',w:58,d:7,food:1,t:'午餐，長城腳下'},
+ {k:'yihe',n:'頤和園',x:175,y:330,s:'summer',w:110,d:7,t:'下午，遊船自費'},
+ {k:'yuxian',n:'御仙都皇家菜博物館',x:190,y:545,s:'f-duck',w:58,d:8,food:1,t:'12:30 宮廷宴午餐、看表演'},
+ {k:'tongguo',n:'銅鍋涮肉',x:590,y:905,s:'f-bowl',w:58,d:5,food:1,t:'5/19 晚餐'},
+ {k:'guomao',n:'國貿',x:805,y:820,s:'tower',w:80,d:8,t:'CBD 高樓夜景'},
+ {k:'tiantan',n:'天壇',x:665,y:1058,s:'templeR',w:104,d:6,t:'聯票：祈年殿、回音壁、圜丘'},
+ {k:'nanluo',n:'南鑼鼓巷',x:600,y:560,s:'hutong',w:84,d:8,t:'跟三里屯二選一'},
+ {k:'sanlitun',n:'三里屯太古里',x:760,y:690,s:'f-glass',w:62,d:8,t:'逛街；或改去南鑼鼓巷'},
+ {k:'zhengyang',n:'正陽門',x:525,y:885,s:'gate',w:92,d:0,t:'老北京內城正門'},
+ {k:'niujie',n:'牛街',x:330,y:935,s:'f-bowl',w:58,d:8,food:1,t:'傳統早餐、市集'},
+ {k:'tea',n:'下午茶',x:705,y:735,s:'f-cray',w:50,d:0,food:1,t:'三里屯自己逛、喝下午茶'},
+ {k:'gongwang',n:'恭王府（備案）',x:415,y:550,s:'hallG',w:70,d:0,t:'備案'}
 ];
-const ROUTE={5:['nan','qianmen','dashilan','shichahai'],6:['gugong','jingshan','beihai','tiantan','duck'],7:['mutian','yihe','tongguo'],8:['nanluo','zhengyang'],9:[]};
+const ROUTE={5:['nan','qianmen','dashilan','tongguo'],6:['gugong','jingshan','tiantan','duck'],7:['mutian','yanxi','yihe'],8:['niujie','yuxian','sanlitun','guomao'],9:[]};
 const by=Object.fromEntries(S.map(s=>[s.k,s]));
 const el=(t,a,p=W)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 /* seeded noise for a hand-drawn line */
